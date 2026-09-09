@@ -5,6 +5,7 @@ export default {
   welcome: 'Добро пожаловать',
   change_language: 'Сменить язык',
   Tabs: 'Главная',
+  cerrar: "Закрити",
 
   Lista_instalaciones: 'Установки',
   Maintenance: 'Техническое обслуживание',
@@ -49,7 +50,23 @@ instalacionConectadaCorrectamente: "Установку успішно підкл
 noPuedeConectarInstalacionSeleccionada: "Не вдається підключитися до вибраної установки. Перевірте мережу WiFi або IP-адресу сервера.",
 conectando: "Підключення",
 conectandoInstalacionSeleccionada: "Підключення до вибраної установки...",
+qr: {
+    titulo: "QR-код",
+    instalacionDosimac: "Установка DOSIMAC",
+    sinDatosTitulo: "Немає даних для створення QR-коду",
+    sinDatosMensaje: "Установка не містить жодних даних.",
+    aviso: "Цей QR-код містить дані установки. Діліться ним лише з уповноваженими особами.",
+     tipoIncorrecto: "Неправильний тип",
+        versionIncorrecta: "Неправильна версія",
+        vacio: "порожньо",
+        vacia: "порожня",
+        sinDatosInstalacion: "QR-код не містить даних установки.",
+        leidoVacio: "QR-код було зчитано як порожній.",
+        noContieneInstalacionValida: "Цей QR-код не містить дійсну установку DOSIMAC.",
+        escanearQrInstalacion: "Сканувати QR установки",
+        escanearInstalacion: "Сканувати установку",
 
+  },
 
   No_hay_dispositivos: 'Нет устройств',
   Aviso: 'Уведомление',
@@ -91,7 +108,43 @@ conectandoInstalacionSeleccionada: "Підключення до вибраної
   login_cancel: "Скасувати",
   login_accept: "Прийняти",
   login_invalidCredentials: "Неправильне ім’я користувача або пароль",
+  ipNoConfiguradaTitulo: "IP не налаштовано",
+ipNoConfiguradaMensaje: "Введіть IP-адресу сервера.",
+datosIncompletosTitulo: "Неповні дані",
+datosIncompletosMensaje: "Введіть ім’я користувача та пароль або залиште обидва поля порожніми.",
+guardadaSinConexionTitulo: "Установку збережено без підключення",
+guardadaSinConexionMensaje: "Установку збережено, але не вдалося підключитися до сервера.",
+guardadaConAvisoTitulo: "Установку збережено з попередженням",
+guardadaConAvisoMensaje: "Установку збережено, але не вдалося увійти в систему.",
+guardadaTitulo: "Установку збережено",
+guardadaSinLoginMensaje: "Установку успішно збережено, але вона не має імені користувача та пароля.",
+guardadaConSesionMensaje: "Установку успішно збережено, і сеанс було запущено.",
+errorTitulo: "Помилка",
+noGuardarMensaje: "Не вдалося зберегти установку.",
+sinDatosTitulo: "Немає даних для надсилання",
+sinDatosMensaje: "Установка не містить жодних даних.",
+ noSeHaPodidoConectar: "Не вдалося підключитися",
+    noDatosInstalacion: "Дані цієї установки не знайдено.",
+    ipNoConfigurada: "IP не налаштовано",
+    instalacionSinServerIp: "У цієї установки не налаштовано Server IP.",
+    revisaIpUsuarioClave: "Перевірте IP, користувача або пароль цієї установки.",
+    errorConectarInstalacion: "Сталася помилка під час підключення до установки.",
+compartir: {
+    tituloDosimac: "УСТАНОВКА DOSIMAC",
+    nombre: "Назва",
+    localidad: "Населений пункт",
+    provincia: "Провінція",
+    direccionIpServidor: "IP-адреса сервера",
+    usuario: "Користувач",
+    contrasena: "Пароль",
+    redWifi: "Мережа WiFi",
+    contrasenaWifi: "Пароль WiFi",
+    tituloShare: "Установка DOSIMAC",
+    sinNombre: "Без назви",
+},
 
+noCompartirTitulo: "Не вдалося поділитися",
+noCompartirMensaje: "Сталася помилка під час надсилання даних установки.",
   login_configTitle: "Налаштування",
   login_errorTitle: "Помилка входу",
   login_genericErrorTitle: "Помилка",
@@ -1152,6 +1205,11 @@ tareasMovimientos: {
     salida: "Вихід",
     realizada: "Виконано"
   },
+  orden: {
+    porFecha: "За датою",
+    porCorral: "За загоном",
+    porId: "За ID",
+},
 
   tarjetas: {
     tareasPendientesMovimientos: "Очікувані завдання переміщення",
@@ -1206,8 +1264,13 @@ tareasMovimientosDetalle: {
     aceptar: "Прийняти",
     cancelar: "Скасувати",
     confirmar: "Підтвердити",
-    validando: "Перевірка..."
+    validando: "Перевірка...",
+    realizar: "Виконати",
   },
+  modalRealizar: {
+    confirmarTitulo: "Виконати операцію",
+    confirmarMensaje: "Ви впевнені, що хочете виконати {{total}} вибраних завдань?",
+},
 
   orden: {
     corralAscendente: "Загін за зростанням",
@@ -1336,7 +1399,8 @@ filtrosHistorialMovimientos: {
     tipoMovimiento: "Тип переміщення",
     fecha: "Дата",
     corral: "Загін",
-    idAnimal: "ID тварини"
+    idAnimal: "ID тварини",
+    seccion: "Розділ",
   },
 
   opciones: {

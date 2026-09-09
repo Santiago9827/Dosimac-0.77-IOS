@@ -7,6 +7,7 @@ export default {
   welcome: 'Benvingut',
   change_language: 'Canvia idioma',
   Tabs: 'Inici',
+  cerrar: "Tancar",
 
   Lista_instalaciones: 'Instal·lacions',
   Maintenance: 'Manteniment',
@@ -51,7 +52,59 @@ export default {
   noPuedeConectarInstalacionSeleccionada: "No es pot connectar amb la instal·lació seleccionada. Comprova la xarxa WiFi o la IP del servidor.",
   conectando: "Connectant",
   conectandoInstalacionSeleccionada: "S’està connectant amb la instal·lació seleccionada...",
+  ipNoConfiguradaTitulo: "IP no configurada",
+  ipNoConfiguradaMensaje: "Introdueix l’adreça IP del servidor.",
+  datosIncompletosTitulo: "Dades incompletes",
+  datosIncompletosMensaje: "Omple el nom d’usuari i la clau, o deixa tots dos camps buits.",
+  guardadaSinConexionTitulo: "Instal·lació guardada sense connexió",
+  guardadaSinConexionMensaje: "La instal·lació s’ha guardat, però no s’ha pogut connectar amb el servidor.",
+  guardadaConAvisoTitulo: "Instal·lació guardada amb avís",
+  guardadaConAvisoMensaje: "La instal·lació s’ha guardat, però no s’ha pogut iniciar sessió.",
+  guardadaTitulo: "Instal·lació guardada",
+  guardadaSinLoginMensaje: "La instal·lació s’ha guardat correctament, però no té nom d’usuari ni clau.",
+  guardadaConSesionMensaje: "La instal·lació s’ha guardat correctament i s’ha iniciat la sessió.",
+  errorTitulo: "Error",
+  noGuardarMensaje: "No s’ha pogut guardar la instal·lació.",
+sinDatosTitulo: "Sense dades per compartir",
+sinDatosMensaje: "La instal·lació no conté cap dada.",
+noCompartirTitulo: "No s’ha pogut compartir",
+noCompartirMensaje: "S’ha produït un error en compartir les dades de la instal·lació.",
+  qr: {
+    titulo: "Codi QR",
+    instalacionDosimac: "Instal·lació DOSIMAC",
+    sinDatosTitulo: "Sense dades per generar el QR",
+    sinDatosMensaje: "La instal·lació no conté cap dada.",
+    aviso: "Aquest codi QR conté dades de la instal·lació. Comparteix-lo només amb persones autoritzades.",
+      tipoIncorrecto: "Tipus incorrecte",
+        versionIncorrecta: "Versió incorrecta",
+        vacio: "buit",
+        vacia: "buida",
+        sinDatosInstalacion: "El QR no conté dades d’instal·lació.",
+        leidoVacio: "El QR s’ha llegit buit.",
+        noContieneInstalacionValida: "Aquest codi QR no conté una instal·lació DOSIMAC vàlida.",
+        escanearQrInstalacion: "Escanejar QR d’instal·lació",
+        escanearInstalacion: "Escanejar instal·lació",
+  },
+ noSeHaPodidoConectar: "No s’ha pogut connectar",
+    noDatosInstalacion: "No s’han trobat les dades d’aquesta instal·lació.",
+    ipNoConfigurada: "IP no configurada",
+    instalacionSinServerIp: "La instal·lació no té cap Server IP configurada.",
+    revisaIpUsuarioClave: "Revisa la IP, l’usuari o la contrasenya d’aquesta instal·lació.",
+    errorConectarInstalacion: "S’ha produït un error en connectar amb la instal·lació.",
 
+  compartir: {
+    tituloDosimac: "INSTAL·LACIÓ DOSIMAC",
+    nombre: "Nom",
+    localidad: "Localitat",
+    provincia: "Província",
+    direccionIpServidor: "Adreça IP del servidor",
+    usuario: "Usuari",
+    contrasena: "Contrasenya",
+    redWifi: "Xarxa WiFi",
+    contrasenaWifi: "Contrasenya WiFi",
+    tituloShare: "Instal·lació DOSIMAC",
+    sinNombre: "Sense nom",
+},
 
 
   No_hay_dispositivos: 'No hi ha dispositius',
@@ -1162,6 +1215,11 @@ export default {
       salida: "Sortida",
       realizada: "Realitzada"
     },
+    orden: {
+      porFecha: "Per data",
+      porCorral: "Per corral",
+      porId: "Per ID",
+    },
 
     tarjetas: {
       tareasPendientesMovimientos: "Tasques pendents de moviments",
@@ -1207,6 +1265,10 @@ export default {
       gestacion: "Gestació",
       maternidad: "Maternitat"
     },
+    modalRealizar: {
+      confirmarTitulo: "Realitzar operació",
+      confirmarMensaje: "Segur que vols realitzar {{total}} tasques seleccionades?",
+    },
 
     acciones: {
       filtros: "Filtres",
@@ -1217,7 +1279,8 @@ export default {
       aceptar: "Acceptar",
       cancelar: "Cancel·lar",
       confirmar: "Confirmar",
-      validando: "Validant..."
+      validando: "Validant...",
+      realizar: "Realitzar",
     },
 
     orden: {
@@ -1347,7 +1410,8 @@ export default {
       tipoMovimiento: "Tipus de moviment",
       fecha: "Data",
       corral: "Corral",
-      idAnimal: "ID animal"
+      idAnimal: "ID animal",
+      seccion: "Secció",
     },
 
     opciones: {

@@ -10,6 +10,30 @@ export default {
    welcome: 'Bienvenido',
    change_language: 'Cambia idioma',
    Tabs: 'Inicio',
+   cerrar: "Cerrar",
+
+   qr: {
+      titulo: "Código QR",
+      instalacionDosimac: "Instalación DOSIMAC",
+      sinDatosTitulo: "Sin datos para generar QR",
+      sinDatosMensaje: "La instalación no contiene ningún dato.",
+      aviso: "Este código QR contiene datos de la instalación. Compártelo únicamente con personas autorizadas.",
+       tipoIncorrecto: "Tipo incorrecto",
+        versionIncorrecta: "Versión incorrecta",
+        vacio: "vacío",
+        vacia: "vacía",
+        sinDatosInstalacion: "El QR no contiene datos de instalación.",
+        leidoVacio: "El QR se ha leído vacío.",
+        noContieneInstalacionValida: "Este código QR no contiene una instalación DOSIMAC válida.",
+        escanearQrInstalacion: "Escanear QR de instalación",
+        escanearInstalacion: "Escanear instalación",
+   },
+     noSeHaPodidoConectar: "No se ha podido conectar",
+    noDatosInstalacion: "No se han encontrado los datos de esta instalación.",
+    ipNoConfigurada: "IP no configurada",
+    instalacionSinServerIp: "La instalación no tiene Server IP configurada.",
+    revisaIpUsuarioClave: "Revisa la IP, el usuario o la clave de esta instalación.",
+    errorConectarInstalacion: "Ha ocurrido un error al conectar con la instalación.",
 
 
    Lista_instalaciones: 'Instalaciones',
@@ -55,10 +79,36 @@ export default {
    noPuedeConectarInstalacionSeleccionada: "No se puede conectar con la instalación seleccionada. Comprueba la red WiFi o la IP del servidor.",
    conectando: "Conectando",
    conectandoInstalacionSeleccionada: "Estamos conectando con la instalación seleccionada...",
-
-
-
-
+   ipNoConfiguradaTitulo: "IP no configurada",
+   ipNoConfiguradaMensaje: "Introduce la Dirección IP del Servidor.",
+   datosIncompletosTitulo: "Datos incompletos",
+   datosIncompletosMensaje: "Rellena Username y Clave, o deja ambos campos vacíos.",
+   guardadaSinConexionTitulo: "Instalación guardada sin conexión",
+   guardadaSinConexionMensaje: "La instalación se ha guardado, pero no se ha podido conectar con el servidor.",
+   guardadaConAvisoTitulo: "Instalación guardada con aviso",
+   guardadaConAvisoMensaje: "La instalación se ha guardado, pero no se pudo iniciar sesión.",
+   guardadaTitulo: "Instalación guardada",
+   guardadaSinLoginMensaje: "La instalación se ha guardado correctamente, pero no tiene Username y Clave.",
+   guardadaConSesionMensaje: "La instalación se ha guardado correctamente y la sesión se ha iniciado.",
+   errorTitulo: "Error",
+   noGuardarMensaje: "No se pudo guardar la instalación.",
+   sinDatosTitulo: "Sin datos para compartir",
+   sinDatosMensaje: "La instalación no contiene ningún dato.",
+   noCompartirTitulo: "No se pudo compartir",
+   noCompartirMensaje: "Ha ocurrido un error al compartir los datos de la instalación.",
+   compartir: {
+    tituloDosimac: "INSTALACIÓN DOSIMAC",
+    nombre: "Nombre",
+    localidad: "Localidad",
+    provincia: "Provincia",
+    direccionIpServidor: "Dirección IP del servidor",
+    usuario: "Usuario",
+    contrasena: "Contraseña",
+    redWifi: "Red WiFi",
+    contrasenaWifi: "Contraseña WiFi",
+    tituloShare: "Instalación DOSIMAC",
+    sinNombre: "Sin nombre",
+},
 
    No_hay_dispositivos: 'No hay dispositivos',
    Aviso: 'Aviso',
@@ -1188,6 +1238,11 @@ export default {
          salida: "Salida",
          realizada: "Realizada"
       },
+      orden: {
+         porFecha: "Por fecha",
+         porCorral: "Por corral",
+         porId: "Por ID",
+      },
 
       tarjetas: {
          tareasPendientesMovimientos: "Tareas pendientes de movimientos",
@@ -1233,6 +1288,10 @@ export default {
          gestacion: "Gestación",
          maternidad: "Maternidad"
       },
+      modalRealizar: {
+         confirmarTitulo: "Realizar operación",
+         confirmarMensaje: "¿Seguro que quieres realizar {{total}} tareas seleccionadas?",
+      },
 
       acciones: {
          filtros: "Filtros",
@@ -1243,7 +1302,8 @@ export default {
          aceptar: "Aceptar",
          cancelar: "Cancelar",
          confirmar: "Confirmar",
-         validando: "Validando..."
+         validando: "Validando...",
+         realizar: "Realizar",
       },
 
       orden: {
@@ -1373,7 +1433,8 @@ export default {
          tipoMovimiento: "Tipo de movimiento",
          fecha: "Fecha",
          corral: "Corral",
-         idAnimal: "ID animal"
+         idAnimal: "ID animal",
+         seccion: "Sección",
       },
 
       opciones: {

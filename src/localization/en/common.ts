@@ -7,6 +7,7 @@ export default {
   welcome: 'Welcome',
   change_language: 'Change language',
   Tabs: 'Home',
+  cerrar: "Close",
 
   Lista_instalaciones: 'Installations',
   Maintenance: 'Maintenance',
@@ -50,9 +51,46 @@ export default {
   instalacionConectadaCorrectamente: "The installation has connected successfully.",
   noPuedeConectarInstalacionSeleccionada: "Cannot connect to the selected installation. Check the WiFi network or the server IP.",
   conectando: "Connecting",
-conectandoInstalacionSeleccionada: "Connecting to the selected installation...",
-
-
+  conectandoInstalacionSeleccionada: "Connecting to the selected installation...",
+  ipNoConfiguradaTitulo: "IP not configured",
+  ipNoConfiguradaMensaje: "Enter the server IP address.",
+  datosIncompletosTitulo: "Incomplete data",
+  datosIncompletosMensaje: "Fill in Username and Password, or leave both fields empty.",
+  guardadaSinConexionTitulo: "Installation saved without connection",
+  guardadaSinConexionMensaje: "The installation has been saved, but it could not connect to the server.",
+  guardadaConAvisoTitulo: "Installation saved with warning",
+  guardadaConAvisoMensaje: "The installation has been saved, but login could not be completed.",
+  guardadaTitulo: "Installation saved",
+  guardadaSinLoginMensaje: "The installation has been saved correctly, but it does not have Username and Password.",
+  guardadaConSesionMensaje: "The installation has been saved correctly and the session has been started.",
+  errorTitulo: "Error",
+  noGuardarMensaje: "The installation could not be saved.",
+  sinDatosTitulo: "No data to share",
+  sinDatosMensaje: "The installation does not contain any data.",
+noCompartirTitulo: "Could not share",
+noCompartirMensaje: "An error occurred while sharing the installation data.",
+  noSeHaPodidoConectar: "Could not connect",
+    noDatosInstalacion: "No data was found for this installation.",
+    ipNoConfigurada: "IP not configured",
+    instalacionSinServerIp: "The installation does not have a configured Server IP.",
+    revisaIpUsuarioClave: "Check the IP, user or password for this installation.",
+    errorConectarInstalacion: "An error occurred while connecting to the installation.",
+  qr: {
+    titulo: "QR code",
+    instalacionDosimac: "DOSIMAC installation",
+    sinDatosTitulo: "No data to generate QR",
+    sinDatosMensaje: "The installation does not contain any data.",
+    aviso: "This QR code contains installation data. Share it only with authorized people.",
+     tipoIncorrecto: "Incorrect type",
+        versionIncorrecta: "Incorrect version",
+        vacio: "empty",
+        vacia: "empty",
+        sinDatosInstalacion: "The QR code does not contain installation data.",
+        leidoVacio: "The QR code was read as empty.",
+        noContieneInstalacionValida: "This QR code does not contain a valid DOSIMAC installation.",
+        escanearQrInstalacion: "Scan installation QR",
+        escanearInstalacion: "Scan installation",
+  },
 
 
   No_hay_dispositivos: 'No devices',
@@ -1182,6 +1220,12 @@ conectandoInstalacionSeleccionada: "Connecting to the selected installation...",
       realizada: "Completed"
     },
 
+    orden: {
+      porFecha: "By date",
+      porCorral: "By pen",
+      porId: "By ID",
+    },
+
     tarjetas: {
       tareasPendientesMovimientos: "Pending movement tasks",
       idAnimal: "Animal ID",
@@ -1226,6 +1270,10 @@ conectandoInstalacionSeleccionada: "Connecting to the selected installation...",
       gestacion: "Gestation",
       maternidad: "Maternity"
     },
+    modalRealizar: {
+      confirmarTitulo: "Complete operation",
+      confirmarMensaje: "Are you sure you want to complete {{total}} selected tasks?",
+    },
 
     acciones: {
       filtros: "Filters",
@@ -1236,7 +1284,8 @@ conectandoInstalacionSeleccionada: "Connecting to the selected installation...",
       aceptar: "Accept",
       cancelar: "Cancel",
       confirmar: "Confirm",
-      validando: "Validating..."
+      validando: "Validating...",
+      realizar: "Complete",
     },
 
     orden: {
@@ -1366,7 +1415,8 @@ conectandoInstalacionSeleccionada: "Connecting to the selected installation...",
       tipoMovimiento: "Movement type",
       fecha: "Date",
       corral: "Pen",
-      idAnimal: "Animal ID"
+      idAnimal: "Animal ID",
+      seccion: "Section",
     },
 
     opciones: {

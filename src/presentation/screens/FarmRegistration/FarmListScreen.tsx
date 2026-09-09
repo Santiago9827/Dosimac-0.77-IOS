@@ -1,7 +1,3 @@
-/* eslint-disable react/no-unstable-nested-components */
-/* eslint-disable no-alert */
-/* eslint-disable react-native/no-inline-styles */
-/* eslint-disable prettier/prettier */
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -255,10 +251,10 @@ export const FarmListScreen = ({ navigation, route }) => {
       setValue(String(item.id));
       UseSetNewFarm(item.id);
 
-      
+
       mostrarModalConexion(
         'loading',
-        t('farmList.conectando'),
+        t('conectando'),
         t('conectandoInstalacionSeleccionada')
       );
 
@@ -267,8 +263,8 @@ export const FarmListScreen = ({ navigation, route }) => {
       if (!instalacionCompleta) {
         mostrarModalConexion(
           'error',
-          'No se ha podido conectar',
-          'No se han encontrado los datos de esta instalación.'
+          t('noSeHaPodidoConectar'),
+          t('noDatosInstalacion')
         );
         return;
       }
@@ -278,8 +274,8 @@ export const FarmListScreen = ({ navigation, route }) => {
       if (!serverIpLimpia) {
         mostrarModalConexion(
           'error',
-          'IP no configurada',
-          'La instalación no tiene Server IP configurada.'
+          t('ipNoConfigurada'),
+          t('instalacionSinServerIp')
         );
         return;
       }
@@ -302,9 +298,9 @@ export const FarmListScreen = ({ navigation, route }) => {
       if (!resultadoSesion.ok) {
         mostrarModalConexion(
           'error',
-          'No se ha podido conectar',
+          t('noSeHaPodidoConectar'),
           resultadoSesion.mensaje ||
-          'Revisa la IP, el usuario o la clave de esta instalación.'
+          t('revisaIpUsuarioClave')
         );
         return;
       }
@@ -334,8 +330,8 @@ export const FarmListScreen = ({ navigation, route }) => {
 
       mostrarModalConexion(
         'error',
-        'No se ha podido conectar',
-        error?.message || 'Ha ocurrido un error al conectar con la instalación.'
+        t('noSeHaPodidoConectar'),
+        error?.message || t('errorConectarInstalacion')
       );
     }
   };
@@ -395,15 +391,19 @@ export const FarmListScreen = ({ navigation, route }) => {
     const version = Number(contenido?.version);
 
     if (tipo !== 'DOSIMAC_INSTALLATION') {
-      throw new Error(`Tipo incorrecto: ${tipo || 'vacío'}`);
+      throw new Error(
+        `${t('qr.tipoIncorrecto')}: ${tipo || t('qr.vacio')}`
+      );
     }
 
     if (version !== 1) {
-      throw new Error(`Versión incorrecta: ${contenido?.version ?? 'vacía'}`);
+      throw new Error(
+        `${t('qr.versionIncorrecta')}: ${contenido?.version ?? t('qr.vacia')}`
+      );
     }
 
     if (!contenido?.data || typeof contenido.data !== 'object') {
-      throw new Error('El QR no contiene datos de instalación.');
+      throw new Error(t('qr.sinDatosInstalacion'));
     }
 
     const data = contenido.data;
@@ -462,7 +462,7 @@ export const FarmListScreen = ({ navigation, route }) => {
       textoQR = String(event?.nativeEvent?.codeStringValue ?? '').trim();
 
       if (!textoQR) {
-        throw new Error('El QR se ha leído vacío.');
+        throw new Error(t('qr.leidoVacio'));
       }
 
       textoQR = textoQR.replace(/^\uFEFF/, '');
@@ -496,7 +496,7 @@ export const FarmListScreen = ({ navigation, route }) => {
       mostrarModalConexion(
         'error',
         t('qrNoValido'),
-        error?.message || 'Este código QR no contiene una instalación DOSIMAC válida.'
+        error?.message || t('qr.noContieneInstalacionValida')
       );
     }
   };
@@ -511,7 +511,7 @@ export const FarmListScreen = ({ navigation, route }) => {
         <Appbar.BackAction onPress={goToHome} />
         <Appbar.Content title={t('common:Lista_instalaciones')} />
         <Appbar.Action
-          accessibilityLabel="Escanear QR de instalación"
+          accessibilityLabel={t('qr.escanearQrInstalacion')}
           icon={({ size, color }) => (
             <Ionicons
               name="scan-outline"
@@ -569,7 +569,7 @@ export const FarmListScreen = ({ navigation, route }) => {
         <View style={styles.scannerContainer}>
           <Appbar.Header elevated>
             <Appbar.BackAction onPress={cerrarScannerQR} />
-            <Appbar.Content title="Escanear instalación" />
+            <Appbar.Content title={t('qr.escanearInstalacion')} />
           </Appbar.Header>
 
           <View style={styles.scannerBody}>

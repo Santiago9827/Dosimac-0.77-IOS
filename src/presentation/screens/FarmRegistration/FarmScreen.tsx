@@ -24,7 +24,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import { IonIcon } from '../../components/shared/IonIcon';
 import { guardarBaseUrlDesdeServerIp, validarInstalacionActiva } from "../../../stores/ipConfig";
 import { sincronizarSesionInstalacion } from './sincronizarSesionInstalacion';
- import QRCode from 'react-native-qrcode-svg';
+import QRCode from 'react-native-qrcode-svg';
 
 export const FarmScreen = ({ navigation, route }) => {
   const [name, setName] = useState('');
@@ -37,8 +37,8 @@ export const FarmScreen = ({ navigation, route }) => {
   const [serverIp, setServerIp] = useState('');
   const [guardando, setGuardando] = useState(false);
   const [qrVisible, setQrVisible] = useState(false);
-const [qrData, setQrData] = useState('');
-const [qrInstallationName, setQrInstallationName] = useState('');
+  const [qrData, setQrData] = useState('');
+  const [qrInstallationName, setQrInstallationName] = useState('');
 
   const sfarm = farmStore((state) => state.farm);
   const UseSetNewFarm = farmStore((state) => state.UseSetNewFarm);
@@ -58,54 +58,43 @@ const [qrInstallationName, setQrInstallationName] = useState('');
 
   const compartirInstalacion = async () => {
     try {
-      const datosInstalacion: string[] = [
-        '📍 INSTALACIÓN DOSIMAC',
-        '',
-      ];
+    const datosInstalacion: string[] = [
+  `📍 ${t('compartir.tituloDosimac')}`,
+  '',
+];
 
       if (name.trim()) {
-        datosInstalacion.push(`🏠 Nombre: ${name.trim()}`);
+      datosInstalacion.push(`🏠 ${t('compartir.nombre')}: ${name.trim()}`);
+
       }
 
       if (location.trim()) {
-        datosInstalacion.push(`🌍 Localidad: ${location.trim()}`);
+       datosInstalacion.push(`🌍 ${t('compartir.localidad')}: ${location.trim()}`);
+
       }
 
       if (province.trim()) {
-        datosInstalacion.push(`📌 Provincia: ${province.trim()}`);
+datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
       }
 
       if (serverIp.trim()) {
-        datosInstalacion.push(
-          '',
-          `🌐 Dirección IP del servidor: ${serverIp.trim()}`
-        );
+       datosInstalacion.push(`🌐 ${t('compartir.direccionIpServidor')}: ${serverIp.trim()}`);
       }
 
       if (userName.trim()) {
-        datosInstalacion.push(
-          '',
-          `👤 Usuario: ${userName.trim()}`
-        );
+      datosInstalacion.push(`👤 ${t('compartir.usuario')}: ${userName.trim()}`);
       }
 
       if (password.trim()) {
-        datosInstalacion.push(
-          `🔑 Contraseña: ${password.trim()}`
-        );
+       datosInstalacion.push(`🔑 ${t('compartir.contrasena')}: ${password.trim()}`);
       }
 
       if (ssid.trim()) {
-        datosInstalacion.push(
-          '',
-          `📶 Red WiFi: ${ssid.trim()}`
-        );
+      datosInstalacion.push(`📶 ${t('compartir.redWifi')}: ${ssid.trim()}`);
       }
 
       if (wifiPassword.trim()) {
-        datosInstalacion.push(
-          `🔒 Contraseña WiFi: ${wifiPassword.trim()}`
-        );
+       datosInstalacion.push(`🔒 ${t('compartir.contrasenaWifi')}: ${wifiPassword.trim()}`);
       }
 
       const hayDatos =
@@ -120,8 +109,8 @@ const [qrInstallationName, setQrInstallationName] = useState('');
 
       if (!hayDatos) {
         Alert.alert(
-          'Sin datos para compartir',
-          'La instalación no contiene ningún dato.'
+          t('sinDatosTitulo'),
+          t('sinDatosMensaje')
         );
         return;
       }
@@ -129,58 +118,58 @@ const [qrInstallationName, setQrInstallationName] = useState('');
       const textoInstalacion = datosInstalacion.join('\n');
 
       await Share.share({
-        title: `Instalación DOSIMAC - ${name.trim() || 'Sin nombre'}`,
+        title: `${t('compartir.tituloShare')} - ${name.trim() || t('compartir.sinNombre')}`,
         message: textoInstalacion,
       });
     } catch (error: any) {
       console.log('Error al compartir la instalación:', error);
 
       Alert.alert(
-        'No se pudo compartir',
+        t('noCompartirTitulo'),
         error?.message ||
-        'Ha ocurrido un error al compartir los datos de la instalación.'
+        t('noCompartirMensaje'),
       );
     }
   };
 
   const abrirCodigoQR = () => {
-  const datosQR = {
-    type: 'DOSIMAC_INSTALLATION',
-    version: 1,
-    data: {
-      name: name.trim(),
-      location: location.trim(),
-      province: province.trim(),
-      serverIp: serverIp.trim(),
-      userName: userName.trim(),
-      password: password.trim(),
-      ssid: ssid.trim(),
-      wifiPassword: wifiPassword.trim(),
-    },
+    const datosQR = {
+      type: 'DOSIMAC_INSTALLATION',
+      version: 1,
+      data: {
+        name: name.trim(),
+        location: location.trim(),
+        province: province.trim(),
+        serverIp: serverIp.trim(),
+        userName: userName.trim(),
+        password: password.trim(),
+        ssid: ssid.trim(),
+        wifiPassword: wifiPassword.trim(),
+      },
+    };
+
+    const hayDatos =
+      name.trim() ||
+      location.trim() ||
+      province.trim() ||
+      serverIp.trim() ||
+      userName.trim() ||
+      password.trim() ||
+      ssid.trim() ||
+      wifiPassword.trim();
+
+    if (!hayDatos) {
+      Alert.alert(
+        t('qr.sinDatosTitulo'),
+        t('qr.sinDatosMensaje')
+      );
+      return;
+    }
+
+    setQrData(`DOSIMAC_INSTALLATION::${JSON.stringify(datosQR)}`);
+    setQrInstallationName(name.trim() || t('qr.instalacionDosimac'));
+    setQrVisible(true);
   };
-
-  const hayDatos =
-    name.trim() ||
-    location.trim() ||
-    province.trim() ||
-    serverIp.trim() ||
-    userName.trim() ||
-    password.trim() ||
-    ssid.trim() ||
-    wifiPassword.trim();
-
-  if (!hayDatos) {
-    Alert.alert(
-      'Sin datos para generar QR',
-      'La instalación no contiene ningún dato.'
-    );
-    return;
-  }
-
-  setQrData(`DOSIMAC_INSTALLATION::${JSON.stringify(datosQR)}`);
-  setQrInstallationName(name.trim() || 'Instalación DOSIMAC');
-  setQrVisible(true);
-};
 
   const setfarmdata = (farmData: farmFacility) => {
     setName(farmData.name);
@@ -218,36 +207,36 @@ const [qrInstallationName, setQrInstallationName] = useState('');
     setServerIp('');
   };
 
-const cargarInstalacionImportada = (importedFarm: any) => {
-  setName(importedFarm.name ?? '');
-  setLocation(importedFarm.location ?? '');
-  setProvince(importedFarm.province ?? '');
-  setServerIp(importedFarm.serverIp ?? '');
-  setUsername(importedFarm.userName ?? '');
-  setPassword(importedFarm.password ?? '');
-  setSsid(importedFarm.ssid ?? '');
-  setWifiPassword(importedFarm.wifiPassword ?? '');
-};
+  const cargarInstalacionImportada = (importedFarm: any) => {
+    setName(importedFarm.name ?? '');
+    setLocation(importedFarm.location ?? '');
+    setProvince(importedFarm.province ?? '');
+    setServerIp(importedFarm.serverIp ?? '');
+    setUsername(importedFarm.userName ?? '');
+    setPassword(importedFarm.password ?? '');
+    setSsid(importedFarm.ssid ?? '');
+    setWifiPassword(importedFarm.wifiPassword ?? '');
+  };
 
-useFocusEffect(
-  React.useCallback(() => {
-    if (route.params.isNewFarm) {
-      if (route.params.importedFarm) {
-        cargarInstalacionImportada(route.params.importedFarm);
+  useFocusEffect(
+    React.useCallback(() => {
+      if (route.params.isNewFarm) {
+        if (route.params.importedFarm) {
+          cargarInstalacionImportada(route.params.importedFarm);
+        } else {
+          Inicilizefarmdata();
+        }
       } else {
-        Inicilizefarmdata();
+        fetchFarmData(route.params.id);
       }
-    } else {
-      fetchFarmData(route.params.id);
-    }
 
-    return () => { };
-  }, [
-    route.params?.id,
-    route.params?.isNewFarm,
-    route.params?.importedFarm,
-  ])
-);
+      return () => { };
+    }, [
+      route.params?.id,
+      route.params?.isNewFarm,
+      route.params?.importedFarm,
+    ])
+  );
 
   const volverConAviso = (titulo: string, mensaje: string) => {
     Alert.alert(
@@ -273,16 +262,16 @@ useFocusEffect(
 
     if (!serverIpLimpia) {
       Alert.alert(
-        "IP no configurada",
-        "Introduce la Dirección IP del Servidor."
+        t("ipNoConfiguradaTitulo"),
+        t("ipNoConfiguradaMensaje"),
       );
       return;
     }
 
     if (tieneUsername !== tienePassword) {
       Alert.alert(
-        "Datos incompletos",
-        "Rellena Username y Clave, o deja ambos campos vacíos."
+        t("datosIncompletosTitulo"),
+        t("datosIncompletosMensaje"),
       );
       return;
     }
@@ -358,9 +347,9 @@ useFocusEffect(
        */
       if (!disponibilidad.ok) {
         Alert.alert(
-          "Instalación guardada sin conexión",
+          t("guardadaSinConexionTitulo"),
           disponibilidad.mensaje ||
-          "La instalación se ha guardado, pero no se ha podido conectar con el servidor."
+          t("guardadaSinConexionMensaje"),
         );
 
         navigation.goBack();
@@ -375,9 +364,9 @@ useFocusEffect(
 
       if (!resultadoSesion.ok) {
         Alert.alert(
-          "Instalación guardada con aviso",
+          t("guardadaConAvisoTitulo"),
           resultadoSesion.mensaje ||
-          "La instalación se ha guardado, pero no se pudo iniciar sesión."
+          t("guardadaConAvisoMensaje"),
         );
 
         navigation.goBack();
@@ -386,8 +375,8 @@ useFocusEffect(
 
       if (resultadoSesion.tipo === "sin_login") {
         Alert.alert(
-          "Instalación guardada",
-          "La instalación se ha guardado correctamente, pero no tiene Username y Clave."
+          t("guardadaTitulo"),
+          t("guardadaSinLoginMensaje"),
         );
 
         navigation.goBack();
@@ -395,15 +384,15 @@ useFocusEffect(
       }
 
       Alert.alert(
-        "Instalación guardada",
-        "La instalación se ha guardado correctamente y la sesión se ha iniciado."
+        t("guardadaTitulo"),
+        t("guardadaConSesionMensaje"),
       );
 
       navigation.goBack();
     } catch (error: any) {
       Alert.alert(
-        "Error",
-        error?.message || "No se pudo guardar la instalación."
+        t("errorTitulo"),
+        error?.message || t("noGuardarMensaje"),
       );
     } finally {
       setGuardando(false);
@@ -439,15 +428,15 @@ useFocusEffect(
         <Appbar.Content title={t('common:DetallesInstalacion')} />
 
         <Appbar.Action
-    icon={(props) => (
-      <MaterialCommunityIcons
-        name="qrcode"
-        size={props.size}
-        color={props.color}
-      />
-    )}
-    onPress={abrirCodigoQR}
-  />
+          icon={(props) => (
+            <MaterialCommunityIcons
+              name="qrcode"
+              size={props.size}
+              color={props.color}
+            />
+          )}
+          onPress={abrirCodigoQR}
+        />
 
         <Appbar.Action
           icon={(props) => (
@@ -509,7 +498,7 @@ useFocusEffect(
             <TextInput
               label={t("NombreGranja")}
               mode="outlined"
-              placeholder="Nombre de la granja"
+              placeholder={t('nombreGranja')}
               value={name}
               onChangeText={setName}
             />
@@ -517,7 +506,7 @@ useFocusEffect(
             <TextInput
               label={t("Localidad")}
               mode="outlined"
-              placeholder="Población"
+              placeholder={t('Localidad')}
               value={location}
               onChangeText={setLocation}
             />
@@ -525,7 +514,7 @@ useFocusEffect(
             <TextInput
               label={t("Provincia")}
               mode="outlined"
-              placeholder="Provincia"
+              placeholder={t('Provincia')}
               value={province}
               onChangeText={setProvince}
             />
@@ -534,7 +523,7 @@ useFocusEffect(
               keyboardType="default"
               label={t("Server")}
               mode="outlined"
-              placeholder="IP Servidor"
+              placeholder={t('Server')}
               value={serverIp}
               onChangeText={setServerIp}
             />
@@ -542,7 +531,7 @@ useFocusEffect(
             <TextInput
               label={t("username")}
               mode="outlined"
-              placeholder="Nombre usuario"
+              placeholder={t("username")}
               value={userName}
               onChangeText={setUsername}
             />
@@ -550,7 +539,7 @@ useFocusEffect(
             <TextInput
               label={t("password")}
               mode="outlined"
-              placeholder="Password usuario"
+              placeholder={t("password")}
               value={password}
               onChangeText={setPassword}
               secureTextEntry={UserSecureEntry}
@@ -572,7 +561,7 @@ useFocusEffect(
             <TextInput
               label={t("NombreWifi")}
               mode="outlined"
-              placeholder="Nombre red WIFI"
+              placeholder={t("NombreWifi")}
               value={ssid}
               onChangeText={setSsid}
             />
@@ -580,7 +569,7 @@ useFocusEffect(
             <TextInput
               label={t("PasswordWifi")}
               mode="outlined"
-              placeholder="Wifi Password"
+              placeholder={t("PasswordWifi")}
               value={wifiPassword}
               onChangeText={setWifiPassword}
               secureTextEntry={flatTextSecureEntry}
@@ -609,63 +598,62 @@ useFocusEffect(
               onPress={submitData}
             >
               <Text style={styles.texto}>
-                {guardando ? "Guardando..." : t('common:Guardar')}
+                {guardando ? t('saving') : t('Guardar')}
               </Text>
             </Pressable>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
       <Modal
-  visible={qrVisible}
-  transparent
-  animationType="fade"
-  onRequestClose={() => setQrVisible(false)}
->
-  <View style={styles.modalOverlay}>
-    <View style={styles.qrModalCard}>
-      <View style={styles.qrIconBox}>
-        <MaterialCommunityIcons
-          name="qrcode"
-          size={42}
-          color="#0F766E"
-        />
-      </View>
-
-      <Text style={styles.qrModalTitle}>
-        Código QR
-      </Text>
-
-      <Text style={styles.qrInstallationName}>
-        {qrInstallationName}
-      </Text>
-
-      <View style={styles.qrBox}>
-        {qrData ? (
-          <QRCode
-            value={qrData}
-            size={240}
-          />
-        ) : null}
-      </View>
-
-      <Text style={styles.qrWarning}>
-        Este código QR contiene datos de la instalación.
-        Compártelo únicamente con personas autorizadas.
-      </Text>
-
-      <Pressable
-        style={styles.qrCloseButton}
-        onPress={() => setQrVisible(false)}
+        visible={qrVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setQrVisible(false)}
       >
-        <Text style={styles.qrCloseButtonText}>
-          Cerrar
-        </Text>
-      </Pressable>
-    </View>
-  </View>
-</Modal>
+        <View style={styles.modalOverlay}>
+          <View style={styles.qrModalCard}>
+            <View style={styles.qrIconBox}>
+              <MaterialCommunityIcons
+                name="qrcode"
+                size={42}
+                color="#0F766E"
+              />
+            </View>
+
+            <Text style={styles.qrModalTitle}>
+              {t('qr.titulo')}
+            </Text>
+
+            <Text style={styles.qrInstallationName}>
+              {qrInstallationName}
+            </Text>
+
+            <View style={styles.qrBox}>
+              {qrData ? (
+                <QRCode
+                  value={qrData}
+                  size={240}
+                />
+              ) : null}
+            </View>
+
+            <Text style={styles.qrWarning}>
+              {t('qr.aviso')}
+            </Text>
+
+            <Pressable
+              style={styles.qrCloseButton}
+              onPress={() => setQrVisible(false)}
+            >
+              <Text style={styles.qrCloseButtonText}>
+                {t('cerrar')}
+              </Text>
+            </Pressable>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
-    
+
   );
 };
 
@@ -690,80 +678,80 @@ const styles = StyleSheet.create({
     color: 'white',
   },
   modalOverlay: {
-  flex: 1,
-  backgroundColor: 'rgba(15, 23, 42, 0.45)',
-  alignItems: 'center',
-  justifyContent: 'center',
-  paddingHorizontal: 24,
-},
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.45)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+  },
 
-qrModalCard: {
-  width: '100%',
-  maxWidth: 370,
-  backgroundColor: '#FFFFFF',
-  borderRadius: 28,
-  padding: 24,
-  alignItems: 'center',
-  borderWidth: 1,
-  borderColor: '#E2E8F0',
-},
+  qrModalCard: {
+    width: '100%',
+    maxWidth: 370,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 28,
+    padding: 24,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
 
-qrIconBox: {
-  width: 76,
-  height: 76,
-  borderRadius: 38,
-  backgroundColor: '#CCFBF1',
-  alignItems: 'center',
-  justifyContent: 'center',
-  marginBottom: 16,
-},
+  qrIconBox: {
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    backgroundColor: '#CCFBF1',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 16,
+  },
 
-qrModalTitle: {
-  color: '#0F172A',
-  fontSize: 24,
-  fontWeight: '900',
-  textAlign: 'center',
-},
+  qrModalTitle: {
+    color: '#0F172A',
+    fontSize: 24,
+    fontWeight: '900',
+    textAlign: 'center',
+  },
 
-qrInstallationName: {
-  color: '#64748B',
-  fontSize: 16,
-  fontWeight: '800',
-  textAlign: 'center',
-  marginTop: 6,
-  marginBottom: 20,
-},
+  qrInstallationName: {
+    color: '#64748B',
+    fontSize: 16,
+    fontWeight: '800',
+    textAlign: 'center',
+    marginTop: 6,
+    marginBottom: 20,
+  },
 
-qrBox: {
-  backgroundColor: '#FFFFFF',
-  padding: 18,
-  borderRadius: 20,
-  borderWidth: 1,
-  borderColor: '#E2E8F0',
-  marginBottom: 20,
-},
+  qrBox: {
+    backgroundColor: '#FFFFFF',
+    padding: 18,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    marginBottom: 20,
+  },
 
-qrWarning: {
-  color: '#64748B',
-  fontSize: 14,
-  fontWeight: '700',
-  textAlign: 'center',
-  lineHeight: 21,
-},
+  qrWarning: {
+    color: '#64748B',
+    fontSize: 14,
+    fontWeight: '700',
+    textAlign: 'center',
+    lineHeight: 21,
+  },
 
-qrCloseButton: {
-  width: '100%',
-  height: 50,
-  borderRadius: 16,
-  backgroundColor: '#0F766E',
-  alignItems: 'center',
-  justifyContent: 'center',
-  marginTop: 22,
-},
+  qrCloseButton: {
+    width: '100%',
+    height: 50,
+    borderRadius: 16,
+    backgroundColor: '#0F766E',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 22,
+  },
 
-qrCloseButtonText: {
-  color: '#FFFFFF',
-  fontSize: 16,
-  fontWeight: '900',
-},
+  qrCloseButtonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '900',
+  },
 });

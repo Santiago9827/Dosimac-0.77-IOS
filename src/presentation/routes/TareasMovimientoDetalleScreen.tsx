@@ -645,6 +645,8 @@ function BarraAccionesTareas({
                 onPress={onMarcarRealizadas}
                 style={[
                     styles.actionButtonMain,
+                    totalSeleccionadas > 0 &&
+                    styles.actionButtonMainActive,
                     (marcandoRealizadas ||
                         totalSeleccionadas === 0) &&
                     styles.actionButtonMainDisabled,
@@ -660,10 +662,8 @@ function BarraAccionesTareas({
                     {marcandoRealizadas
                         ? t('tareasMovimientosDetalle.acciones.marcando')
                         : totalSeleccionadas > 0
-                            ? t('tareasMovimientosDetalle.acciones.marcarSeleccionadas', {
-                                total: totalSeleccionadas,
-                            })
-                            : t('tareasMovimientosDetalle.acciones.marcarRealizado')}
+                            ? `${t('tareasMovimientosDetalle.acciones.realizar')} (${totalSeleccionadas})`
+                            : t('tareasMovimientosDetalle.acciones.realizar')}
                 </Text>
             </TouchableOpacity>
 
@@ -789,8 +789,8 @@ function CardTarea({
         : '#FFF1E8';
 
     const bordeSuave = esMovimientoEntrada
-        ? '#A7F3D0'
-        : '#FED7AA';
+        ? '#5EEAD4'
+        : '#FDBA74';
 
     const iconoOperacion: string =
         esMovimientoEntrada
@@ -1036,6 +1036,83 @@ function ModalResultadoTareas({
                             {t('tareasMovimientosDetalle.acciones.aceptar')}
                         </Text>
                     </TouchableOpacity>
+                </View>
+            </View>
+        </Modal>
+    );
+}
+
+function ModalConfirmarRealizar({
+    visible,
+    total,
+    marcandoRealizadas,
+    onCancelar,
+    onConfirmar,
+}: {
+    visible: boolean;
+    total: number;
+    marcandoRealizadas: boolean;
+    onCancelar: () => void;
+    onConfirmar: () => void;
+}) {
+    const { t } = useTranslation();
+
+    return (
+        <Modal
+            visible={visible}
+            transparent
+            animationType="fade"
+            onRequestClose={onCancelar}
+        >
+            <View style={styles.modalOverlay}>
+                <View style={styles.modalCard}>
+                    <View style={styles.modalIconBoxRealizar}>
+                        <Ionicons
+                            name="checkmark-done-outline"
+                            size={42}
+                            color={GREEN}
+                        />
+                    </View>
+
+                    <Text style={styles.modalTitle}>
+                        {t('tareasMovimientosDetalle.modalRealizar.confirmarTitulo')}
+                    </Text>
+
+                    <Text style={styles.modalMessage}>
+                        {t('tareasMovimientosDetalle.modalRealizar.confirmarMensaje', {
+                            total,
+                        })}
+                    </Text>
+
+                    <View style={styles.modalButtonsRow}>
+                        <TouchableOpacity
+                            activeOpacity={0.85}
+                            disabled={marcandoRealizadas}
+                            onPress={onCancelar}
+                            style={styles.modalButtonSecondary}
+                        >
+                            <Text style={styles.modalButtonSecondaryText}>
+                                {t('tareasMovimientosDetalle.acciones.cancelar')}
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            activeOpacity={0.85}
+                            disabled={marcandoRealizadas}
+                            onPress={onConfirmar}
+                            style={[
+                                styles.modalButtonRealizar,
+                                marcandoRealizadas &&
+                                styles.actionButtonMainDisabled,
+                            ]}
+                        >
+                            <Text style={styles.modalButtonText}>
+                                {marcandoRealizadas
+                                    ? t('tareasMovimientosDetalle.acciones.marcando')
+                                    : t('tareasMovimientosDetalle.acciones.realizar')}
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
                 </View>
             </View>
         </Modal>
@@ -1307,6 +1384,10 @@ function TareasListaTab({
 
     const [marcandoRealizadas, setMarcandoRealizadas] =
         useState(false);
+    const [
+        modalConfirmarRealizarVisible,
+        setModalConfirmarRealizarVisible,
+    ] = useState(false);
 
     const [modalResultado, setModalResultado] =
         useState<ModalResultadoState>({
@@ -1595,6 +1676,29 @@ function TareasListaTab({
     const tareasSeleccionadas = tareas.filter(
         (tarea) => tareasMarcadas[tarea.id]
     );
+    const abrirModalConfirmarRealizar = () => {
+        if (
+            tareasSeleccionadas.length === 0 ||
+            marcandoRealizadas
+        ) {
+            return;
+        }
+
+        setModalConfirmarRealizarVisible(true);
+    };
+
+    const cancelarRealizarTareas = () => {
+        if (marcandoRealizadas) {
+            return;
+        }
+
+        setModalConfirmarRealizarVisible(false);
+    };
+
+    const confirmarRealizarTareas = () => {
+        setModalConfirmarRealizarVisible(false);
+        marcarTareasRealizadas();
+    };
 
     const enviarTareasSeleccionadas = async (
         idCorralInternoMaternidad?: number,
@@ -2024,7 +2128,7 @@ function TareasListaTab({
                 onCambiarOrden={cambiarOrden}
                 totalSeleccionadas={tareasSeleccionadas.length}
                 marcandoRealizadas={marcandoRealizadas}
-                onMarcarRealizadas={marcarTareasRealizadas}
+                onMarcarRealizadas={abrirModalConfirmarRealizar}
             />
 
             {desplegableOrdenVisible && (
@@ -2118,6 +2222,13 @@ function TareasListaTab({
                         />
                     ))}
             </ScrollView>
+            <ModalConfirmarRealizar
+                visible={modalConfirmarRealizarVisible}
+                total={tareasSeleccionadas.length}
+                marcandoRealizadas={marcandoRealizadas}
+                onCancelar={cancelarRealizarTareas}
+                onConfirmar={confirmarRealizarTareas}
+            />
 
             <ModalResultadoTareas
                 visible={modalResultado.visible}
@@ -2341,39 +2452,38 @@ const styles = StyleSheet.create({
         opacity: 0.45,
     },
     corralResumenBox: {
-        minWidth: 126,
-        borderRadius: 18,
-        borderWidth: 1.5,
-        paddingHorizontal: 12,
-        paddingVertical: 12,
+        minWidth: 104,
+        borderRadius: 15,
+        borderWidth: 2,
+        paddingHorizontal: 10,
+        paddingVertical: 9,
         alignItems: 'flex-end',
         justifyContent: 'flex-start',
     },
     corralResumenLabel: {
         color: MUTED,
-        fontSize: 12,
+        fontSize: 11,
         fontWeight: '800',
-        marginBottom: 8,
+        marginBottom: 5,
         textAlign: 'right',
     },
-
     corralResumenValue: {
         color: TEXT,
-        fontSize: 30,
-        lineHeight: 35,
+        fontSize: 25,
+        lineHeight: 29,
         fontWeight: '900',
         textAlign: 'right',
     },
 
     fechaDetalleBox: {
-        minHeight: 58,
-        borderRadius: 18,
-        borderWidth: 1.5,
-        borderColor: '#DDD6FE',
+        minHeight: 44,
+        borderRadius: 14,
+        borderWidth: 2,
+        borderColor: '#C4B5FD',
         backgroundColor: '#F5F3FF',
-        paddingHorizontal: 12,
-        paddingVertical: 10,
-        marginBottom: 12,
+        paddingHorizontal: 10,
+        paddingVertical: 7,
+        marginBottom: 0,
 
         flexDirection: 'row',
         alignItems: 'center',
@@ -2386,28 +2496,28 @@ const styles = StyleSheet.create({
     },
 
     fechaIconBox: {
-        width: 38,
-        height: 38,
-        borderRadius: 12,
+        width: 30,
+        height: 30,
+        borderRadius: 10,
         backgroundColor: '#EDE9FE',
 
         alignItems: 'center',
         justifyContent: 'center',
 
-        marginRight: 10,
+        marginRight: 6,
     },
 
     fechaDetalleLabel: {
         color: '#5B21B6',
-        fontSize: 16,
+        fontSize: 14,
         fontWeight: '900',
     },
 
     fechaDetalleValue: {
         color: PURPLE,
-        fontSize: 18,
+        fontSize: 16,
         fontWeight: '900',
-        marginLeft: 10,
+        marginLeft: 8,
     },
     screen: {
         flex: 1,
@@ -2471,6 +2581,9 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 6,
+    },
+    actionButtonMainActive: {
+        backgroundColor: GREEN,
     },
 
     actionText: {
@@ -2539,38 +2652,38 @@ const styles = StyleSheet.create({
 
     taskCard: {
         backgroundColor: CARD,
-        borderRadius: 22,
+        borderRadius: 18,
         overflow: 'hidden',
         borderWidth: 1,
         borderColor: BORDER,
-        marginBottom: 14,
+        marginBottom: 10,
 
         shadowColor: '#0F172A',
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
+        shadowOpacity: 0.05,
+        shadowRadius: 7,
         shadowOffset: {
             width: 0,
-            height: 5,
+            height: 3,
         },
 
-        elevation: 4,
+        elevation: 2,
     },
 
     taskCardSelected: {
         borderColor: '#7C3AED',
-        borderWidth: 2,
+        borderWidth: 1.5,
         shadowColor: PURPLE,
-        shadowOpacity: 0.16,
+        shadowOpacity: 0.12,
+        elevation: 3,
     },
-
     taskAccent: {
         height: 6,
     },
 
     taskBody: {
-        paddingHorizontal: 17,
-        paddingTop: 14,
-        paddingBottom: 17,
+        paddingHorizontal: 12,
+        paddingTop: 10,
+        paddingBottom: 12,
         backgroundColor: '#FFFFFF',
     },
 
@@ -2578,9 +2691,8 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        marginBottom: 14,
+        marginBottom: 10,
     },
-
     operationHeader: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -2589,27 +2701,26 @@ const styles = StyleSheet.create({
     },
 
     operationIconBadge: {
-        width: 40,
-        height: 40,
-        borderRadius: 13,
-        borderWidth: 1.5,
+        width: 34,
+        height: 34,
+        borderRadius: 12,
+        borderWidth: 2,
 
         alignItems: 'center',
         justifyContent: 'center',
 
-        marginRight: 10,
+        marginRight: 8,
     },
 
     operationHeaderText: {
         flex: 1,
-        fontSize: 17,
+        fontSize: 16,
         fontWeight: '900',
     },
-
     checkbox: {
-        width: 36,
-        height: 36,
-        borderRadius: 11,
+        width: 32,
+        height: 32,
+        borderRadius: 10,
         borderWidth: 2,
         borderColor: '#CBD5E1',
         backgroundColor: '#FFFFFF',
@@ -2626,40 +2737,37 @@ const styles = StyleSheet.create({
     infoRow: {
         flexDirection: 'row',
         alignItems: 'stretch',
-        gap: 12,
-        marginBottom: 12,
+        gap: 8,
+        marginBottom: 9,
     },
-
     animalBlock: {
         flex: 1.25,
-        borderRadius: 18,
-        borderWidth: 1.5,
-        paddingHorizontal: 14,
-        paddingVertical: 12,
+        borderRadius: 15,
+        borderWidth: 2,
+        paddingHorizontal: 11,
+        paddingVertical: 9,
         justifyContent: 'center',
     },
-
     informationLabel: {
         color: MUTED,
-        fontSize: 12,
+        fontSize: 11,
         fontWeight: '800',
-        marginBottom: 2,
+        marginBottom: 1,
     },
 
     animalId: {
         color: TEXT,
-        fontSize: 30,
-        lineHeight: 35,
+        fontSize: 25,
+        lineHeight: 29,
         fontWeight: '900',
-        marginBottom: 4,
+        marginBottom: 2,
     },
 
     crotalSmall: {
         color: '#64748B',
-        fontSize: 12,
+        fontSize: 11,
         fontWeight: '700',
     },
-
     dateBox: {
         minWidth: 126,
         borderRadius: 18,
@@ -2902,5 +3010,24 @@ const styles = StyleSheet.create({
         fontSize: 30,
         lineHeight: 34,
         fontWeight: '900',
+    },
+
+    modalIconBoxRealizar: {
+        width: 74,
+        height: 74,
+        borderRadius: 24,
+        backgroundColor: '#ECFDF5',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginBottom: 16,
+    },
+
+    modalButtonRealizar: {
+        flex: 1,
+        height: 48,
+        borderRadius: 16,
+        backgroundColor: GREEN,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });

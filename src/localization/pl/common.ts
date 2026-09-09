@@ -5,6 +5,7 @@ export default {
   welcome: 'Witamy',
   change_language: 'Zmień język',
   Tabs: 'Strona główna',
+  cerrar: "Zamknij",
 
   Lista_instalaciones: 'Instalacje',
   Maintenance: 'Konserwacja',
@@ -39,20 +40,35 @@ export default {
   colocaQrInstalacionCamara: "Umieść kod QR instalacji w obszarze kamery.",
   escaneaCodigoQr: "Zeskanuj kod QR",
   permisoCamaraNecesario: "Wymagane uprawnienie do aparatu",
-permisoCamaraQrTexto: "Musisz zezwolić na dostęp do aparatu, aby zeskanować kod QR.",
-qrNoValido: "Nieprawidłowy kod QR",
-qrNoEsInstalacionDosimac: "To nie jest kod QR instalacji DOSIMAC.",
-ipAplicadaSinCredenciales: "Adres IP został zastosowany poprawnie, ale ta instalacja nie ma Username ani hasła.",
-instalacionSeleccionada: "Wybrano instalację",
-conexionExitosa: "Połączenie udane",
-instalacionConectadaCorrectamente: "Instalacja została połączona poprawnie.",
-noPuedeConectarInstalacionSeleccionada: "Nie można połączyć się z wybraną instalacją. Sprawdź sieć WiFi lub adres IP serwera.",
+  permisoCamaraQrTexto: "Musisz zezwolić na dostęp do aparatu, aby zeskanować kod QR.",
+  qrNoValido: "Nieprawidłowy kod QR",
+  qrNoEsInstalacionDosimac: "To nie jest kod QR instalacji DOSIMAC.",
+  ipAplicadaSinCredenciales: "Adres IP został zastosowany poprawnie, ale ta instalacja nie ma Username ani hasła.",
+  instalacionSeleccionada: "Wybrano instalację",
+  conexionExitosa: "Połączenie udane",
+  instalacionConectadaCorrectamente: "Instalacja została połączona poprawnie.",
+  noPuedeConectarInstalacionSeleccionada: "Nie można połączyć się z wybraną instalacją. Sprawdź sieć WiFi lub adres IP serwera.",
   conectando: "Łączenie",
-conectandoInstalacionSeleccionada: "Łączenie z wybraną instalacją...",
+  conectandoInstalacionSeleccionada: "Łączenie z wybraną instalacją...",
+  ipNoConfiguradaTitulo: "Adres IP nie jest skonfigurowany",
+  ipNoConfiguradaMensaje: "Wprowadź adres IP serwera.",
+  datosIncompletosTitulo: "Niekompletne dane",
+  datosIncompletosMensaje: "Wpisz nazwę użytkownika i hasło albo pozostaw oba pola puste.",
+  guardadaSinConexionTitulo: "Instalacja zapisana bez połączenia",
+  guardadaSinConexionMensaje: "Instalacja została zapisana, ale nie udało się połączyć z serwerem.",
+  guardadaConAvisoTitulo: "Instalacja zapisana z ostrzeżeniem",
+  guardadaConAvisoMensaje: "Instalacja została zapisana, ale nie udało się zalogować.",
+  guardadaTitulo: "Instalacja zapisana",
+  guardadaSinLoginMensaje: "Instalacja została poprawnie zapisana, ale nie ma nazwy użytkownika ani hasła.",
+  guardadaConSesionMensaje: "Instalacja została poprawnie zapisana i sesja została rozpoczęta.",
+  errorTitulo: "Błąd",
+  noGuardarMensaje: "Nie udało się zapisać instalacji.",
+  sinDatosTitulo: "Brak danych do udostępnienia",
+  sinDatosMensaje: "Instalacja nie zawiera żadnych danych.",
+  noCompartirTitulo: "Nie udało się udostępnić",
+  noCompartirMensaje: "Wystąpił błąd podczas udostępniania danych instalacji.",
 
-
-
-No_hay_dispositivos: 'Brak urządzeń',
+  No_hay_dispositivos: 'Brak urządzeń',
   Aviso: 'Uwaga',
   SearchingDevices: 'Wyszukiwanie urządzeń...',
   NoSePuedeBorrarGranja: 'Nie można usunąć nowej farmy',
@@ -77,7 +93,27 @@ No_hay_dispositivos: 'Brak urządzeń',
   Corralnovalida: "Nieprawidłowy numer kojca",
   NumeroMaquinanovalida: "Nieprawidłowy numer maszyny",
   configuarIntalacion: "Należy skonfigurować instalację przed użyciem tej funkcji",
+  noSeHaPodidoConectar: "Nie udało się połączyć",
+  noDatosInstalacion: "Nie znaleziono danych tej instalacji.",
+  ipNoConfigurada: "Adres IP nie jest skonfigurowany",
+  instalacionSinServerIp: "Instalacja nie ma skonfigurowanego adresu Server IP.",
+  revisaIpUsuarioClave: "Sprawdź IP, użytkownika lub hasło tej instalacji.",
+  errorConectarInstalacion: "Wystąpił błąd podczas łączenia z instalacją.",
 
+
+  compartir: {
+    tituloDosimac: "INSTALACJA DOSIMAC",
+    nombre: "Nazwa",
+    localidad: "Miejscowość",
+    provincia: "Prowincja",
+    direccionIpServidor: "Adres IP serwera",
+    usuario: "Użytkownik",
+    contrasena: "Hasło",
+    redWifi: "Sieć WiFi",
+    contrasenaWifi: "Hasło WiFi",
+    tituloShare: "Instalacja DOSIMAC",
+    sinNombre: "Bez nazwy",
+  },
   login_title: "Zaloguj się",
   login_subtitle: "Wprowadź swoje dane. Przed zalogowaniem konieczne jest skonfigurowanie adresu IP w menu Konfiguracja IP.",
   login_username: "Użytkownik",
@@ -501,6 +537,22 @@ No_hay_dispositivos: 'Brak urządzeń',
     out_of_gestation: "Poza ciążą",
     out_of_maternity: "Poza macierzyństwem"
   },
+
+  qr: {
+    titulo: "Kod QR",
+    instalacionDosimac: "Instalacja DOSIMAC",
+    sinDatosTitulo: "Brak danych do wygenerowania kodu QR",
+    sinDatosMensaje: "Instalacja nie zawiera żadnych danych.",
+    aviso: "Ten kod QR zawiera dane instalacji. Udostępniaj go wyłącznie osobom upoważnionym.",
+    noSeHaPodidoConectar: "Nie udało się połączyć",
+    noDatosInstalacion: "Nie znaleziono danych tej instalacji.",
+    ipNoConfigurada: "Adres IP nie jest skonfigurowany",
+    instalacionSinServerIp: "Instalacja nie ma skonfigurowanego adresu Server IP.",
+    revisaIpUsuarioClave: "Sprawdź IP, użytkownika lub hasło tej instalacji.",
+    errorConectarInstalacion: "Wystąpił błąd podczas łączenia z instalacją.",
+
+  },
+
 
 
   Reader_readingTitle: "Odczyt kolczyków",
@@ -949,10 +1001,10 @@ No_hay_dispositivos: 'Brak urządzeń',
     link: "Naciśnij tutaj",
   },
   generalHome: {
-servidorCtifeedDesactualizadoTitulo: "Nieaktualny serwer CTIFEED",
+    servidorCtifeedDesactualizadoTitulo: "Nieaktualny serwer CTIFEED",
     servidorCtifeedDesactualizadoTexto: "Aby użyć tej funkcji, należy zaktualizować serwer CTIFEED.",
     tareasMovimientosTitulo: "Zadania przemieszczeń",
-tareasMovimientosDescripcion: "Podgląd i zarządzanie oczekującymi zadaniami przemieszczeń.",
+    tareasMovimientosDescripcion: "Podgląd i zarządzanie oczekującymi zadaniami przemieszczeń.",
     movementAnimalTitle: "Ruch zwierząt",
     readerDescription: "Czytnik kolczyków.",
     keyboardDescription: "Klawiatura",
@@ -1156,6 +1208,11 @@ tareasMovimientosDescripcion: "Podgląd i zarządzanie oczekującymi zadaniami p
       salida: "Wyjście",
       realizada: "Wykonano"
     },
+    orden: {
+      porFecha: "Według daty",
+      porCorral: "Według kojca",
+      porId: "Według ID",
+    },
 
     tarjetas: {
       tareasPendientesMovimientos: "Oczekujące zadania ruchu",
@@ -1210,13 +1267,19 @@ tareasMovimientosDescripcion: "Podgląd i zarządzanie oczekującymi zadaniami p
       aceptar: "Akceptuj",
       cancelar: "Anuluj",
       confirmar: "Potwierdź",
-      validando: "Sprawdzanie..."
+      validando: "Sprawdzanie...",
+      realizar: "Wykonaj",
+    },
+    modalRealizar: {
+      confirmarTitulo: "Wykonaj operację",
+      confirmarMensaje: "Czy na pewno chcesz wykonać {{total}} wybranych zadań?",
     },
 
     orden: {
       corralAscendente: "Kojec rosnąco",
       corralDescendente: "Kojec malejąco"
     },
+
 
     operaciones: {
       entrada: "Wejście",
@@ -1340,7 +1403,8 @@ tareasMovimientosDescripcion: "Podgląd i zarządzanie oczekującymi zadaniami p
       tipoMovimiento: "Typ ruchu",
       fecha: "Data",
       corral: "Kojec",
-      idAnimal: "ID zwierzęcia"
+      idAnimal: "ID zwierzęcia",
+      seccion: "Sekcja",
     },
 
     opciones: {

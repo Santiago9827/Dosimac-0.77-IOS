@@ -5,6 +5,7 @@ export default {
   welcome: 'Benvenuto',
   change_language: 'Cambia lingua',
   Tabs: 'Home',
+  cerrar: "Chiudi",
 
   Lista_instalaciones: 'Installazioni',
   Maintenance: 'Manutenzione',
@@ -49,7 +50,59 @@ export default {
   noPuedeConectarInstalacionSeleccionada: "Impossibile connettersi all’installazione selezionata. Controlla la rete WiFi o l’IP del server.",
   conectando: "Connessione in corso",
 conectandoInstalacionSeleccionada: "Connessione all’installazione selezionata...",
+ipNoConfiguradaTitulo: "IP non configurato",
+ipNoConfiguradaMensaje: "Inserisci l’indirizzo IP del server.",
+datosIncompletosTitulo: "Dati incompleti",
+datosIncompletosMensaje: "Compila Username e password, oppure lascia entrambi i campi vuoti.",
+guardadaSinConexionTitulo: "Installazione salvata senza connessione",
+guardadaSinConexionMensaje: "L’installazione è stata salvata, ma non è stato possibile connettersi al server.",
+guardadaConAvisoTitulo: "Installazione salvata con avviso",
+guardadaConAvisoMensaje: "L’installazione è stata salvata, ma non è stato possibile effettuare l’accesso.",
+guardadaTitulo: "Installazione salvata",
+guardadaSinLoginMensaje: "L’installazione è stata salvata correttamente, ma non ha Username e password.",
+guardadaConSesionMensaje: "L’installazione è stata salvata correttamente e la sessione è stata avviata.",
+errorTitulo: "Errore",
+noGuardarMensaje: "Non è stato possibile salvare l’installazione.",
+sinDatosTitulo: "Nessun dato da condividere",
+sinDatosMensaje: "L’installazione non contiene alcun dato.",
+noCompartirTitulo: "Impossibile condividere",
+noCompartirMensaje: "Si è verificato un errore durante la condivisione dei dati dell’installazione.",
+compartir: {
+    tituloDosimac: "INSTALLAZIONE DOSIMAC",
+    nombre: "Nome",
+    localidad: "Località",
+    provincia: "Provincia",
+    direccionIpServidor: "Indirizzo IP del server",
+    usuario: "Utente",
+    contrasena: "Password",
+    redWifi: "Rete WiFi",
+    contrasenaWifi: "Password WiFi",
+    tituloShare: "Installazione DOSIMAC",
+    sinNombre: "Senza nome",
+      noSeHaPodidoConectar: "Impossibile connettersi",
+    noDatosInstalacion: "Non sono stati trovati dati per questa installazione.",
+    ipNoConfigurada: "IP non configurato",
+    instalacionSinServerIp: "L’installazione non ha un Server IP configurato.",
+    revisaIpUsuarioClave: "Controlla l’IP, l’utente o la password di questa installazione.",
+    errorConectarInstalacion: "Si è verificato un errore durante la connessione all’installazione.",
 
+},
+qr: {
+    titulo: "Codice QR",
+    instalacionDosimac: "Installazione DOSIMAC",
+    sinDatosTitulo: "Nessun dato per generare il QR",
+    sinDatosMensaje: "L’installazione non contiene alcun dato.",
+    aviso: "Questo codice QR contiene dati dell’installazione. Condividilo solo con persone autorizzate.",
+  tipoIncorrecto: "Tipo errato",
+        versionIncorrecta: "Versione errata",
+        vacio: "vuoto",
+        vacia: "vuota",
+        sinDatosInstalacion: "Il QR non contiene dati di installazione.",
+        leidoVacio: "Il QR è stato letto come vuoto.",
+        noContieneInstalacionValida: "Questo codice QR non contiene un’installazione DOSIMAC valida.",
+        escanearQrInstalacion: "Scansiona QR installazione",
+        escanearInstalacion: "Scansiona installazione",
+  },
 
   No_hay_dispositivos: 'Nessun dispositivo',
   Aviso: 'Avviso',
@@ -1158,6 +1211,11 @@ conectandoInstalacionSeleccionada: "Connessione all’installazione selezionata.
       salida: "Uscita",
       realizada: "Completata"
     },
+    orden: {
+    porFecha: "Per data",
+    porCorral: "Per recinto",
+    porId: "Per ID",
+},
 
     tarjetas: {
       tareasPendientesMovimientos: "Attività di movimento in sospeso",
@@ -1202,6 +1260,10 @@ conectandoInstalacionSeleccionada: "Connessione all’installazione selezionata.
       gestacion: "Gestazione",
       maternidad: "Maternità"
     },
+    modalRealizar: {
+    confirmarTitulo: "Esegui operazione",
+    confirmarMensaje: "Sei sicuro di voler eseguire {{total}} attività selezionate?",
+},
 
     acciones: {
       filtros: "Filtri",
@@ -1212,7 +1274,8 @@ conectandoInstalacionSeleccionada: "Connessione all’installazione selezionata.
       aceptar: "Accetta",
       cancelar: "Annulla",
       confirmar: "Conferma",
-      validando: "Convalida..."
+      validando: "Convalida...",
+      realizar: "Esegui",
     },
 
     orden: {
@@ -1342,7 +1405,8 @@ conectandoInstalacionSeleccionada: "Connessione all’installazione selezionata.
       tipoMovimiento: "Tipo di movimento",
       fecha: "Data",
       corral: "Recinto",
-      idAnimal: "ID animale"
+      idAnimal: "ID animale",
+      seccion: "Sezione",
     },
 
     opciones: {

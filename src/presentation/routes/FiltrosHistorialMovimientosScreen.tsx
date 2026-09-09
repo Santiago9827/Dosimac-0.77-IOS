@@ -28,7 +28,10 @@ import {
 
 import {
     useFiltrosHistorialMovimientosStore,
+    FiltrosHistorialMovimientos,
+    crearFiltrosHistorialIniciales,
 } from '../../stores/useFiltrosHistorialMovimientosStore';
+
 import { useTranslation } from 'react-i18next';
 
 /* =========================
@@ -420,7 +423,7 @@ export const FiltrosHistorialMovimientosScreen = ({
     const [
         filtrosTemporales,
         setFiltrosTemporales,
-    ] = useState<FiltrosTareasMovimientos>(
+    ] = useState<FiltrosHistorialMovimientos>(
         () => ({
             ...filtrosGuardados,
         })
@@ -477,7 +480,7 @@ export const FiltrosHistorialMovimientosScreen = ({
             return;
         }
 
-        const filtrosParaGuardar: FiltrosTareasMovimientos = {
+        const filtrosParaGuardar: FiltrosHistorialMovimientos = {
             ...filtrosTemporales,
             fechaConcreta:
                 filtrosTemporales.tipoFecha === 'concreta'
@@ -491,13 +494,11 @@ export const FiltrosHistorialMovimientosScreen = ({
 
         navigation.goBack();
     };
-
     const limpiarFiltros = () => {
         setFiltrosTemporales(
-            crearFiltrosTareasIniciales()
+            crearFiltrosHistorialIniciales()
         );
     };
-
     return (
         <SafeAreaView
             style={styles.screen}
@@ -559,6 +560,49 @@ export const FiltrosHistorialMovimientosScreen = ({
                     nestedScrollEnabled
                     contentContainerStyle={styles.content}
                 >
+                    <BloqueFiltro
+                        titulo={t('filtrosHistorialMovimientos.bloques.seccion')}
+                        icono="apps-outline"
+                    >
+                        <OpcionFiltro
+                            texto={t('tareasMovimientos.secciones.todos')}
+                            seleccionada={
+                                filtrosTemporales.tipoSeccion === 'todos'
+                            }
+                            onPress={() =>
+                                setFiltrosTemporales((actual) => ({
+                                    ...actual,
+                                    tipoSeccion: 'todos',
+                                }))
+                            }
+                        />
+
+                        <OpcionFiltro
+                            texto={t('tareasMovimientos.secciones.gestacion')}
+                            seleccionada={
+                                filtrosTemporales.tipoSeccion === 'gestacion'
+                            }
+                            onPress={() =>
+                                setFiltrosTemporales((actual) => ({
+                                    ...actual,
+                                    tipoSeccion: 'gestacion',
+                                }))
+                            }
+                        />
+
+                        <OpcionFiltro
+                            texto={t('tareasMovimientos.secciones.maternidad')}
+                            seleccionada={
+                                filtrosTemporales.tipoSeccion === 'maternidad'
+                            }
+                            onPress={() =>
+                                setFiltrosTemporales((actual) => ({
+                                    ...actual,
+                                    tipoSeccion: 'maternidad',
+                                }))
+                            }
+                        />
+                    </BloqueFiltro>
                     <BloqueFiltro
                         titulo={t('filtrosHistorialMovimientos.bloques.tipoMovimiento')}
                         icono="swap-horizontal-outline"

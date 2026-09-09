@@ -5,6 +5,7 @@ export default {
   welcome: 'Добро пожаловать',
   change_language: 'Сменить язык',
   Tabs: 'Главная',
+  cerrar: "Закрыть",
 
   Lista_instalaciones: 'Установки',
   Maintenance: 'Техническое обслуживание',
@@ -49,6 +50,60 @@ instalacionConectadaCorrectamente: "Установка успешно подкл
 noPuedeConectarInstalacionSeleccionada: "Не удаётся подключиться к выбранной установке. Проверьте сеть WiFi или IP-адрес сервера.",
 conectando: "Подключение",
 conectandoInstalacionSeleccionada: "Подключение к выбранной установке...",
+qr: {
+    titulo: "QR-код",
+    instalacionDosimac: "Установка DOSIMAC",
+    sinDatosTitulo: "Нет данных для создания QR-кода",
+    sinDatosMensaje: "Установка не содержит никаких данных.",
+    aviso: "Этот QR-код содержит данные установки. Делитесь им только с уполномоченными лицами.",
+},
+ipNoConfiguradaTitulo: "IP не настроен",
+ipNoConfiguradaMensaje: "Введите IP-адрес сервера.",
+datosIncompletosTitulo: "Неполные данные",
+datosIncompletosMensaje: "Введите имя пользователя и пароль или оставьте оба поля пустыми.",
+guardadaSinConexionTitulo: "Установка сохранена без подключения",
+guardadaSinConexionMensaje: "Установка сохранена, но не удалось подключиться к серверу.",
+guardadaConAvisoTitulo: "Установка сохранена с предупреждением",
+guardadaConAvisoMensaje: "Установка сохранена, но не удалось войти в систему.",
+guardadaTitulo: "Установка сохранена",
+guardadaSinLoginMensaje: "Установка успешно сохранена, но в ней нет имени пользователя и пароля.",
+guardadaConSesionMensaje: "Установка успешно сохранена, и сеанс был запущен.",
+errorTitulo: "Ошибка",
+noGuardarMensaje: "Не удалось сохранить установку.",
+sinDatosTitulo: "Нет данных для отправки",
+sinDatosMensaje: "Установка не содержит никаких данных.",
+noCompartirTitulo: "Не удалось поделиться",
+noCompartirMensaje: "Произошла ошибка при отправке данных установки.",
+ noSeHaPodidoConectar: "Не удалось подключиться",
+    noDatosInstalacion: "Данные этой установки не найдены.",
+    ipNoConfigurada: "IP не настроен",
+    instalacionSinServerIp: "У этой установки не настроен Server IP.",
+    revisaIpUsuarioClave: "Проверьте IP, пользователя или пароль этой установки.",
+    errorConectarInstalacion: "Произошла ошибка при подключении к установке.",
+
+
+compartir: {
+    tituloDosimac: "УСТАНОВКА DOSIMAC",
+    nombre: "Название",
+    localidad: "Населённый пункт",
+    provincia: "Провинция",
+    direccionIpServidor: "IP-адрес сервера",
+    usuario: "Пользователь",
+    contrasena: "Пароль",
+    redWifi: "Сеть WiFi",
+    contrasenaWifi: "Пароль WiFi",
+    tituloShare: "Установка DOSIMAC",
+    sinNombre: "Без названия",
+     tipoIncorrecto: "Неверный тип",
+        versionIncorrecta: "Неверная версия",
+        vacio: "пусто",
+        vacia: "пустая",
+        sinDatosInstalacion: "QR-код не содержит данных установки.",
+        leidoVacio: "QR-код был считан как пустой.",
+        noContieneInstalacionValida: "Этот QR-код не содержит действительную установку DOSIMAC.",
+        escanearQrInstalacion: "Сканировать QR установки",
+        escanearInstalacion: "Сканировать установку",
+},
 
 No_hay_dispositivos: 'Нет устройств',
   Aviso: 'Уведомление',
@@ -1153,6 +1208,11 @@ tareasMovimientos: {
     salida: "Выход",
     realizada: "Выполнено"
   },
+  orden: {
+    porFecha: "По дате",
+    porCorral: "По загону",
+    porId: "По ID",
+},
 
   tarjetas: {
     tareasPendientesMovimientos: "Ожидающие задачи перемещения",
@@ -1197,6 +1257,10 @@ tareasMovimientosDetalle: {
     gestacion: "Супоросность",
     maternidad: "Маточник"
   },
+  modalRealizar: {
+    confirmarTitulo: "Выполнить операцию",
+    confirmarMensaje: "Вы уверены, что хотите выполнить {{total}} выбранных задач?",
+},
 
   acciones: {
     filtros: "Фильтры",
@@ -1207,7 +1271,8 @@ tareasMovimientosDetalle: {
     aceptar: "Принять",
     cancelar: "Отмена",
     confirmar: "Подтвердить",
-    validando: "Проверка..."
+    validando: "Проверка...",
+    realizar: "Выполнить",
   },
 
   orden: {
@@ -1337,7 +1402,8 @@ filtrosHistorialMovimientos: {
     tipoMovimiento: "Тип перемещения",
     fecha: "Дата",
     corral: "Загон",
-    idAnimal: "ID животного"
+    idAnimal: "ID животного",
+    seccion: "Раздел",
   },
 
   opciones: {

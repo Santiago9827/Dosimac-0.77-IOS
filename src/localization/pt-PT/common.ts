@@ -5,6 +5,8 @@ export default {
   welcome: 'Bem-vindo',
   change_language: 'Mudar idioma',
   Tabs: 'Início',
+  cerrar: "Fechar",
+
 
   Lista_instalaciones: 'Instalações',
   Maintenance: 'Manutenção',
@@ -39,18 +41,67 @@ export default {
   colocaQrInstalacionCamara: "Coloque o código QR da instalação dentro da câmara.",
   escaneaCodigoQr: "Digitalize o código QR",
   permisoCamaraNecesario: "Permissão da câmara necessária",
-permisoCamaraQrTexto: "Precisa permitir o acesso à câmara para digitalizar o código QR.",
-qrNoValido: "Código QR inválido",
-qrNoEsInstalacionDosimac: "Este não é um código QR de instalação DOSIMAC.",
-ipAplicadaSinCredenciales: "O IP foi aplicado corretamente, mas esta instalação não tem Username nem Palavra-passe.",
-instalacionSeleccionada: "Instalação selecionada",
-conexionExitosa: "Ligação bem-sucedida",
-instalacionConectadaCorrectamente: "A instalação foi ligada corretamente.",
-noPuedeConectarInstalacionSeleccionada: "Não é possível ligar à instalação selecionada. Verifique a rede WiFi ou o IP do servidor.",
-conectando: "A ligar",
-conectandoInstalacionSeleccionada: "A ligar à instalação selecionada...",
+  permisoCamaraQrTexto: "Precisa permitir o acesso à câmara para digitalizar o código QR.",
+  qrNoValido: "Código QR inválido",
+  qrNoEsInstalacionDosimac: "Este não é um código QR de instalação DOSIMAC.",
+  ipAplicadaSinCredenciales: "O IP foi aplicado corretamente, mas esta instalação não tem Username nem Palavra-passe.",
+  instalacionSeleccionada: "Instalação selecionada",
+  conexionExitosa: "Ligação bem-sucedida",
+  instalacionConectadaCorrectamente: "A instalação foi ligada corretamente.",
+  noPuedeConectarInstalacionSeleccionada: "Não é possível ligar à instalação selecionada. Verifique a rede WiFi ou o IP do servidor.",
+  conectando: "A ligar",
+  conectandoInstalacionSeleccionada: "A ligar à instalação selecionada...",
+  ipNoConfiguradaTitulo: "IP não configurado",
+ipNoConfiguradaMensaje: "Introduza o endereço IP do servidor.",
+datosIncompletosTitulo: "Dados incompletos",
+datosIncompletosMensaje: "Preencha o nome de utilizador e a palavra-passe, ou deixe ambos os campos vazios.",
+guardadaSinConexionTitulo: "Instalação guardada sem ligação",
+guardadaSinConexionMensaje: "A instalação foi guardada, mas não foi possível ligar ao servidor.",
+guardadaConAvisoTitulo: "Instalação guardada com aviso",
+guardadaConAvisoMensaje: "A instalação foi guardada, mas não foi possível iniciar sessão.",
+guardadaTitulo: "Instalação guardada",
+guardadaSinLoginMensaje: "A instalação foi guardada corretamente, mas não tem nome de utilizador nem palavra-passe.",
+guardadaConSesionMensaje: "A instalação foi guardada corretamente e a sessão foi iniciada.",
+errorTitulo: "Erro",
+noGuardarMensaje: "Não foi possível guardar a instalação.",
+sinDatosTitulo: "Sem dados para partilhar",
+sinDatosMensaje: "A instalação não contém quaisquer dados.",
+ noSeHaPodidoConectar: "Não foi possível ligar",
+    noDatosInstalacion: "Não foram encontrados dados para esta instalação.",
+    ipNoConfigurada: "IP não configurado",
+    instalacionSinServerIp: "A instalação não tem um Server IP configurado.",
+    revisaIpUsuarioClave: "Verifique o IP, o utilizador ou a palavra-passe desta instalação.",
+    errorConectarInstalacion: "Ocorreu um erro ao ligar à instalação.",
 
-
+  qr: {
+    titulo: "Código QR",
+    instalacionDosimac: "Instalação DOSIMAC",
+    sinDatosTitulo: "Sem dados para gerar o QR",
+    sinDatosMensaje: "A instalação não contém quaisquer dados.",
+    aviso: "Este código QR contém dados da instalação. Partilhe-o apenas com pessoas autorizadas.",
+     tipoIncorrecto: "Tipo incorreto",
+        versionIncorrecta: "Versão incorreta",
+        vacio: "vazio",
+        vacia: "vazia",
+        sinDatosInstalacion: "O QR não contém dados de instalação.",
+        leidoVacio: "O QR foi lido vazio.",
+        noContieneInstalacionValida: "Este código QR não contém uma instalação DOSIMAC válida.",
+        escanearQrInstalacion: "Digitalizar QR da instalação",
+        escanearInstalacion: "Digitalizar instalação",
+  },
+compartir: {
+    tituloDosimac: "INSTALAÇÃO DOSIMAC",
+    nombre: "Nome",
+    localidad: "Localidade",
+    provincia: "Província",
+    direccionIpServidor: "Endereço IP do servidor",
+    usuario: "Utilizador",
+    contrasena: "Palavra-passe",
+    redWifi: "Rede WiFi",
+    contrasenaWifi: "Palavra-passe WiFi",
+    tituloShare: "Instalação DOSIMAC",
+    sinNombre: "Sem nome",
+},
 
   No_hay_dispositivos: 'Sem dispositivos',
   Aviso: 'Aviso',
@@ -945,9 +996,9 @@ conectandoInstalacionSeleccionada: "A ligar à instalação selecionada...",
   },
   generalHome: {
     servidorCtifeedDesactualizadoTitulo: "Servidor CTIFEED desatualizado",
-  servidorCtifeedDesactualizadoTexto: "É necessário atualizar o servidor CTIFEED para usar esta funcionalidade.",
+    servidorCtifeedDesactualizadoTexto: "É necessário atualizar o servidor CTIFEED para usar esta funcionalidade.",
     tareasMovimientosTitulo: "Tarefas de movimentos",
-tareasMovimientosDescripcion: "Consulta e gestão de tarefas pendentes de movimentos.",
+    tareasMovimientosDescripcion: "Consulta e gestão de tarefas pendentes de movimentos.",
     movementAnimalTitle: "Movimento animal",
     readerDescription: "Leitor de brincos.",
     keyboardDescription: "Teclado",
@@ -1152,6 +1203,11 @@ tareasMovimientosDescripcion: "Consulta e gestão de tarefas pendentes de movime
       salida: "Saída",
       realizada: "Concluída"
     },
+    orden: {
+      porFecha: "Por data",
+      porCorral: "Por curral",
+      porId: "Por ID",
+    },
 
     tarjetas: {
       tareasPendientesMovimientos: "Tarefas pendentes de movimentos",
@@ -1196,6 +1252,10 @@ tareasMovimientosDescripcion: "Consulta e gestão de tarefas pendentes de movime
       gestacion: "Gestação",
       maternidad: "Maternidade"
     },
+    modalRealizar: {
+      confirmarTitulo: "Realizar operação",
+      confirmarMensaje: "Tem a certeza de que pretende realizar {{total}} tarefas selecionadas?",
+    },
 
     acciones: {
       filtros: "Filtros",
@@ -1206,7 +1266,8 @@ tareasMovimientosDescripcion: "Consulta e gestão de tarefas pendentes de movime
       aceptar: "Aceitar",
       cancelar: "Cancelar",
       confirmar: "Confirmar",
-      validando: "A validar..."
+      validando: "A validar...",
+      realizar: "Realizar",
     },
 
     orden: {
@@ -1336,7 +1397,8 @@ tareasMovimientosDescripcion: "Consulta e gestão de tarefas pendentes de movime
       tipoMovimiento: "Tipo de movimento",
       fecha: "Data",
       corral: "Curral",
-      idAnimal: "ID animal"
+      idAnimal: "ID animal",
+      seccion: "Secção",
     },
 
     opciones: {

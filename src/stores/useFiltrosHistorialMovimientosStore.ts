@@ -4,15 +4,34 @@ import {
     crearFiltrosTareasIniciales,
 } from './useFiltrosTareasMovimientosStore';
 
+export type TipoFiltroSeccionHistorial =
+    | 'todos'
+    | 'gestacion'
+    | 'maternidad';
+
+export type FiltrosHistorialMovimientos =
+    FiltrosTareasMovimientos & {
+        tipoSeccion: TipoFiltroSeccionHistorial;
+    };
+
+export function crearFiltrosHistorialIniciales(): FiltrosHistorialMovimientos {
+    return {
+        ...crearFiltrosTareasIniciales(),
+        tipoSeccion: 'todos',
+    };
+}
+
 type FiltrosHistorialMovimientosStore = {
-    filtrosHistorial: FiltrosTareasMovimientos;
-    aplicarFiltrosHistorial: (filtros: FiltrosTareasMovimientos) => void;
+    filtrosHistorial: FiltrosHistorialMovimientos;
+    aplicarFiltrosHistorial: (
+        filtros: FiltrosHistorialMovimientos
+    ) => void;
     restablecerFiltrosHistorial: () => void;
 };
 
 export const useFiltrosHistorialMovimientosStore =
     create<FiltrosHistorialMovimientosStore>((set) => ({
-        filtrosHistorial: crearFiltrosTareasIniciales(),
+        filtrosHistorial: crearFiltrosHistorialIniciales(),
 
         aplicarFiltrosHistorial: (filtros) => {
             set({
@@ -24,7 +43,8 @@ export const useFiltrosHistorialMovimientosStore =
 
         restablecerFiltrosHistorial: () => {
             set({
-                filtrosHistorial: crearFiltrosTareasIniciales(),
+                filtrosHistorial:
+                    crearFiltrosHistorialIniciales(),
             });
         },
     }));

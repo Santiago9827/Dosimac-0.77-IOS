@@ -919,8 +919,8 @@ function normalizarTareaMovimientoAnimal(
     tarea: any,
     index: number,
 ): TareaMovimientoAnimalApi {
-   const tipoOperacion =
-    normalizarTipoOperacionDesdeTarea(tarea);
+    const tipoOperacion =
+        normalizarTipoOperacionDesdeTarea(tarea);
 
     const idAnimal =
         tarea.idAnimal ??
@@ -969,7 +969,7 @@ function normalizarTareaMovimientoAnimal(
         crotal: String(crotal),
         corralDestino:
             corralDestino !== undefined &&
-            corralDestino !== null
+                corralDestino !== null
                 ? String(corralDestino)
                 : undefined,
         fecha: String(fecha),
@@ -1025,10 +1025,10 @@ async function consultarTareasMovimientoAnimal(
     const lista = Array.isArray(datosApi)
         ? datosApi
         : Array.isArray(datosApi?.data)
-          ? datosApi.data
-          : Array.isArray(datosApi?.content)
-            ? datosApi.content
-            : [];
+            ? datosApi.data
+            : Array.isArray(datosApi?.content)
+                ? datosApi.content
+                : [];
 
     return lista
         .filter(
@@ -1147,10 +1147,10 @@ async function consultarTareasMovimientoAnimalRaw(
     return Array.isArray(datosApi)
         ? datosApi
         : Array.isArray(datosApi?.data)
-          ? datosApi.data
-          : Array.isArray(datosApi?.content)
-            ? datosApi.content
-            : [];
+            ? datosApi.data
+            : Array.isArray(datosApi?.content)
+                ? datosApi.content
+                : [];
 }
 
 function crearConteosTareasMovimiento(): ConteosTareasMovimientoAnimal {
@@ -1296,10 +1296,10 @@ async function consultarCorralesMovimientoAnimal(
     const lista = Array.isArray(datosApi)
         ? datosApi
         : Array.isArray(datosApi?.data)
-          ? datosApi.data
-          : Array.isArray(datosApi?.content)
-            ? datosApi.content
-            : [];
+            ? datosApi.data
+            : Array.isArray(datosApi?.content)
+                ? datosApi.content
+                : [];
 
     return lista
         .map((corral: any) => ({
@@ -1502,7 +1502,7 @@ export type TipoSeccionHistorialMovimiento =
 
 export type HistorialMovimientoAnimalApi = {
     id: string;
-    tipoOperacion: 'Entrada' | 'Salida';
+    tipoOperacion: TipoTareaMovimientoAnimal;
     seccion: TipoSeccionHistorialMovimiento;
     idAnimal: string;
     crotal: string;
@@ -1541,10 +1541,22 @@ function normalizarHistorialMovimientoAnimal(
         .trim()
         .toLowerCase();
 
-    const tipoOperacion: 'Entrada' | 'Salida' =
-        tareaTexto.startsWith('out_of_')
-            ? 'Salida'
-            : 'Entrada';
+    const esTraslado =
+        Number(tarea?.traslado ?? 0) === 1 ||
+        tareaTexto.includes('traslado');
+
+    const esSalida =
+        tareaTexto.startsWith('out_of_') ||
+        tareaTexto.includes('salida');
+
+    const tipoOperacion: TipoTareaMovimientoAnimal =
+        esSalida
+            ? esTraslado
+                ? 'Traslado Salida'
+                : 'Salida'
+            : esTraslado
+                ? 'Traslado Entrada'
+                : 'Entrada';
 
     const corral =
         tarea?.corral ??
@@ -1570,19 +1582,19 @@ function normalizarHistorialMovimientoAnimal(
         ),
         corralId:
             corral !== undefined &&
-            corral !== null
+                corral !== null
                 ? String(corral)
                 : undefined,
         fecha: normalizarFechaHistorialMovimiento(
             String(tarea?.fecha ?? ''),
         ),
         fechaRealizado: normalizarFechaHistorialMovimiento(
-        String(
-            tarea?.fechaRealizado ??
-            tarea?.fecha_realizado ??
-            '',
+            String(
+                tarea?.fechaRealizado ??
+                tarea?.fecha_realizado ??
+                '',
+            ),
         ),
-    ),
         raw: tarea,
     };
 }
@@ -1638,10 +1650,10 @@ async function consultarHistorialMovimientoAnimal(
     const lista = Array.isArray(datosApi)
         ? datosApi
         : Array.isArray(datosApi?.data)
-          ? datosApi.data
-          : Array.isArray(datosApi?.content)
-            ? datosApi.content
-            : [];
+            ? datosApi.data
+            : Array.isArray(datosApi?.content)
+                ? datosApi.content
+                : [];
 
     const seccion: TipoSeccionHistorialMovimiento =
         tipo === 'gestacion'

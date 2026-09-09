@@ -22,7 +22,10 @@ import {
     consultarCorralesMaternidad,
     crearMapaCorralesPorId,
 } from '../../stores/apiApp';
-import { useFiltrosHistorialMovimientosStore } from '../../stores/useFiltrosHistorialMovimientosStore';
+import {
+    useFiltrosHistorialMovimientosStore,
+    TipoFiltroSeccionHistorial,
+} from '../../stores/useFiltrosHistorialMovimientosStore';
 import {
     TipoFiltroMovimiento,
     TipoFiltroFecha,
@@ -68,20 +71,24 @@ const conteosIniciales: ConteosPantalla = {
 
 type HistorialMovimiento = {
     id: string;
-    tipoOperacion: 'Entrada' | 'Salida';
+    tipoOperacion:
+    | 'Entrada'
+    | 'Salida'
+    | 'Traslado Entrada'
+    | 'Traslado Salida';
     seccion: 'Gestación' | 'Maternidad';
     idAnimal: string;
     crotal: string;
     corral: string;
     fecha: string;
     fechaRealizado: string;
-
+    horaRealizado: string;
+    fechaRealizadoOrden: number;
 };
-
-type TipoFiltroSeccionHistorial =
-    | 'todos'
-    | 'gestacion'
-    | 'maternidad';
+type TipoOrdenHistorial =
+    | 'fecha'
+    | 'corral'
+    | 'idAnimal';
 
 
 
@@ -163,6 +170,39 @@ function formatearFechaHistorialApi(fechaApi: string): string {
 
     return `${dia}/${mes}/${anio}`;
 }
+function formatearHoraHistorialApi(fechaApi: string): string {
+    const texto = String(fechaApi ?? '').trim();
+
+    const coincidencia = texto.match(
+        /T(\d{2}):(\d{2})/
+    );
+
+    if (!coincidencia) {
+        return '';
+    }
+
+    const [, hora, minutos] = coincidencia;
+
+    return `${hora}:${minutos}`;
+}
+
+function obtenerFechaHoraOrdenHistorial(fechaApi: string): number {
+    const texto = String(fechaApi ?? '')
+        .trim()
+        .replace('[UTC]', '');
+
+    if (!texto) {
+        return 0;
+    }
+
+    const fecha = new Date(texto);
+
+    if (!Number.isFinite(fecha.getTime())) {
+        return 0;
+    }
+
+    return fecha.getTime();
+}
 
 function filtrarHistorialPorMovimiento(
     historial: HistorialMovimiento[],
@@ -174,15 +214,18 @@ function filtrarHistorialPorMovimiento(
 
     if (tipoMovimiento === 'entrada') {
         return historial.filter(
-            (item) => item.tipoOperacion === 'Entrada'
+            (item) =>
+                item.tipoOperacion === 'Entrada' ||
+                item.tipoOperacion === 'Traslado Entrada'
         );
     }
 
     return historial.filter(
-        (item) => item.tipoOperacion === 'Salida'
+        (item) =>
+            item.tipoOperacion === 'Salida' ||
+            item.tipoOperacion === 'Traslado Salida'
     );
 }
-
 function filtrarHistorialPorFecha(
     historial: HistorialMovimiento[],
     tipoFecha: TipoFiltroFecha,
@@ -285,6 +328,50 @@ function filtrarHistorialPorSeccion(
     return historial.filter(
         item => item.seccion === 'Maternidad',
     );
+}
+
+function ordenarHistorial(
+    historial: HistorialMovimiento[],
+    orden: TipoOrdenHistorial
+): HistorialMovimiento[] {
+    return [...historial].sort((itemA, itemB) => {
+        if (orden === 'fecha') {
+            return (
+                itemB.fechaRealizadoOrden -
+                itemA.fechaRealizadoOrden
+            );
+        }
+
+        if (orden === 'corral') {
+            const corralA = Number(itemA.corral);
+            const corralB = Number(itemB.corral);
+
+            if (
+                Number.isFinite(corralA) &&
+                Number.isFinite(corralB)
+            ) {
+                return corralA - corralB;
+            }
+
+            return String(itemA.corral).localeCompare(
+                String(itemB.corral)
+            );
+        }
+
+        const idAnimalA = Number(itemA.idAnimal);
+        const idAnimalB = Number(itemB.idAnimal);
+
+        if (
+            Number.isFinite(idAnimalA) &&
+            Number.isFinite(idAnimalB)
+        ) {
+            return idAnimalA - idAnimalB;
+        }
+
+        return String(itemA.idAnimal).localeCompare(
+            String(itemB.idAnimal)
+        );
+    });
 }
 
 function DatoMovimiento({
@@ -711,11 +798,17 @@ function CardHistorialMovimiento({
     const { t } = useTranslation();
 
     const esEntrada =
-        item.tipoOperacion === 'Entrada';
+        item.tipoOperacion === 'Entrada' ||
+        item.tipoOperacion === 'Traslado Entrada';
 
-    const textoOperacion = esEntrada
-        ? t('tareasMovimientos.operaciones.entrada')
-        : t('tareasMovimientos.operaciones.salida');
+    const textoOperacion =
+        item.tipoOperacion === 'Entrada'
+            ? t('tareasMovimientos.operaciones.entrada')
+            : item.tipoOperacion === 'Salida'
+                ? t('tareasMovimientos.operaciones.salida')
+                : item.tipoOperacion === 'Traslado Entrada'
+                    ? t('tareasMovimientosDetalle.operaciones.trasladoEntrada')
+                    : t('tareasMovimientosDetalle.operaciones.trasladoSalida');
 
     const textoSeccion =
         item.seccion === 'Gestación'
@@ -821,7 +914,8 @@ function CardHistorialMovimiento({
                             styles.historialAnimalBox,
                             {
                                 backgroundColor: '#EFF6FF',
-                                borderColor: '#BFDBFE',
+                                borderColor: '#93C5FD',
+                                borderWidth: 2,
                             },
                         ]}
                     >
@@ -843,7 +937,8 @@ function CardHistorialMovimiento({
                             styles.historialCorralBox,
                             {
                                 backgroundColor: '#FFFFFF',
-                                borderColor: '#E2E8F0',
+                                borderColor: '#CBD5E1',
+                                borderWidth: 2,
                             },
                         ]}
                     >
@@ -904,7 +999,7 @@ function CardHistorialMovimiento({
                     >
                         <View style={styles.historialFechaMiniHeader}>
                             <Ionicons
-                                name="checkmark-done-outline"
+                                name="time-outline"
                                 size={16}
                                 color={GREEN}
                             />
@@ -925,6 +1020,12 @@ function CardHistorialMovimiento({
                             adjustsFontSizeToFit
                         >
                             {item.fechaRealizado}
+
+                            {item.horaRealizado ? (
+                                <Text style={styles.historialHoraRealizadoInline}>
+                                    {` ${item.horaRealizado}`}
+                                </Text>
+                            ) : null}
                         </Text>
                     </View>
                 </View>
@@ -936,35 +1037,35 @@ function CardHistorialMovimiento({
 function BarraAccionesHistorial({
     onAbrirFiltros,
     hayFiltrosActivos,
-    filtroSeccion,
-    desplegableSeccionVisible,
-    onToggleSeccion,
-    onCambiarSeccion,
+    ordenHistorial,
+    desplegableOrdenVisible,
+    onToggleOrden,
+    onCambiarOrden,
 }: {
     onAbrirFiltros: () => void;
     hayFiltrosActivos: boolean;
-    filtroSeccion: TipoFiltroSeccionHistorial;
-    desplegableSeccionVisible: boolean;
-    onToggleSeccion: () => void;
-    onCambiarSeccion: (
-        tipo: TipoFiltroSeccionHistorial,
+    ordenHistorial: TipoOrdenHistorial;
+    desplegableOrdenVisible: boolean;
+    onToggleOrden: () => void;
+    onCambiarOrden: (
+        orden: TipoOrdenHistorial,
     ) => void;
 }) {
     const { t } = useTranslation();
 
-    const textoFiltroSeccion =
-        filtroSeccion === 'todos'
-            ? t('tareasMovimientos.secciones.todos')
-            : filtroSeccion === 'gestacion'
-                ? t('tareasMovimientos.secciones.gestacion')
-                : t('tareasMovimientos.secciones.maternidad');
+    const textoOrden =
+        ordenHistorial === 'fecha'
+            ? t('tareasMovimientos.orden.porFecha')
+            : ordenHistorial === 'corral'
+                ? t('tareasMovimientos.orden.porCorral')
+                : t('tareasMovimientos.orden.porId');
 
-    const iconoFiltroSeccion: string =
-        filtroSeccion === 'gestacion'
-            ? 'leaf-outline'
-            : filtroSeccion === 'maternidad'
+    const iconoOrden: string =
+        ordenHistorial === 'fecha'
+            ? 'calendar-outline'
+            : ordenHistorial === 'corral'
                 ? 'home-outline'
-                : 'apps-outline';
+                : 'paw-outline';
 
     return (
         <View style={styles.historialActionsBar}>
@@ -988,45 +1089,33 @@ function BarraAccionesHistorial({
                 </Text>
 
                 {hayFiltrosActivos && (
-                    <View
-                        style={
-                            styles.historialFilterDot
-                        }
-                    />
+                    <View style={styles.historialFilterDot} />
                 )}
             </TouchableOpacity>
 
-            <View
-                style={
-                    styles.historialSeccionWrapper
-                }
-            >
+            <View style={styles.historialSeccionWrapper}>
                 <TouchableOpacity
                     activeOpacity={0.85}
-                    onPress={onToggleSeccion}
+                    onPress={onToggleOrden}
                     style={[
                         styles.historialSeccionButton,
-                        filtroSeccion !== 'todos' &&
+                        ordenHistorial !== 'fecha' &&
                         styles.historialSeccionButtonActive,
                     ]}
                 >
                     <Ionicons
-                        name={iconoFiltroSeccion}
+                        name={iconoOrden}
                         size={17}
                         color={PURPLE}
                     />
 
-                    <Text
-                        style={
-                            styles.historialFilterText
-                        }
-                    >
-                        {textoFiltroSeccion}
+                    <Text style={styles.historialFilterText}>
+                        {textoOrden}
                     </Text>
 
                     <Ionicons
                         name={
-                            desplegableSeccionVisible
+                            desplegableOrdenVisible
                                 ? 'chevron-up-outline'
                                 : 'chevron-down-outline'
                         }
@@ -1035,81 +1124,38 @@ function BarraAccionesHistorial({
                     />
                 </TouchableOpacity>
 
-                {desplegableSeccionVisible && (
-                    <View
-                        style={
-                            styles.historialSeccionDropdown
-                        }
-                    >
+                {desplegableOrdenVisible && (
+                    <View style={styles.historialSeccionDropdown}>
                         <TouchableOpacity
                             activeOpacity={0.85}
                             onPress={() =>
-                                onCambiarSeccion(
-                                    'todos',
-                                )
+                                onCambiarOrden('fecha')
                             }
                             style={[
                                 styles.historialSeccionOption,
-                                filtroSeccion ===
-                                'todos' &&
+                                ordenHistorial === 'fecha' &&
                                 styles.historialSeccionOptionSelected,
                             ]}
                         >
                             <Ionicons
-                                name="apps-outline"
+                                name="calendar-outline"
                                 size={17}
                                 color={PURPLE}
                             />
 
-                            <Text
-                                style={
-                                    styles.historialSeccionOptionText
-                                }
-                            >
-                                {t('tareasMovimientos.secciones.todos')}
+                            <Text style={styles.historialSeccionOptionText}>
+                                {t('tareasMovimientos.orden.porFecha')}
                             </Text>
                         </TouchableOpacity>
 
                         <TouchableOpacity
                             activeOpacity={0.85}
                             onPress={() =>
-                                onCambiarSeccion(
-                                    'gestacion',
-                                )
+                                onCambiarOrden('corral')
                             }
                             style={[
                                 styles.historialSeccionOption,
-                                filtroSeccion ===
-                                'gestacion' &&
-                                styles.historialSeccionOptionSelected,
-                            ]}
-                        >
-                            <Ionicons
-                                name="leaf-outline"
-                                size={17}
-                                color={PURPLE}
-                            />
-
-                            <Text
-                                style={
-                                    styles.historialSeccionOptionText
-                                }
-                            >
-                                {t('tareasMovimientos.secciones.gestacion')}
-                            </Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                            activeOpacity={0.85}
-                            onPress={() =>
-                                onCambiarSeccion(
-                                    'maternidad',
-                                )
-                            }
-                            style={[
-                                styles.historialSeccionOption,
-                                filtroSeccion ===
-                                'maternidad' &&
+                                ordenHistorial === 'corral' &&
                                 styles.historialSeccionOptionSelected,
                             ]}
                         >
@@ -1119,12 +1165,30 @@ function BarraAccionesHistorial({
                                 color={PURPLE}
                             />
 
-                            <Text
-                                style={
-                                    styles.historialSeccionOptionText
-                                }
-                            >
-                                {t('tareasMovimientos.secciones.maternidad')}
+                            <Text style={styles.historialSeccionOptionText}>
+                                {t('tareasMovimientos.orden.porCorral')}
+                            </Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            activeOpacity={0.85}
+                            onPress={() =>
+                                onCambiarOrden('idAnimal')
+                            }
+                            style={[
+                                styles.historialSeccionOption,
+                                ordenHistorial === 'idAnimal' &&
+                                styles.historialSeccionOptionSelected,
+                            ]}
+                        >
+                            <Ionicons
+                                name="paw-outline"
+                                size={17}
+                                color={PURPLE}
+                            />
+
+                            <Text style={styles.historialSeccionOptionText}>
+                                {t('tareasMovimientos.orden.porId')}
                             </Text>
                         </TouchableOpacity>
                     </View>
@@ -1133,7 +1197,6 @@ function BarraAccionesHistorial({
         </View>
     );
 }
-
 function HistorialTab() {
     const { t } = useTranslation();
     const navigation = useNavigation<any>();
@@ -1147,16 +1210,12 @@ function HistorialTab() {
     const [errorHistorial, setErrorHistorial] =
         React.useState('');
 
-    const [
-        filtroSeccionHistorial,
-        setFiltroSeccionHistorial,
-    ] = React.useState<TipoFiltroSeccionHistorial>(
-        'todos',
-    );
+    const [ordenHistorial, setOrdenHistorial] =
+        React.useState<TipoOrdenHistorial>('fecha');
 
     const [
-        desplegableSeccionVisible,
-        setDesplegableSeccionVisible,
+        desplegableOrdenVisible,
+        setDesplegableOrdenVisible,
     ] = React.useState(false);
 
     const filtrosHistorial =
@@ -1213,6 +1272,13 @@ function HistorialTab() {
                                     '—',
                                 );
 
+                        const fechaRealizadoOriginal = String(
+                            (item as any).raw?.fechaRealizado ??
+                            (item as any).raw?.fecha_realizado ??
+                            (item as any).fechaRealizado ??
+                            ''
+                        );
+
                         return {
                             id: `gestacion-${item.id}`,
                             tipoOperacion:
@@ -1228,7 +1294,15 @@ function HistorialTab() {
                                 formatearFechaHistorialApi(item.fecha),
                             fechaRealizado:
                                 formatearFechaHistorialApi(
-                                    (item as any).fechaRealizado ?? ''
+                                    fechaRealizadoOriginal
+                                ),
+                            horaRealizado:
+                                formatearHoraHistorialApi(
+                                    fechaRealizadoOriginal
+                                ),
+                            fechaRealizadoOrden:
+                                obtenerFechaHoraOrdenHistorial(
+                                    fechaRealizadoOriginal
                                 ),
                         };
                     });
@@ -1254,6 +1328,13 @@ function HistorialTab() {
                                     '—',
                                 );
 
+                        const fechaRealizadoOriginal = String(
+                            (item as any).raw?.fechaRealizado ??
+                            (item as any).raw?.fecha_realizado ??
+                            (item as any).fechaRealizado ??
+                            ''
+                        );
+
                         return {
                             id: `maternidad-${item.id}`,
                             tipoOperacion:
@@ -1269,7 +1350,15 @@ function HistorialTab() {
                                 formatearFechaHistorialApi(item.fecha),
                             fechaRealizado:
                                 formatearFechaHistorialApi(
-                                    (item as any).fechaRealizado ?? ''
+                                    fechaRealizadoOriginal
+                                ),
+                            horaRealizado:
+                                formatearHoraHistorialApi(
+                                    fechaRealizadoOriginal
+                                ),
+                            fechaRealizadoOrden:
+                                obtenerFechaHoraOrdenHistorial(
+                                    fechaRealizadoOriginal
                                 ),
                         };
                     });
@@ -1278,25 +1367,9 @@ function HistorialTab() {
                     ...historialGestacionAdaptado,
                     ...historialMaternidadAdaptado,
                 ].sort((itemA, itemB) => {
-                    const convertirFecha = (
-                        fecha: string,
-                    ) => {
-                        const [
-                            dia,
-                            mes,
-                            anio,
-                        ] = fecha.split('/');
-
-                        return new Date(
-                            Number(anio),
-                            Number(mes) - 1,
-                            Number(dia),
-                        ).getTime();
-                    };
-
                     return (
-                        convertirFecha(itemB.fecha) -
-                        convertirFecha(itemA.fecha)
+                        itemB.fechaRealizadoOrden -
+                        itemA.fechaRealizadoOrden
                     );
                 });
 
@@ -1356,7 +1429,13 @@ function HistorialTab() {
     const historialFiltrado =
         filtrarHistorialPorSeccion(
             historialFiltradoAnimal,
-            filtroSeccionHistorial,
+            filtrosHistorial.tipoSeccion ?? 'todos',
+        );
+
+    const historialOrdenado =
+        ordenarHistorial(
+            historialFiltrado,
+            ordenHistorial,
         );
 
     const hayFiltrosPantallaActivos =
@@ -1373,61 +1452,43 @@ function HistorialTab() {
 
     const hayFiltrosActivos =
         hayFiltrosPantallaActivos ||
-        filtroSeccionHistorial !== 'todos';
-
-    const cambiarFiltroSeccionHistorial = (
-        tipoSeccion: TipoFiltroSeccionHistorial,
+        (filtrosHistorial.tipoSeccion ?? 'todos') !== 'todos';
+    const cambiarOrdenHistorial = (
+        orden: TipoOrdenHistorial,
     ) => {
-        setFiltroSeccionHistorial(
-            tipoSeccion,
-        );
-
-        setDesplegableSeccionVisible(false);
+        setOrdenHistorial(orden);
+        setDesplegableOrdenVisible(false);
     };
 
     const abrirFiltrosHistorial = () => {
-        setDesplegableSeccionVisible(false);
+        setDesplegableOrdenVisible(false);
 
         navigation.navigate(
             'FiltrosHistorialMovimientos',
         );
     };
-
     return (
         <View style={styles.screen}>
             <BarraAccionesHistorial
-                hayFiltrosActivos={
-                    hayFiltrosPantallaActivos
-                }
-                filtroSeccion={
-                    filtroSeccionHistorial
-                }
-                desplegableSeccionVisible={
-                    desplegableSeccionVisible
-                }
-                onToggleSeccion={() =>
-                    setDesplegableSeccionVisible(
+                hayFiltrosActivos={hayFiltrosActivos}
+                ordenHistorial={ordenHistorial}
+                desplegableOrdenVisible={desplegableOrdenVisible}
+                onToggleOrden={() =>
+                    setDesplegableOrdenVisible(
                         visible => !visible,
                     )
                 }
-                onCambiarSeccion={
-                    cambiarFiltroSeccionHistorial
-                }
-                onAbrirFiltros={
-                    abrirFiltrosHistorial
-                }
+                onCambiarOrden={cambiarOrdenHistorial}
+                onAbrirFiltros={abrirFiltrosHistorial}
             />
-            {desplegableSeccionVisible && (
+
+            {desplegableOrdenVisible && (
                 <TouchableOpacity
                     activeOpacity={1}
                     onPress={() =>
-                        setDesplegableSeccionVisible(
-                            false,
-                        )
+                        setDesplegableOrdenVisible(false)
                     }
-                    style={
-                        styles.historialDropdownBackdrop
-                    }
+                    style={styles.historialDropdownBackdrop}
                 />
             )}
 
@@ -1494,7 +1555,7 @@ function HistorialTab() {
 
                 {!cargandoHistorial &&
                     !errorHistorial &&
-                    historialFiltrado.length === 0 ? (
+                    historialOrdenado.length === 0 ? (
                     <View
                         style={
                             styles.historialEmptyCard
@@ -1527,7 +1588,7 @@ function HistorialTab() {
                 ) : null}
 
                 {!errorHistorial &&
-                    historialFiltrado.map(
+                    historialOrdenado.map(
                         item => (
                             <CardHistorialMovimiento
                                 key={item.id}
@@ -1634,7 +1695,7 @@ const styles = StyleSheet.create({
         width: 34,
         height: 34,
         borderRadius: 12,
-        borderWidth: 1.3,
+        borderWidth: 2,
 
         alignItems: 'center',
         justifyContent: 'center',
@@ -1658,8 +1719,8 @@ const styles = StyleSheet.create({
         minHeight: 34,
         borderRadius: 999,
         backgroundColor: '#ECFDF5',
-        borderWidth: 1,
-        borderColor: '#A7F3D0',
+        borderWidth: 2,
+        borderColor: '#5EEAD4',
         paddingHorizontal: 11,
 
         flexDirection: 'row',
@@ -2244,13 +2305,14 @@ const styles = StyleSheet.create({
     },
 
     historialFechaProgramadaBox: {
-        borderColor: '#DDD6FE',
+        borderColor: '#C4B5FD',
         backgroundColor: '#F5F3FF',
+        borderWidth: 2,
     },
-
     historialFechaRealizadaMiniBox: {
-        borderColor: '#A7F3D0',
+        borderColor: '#5EEAD4',
         backgroundColor: '#ECFDF5',
+        borderWidth: 2,
     },
 
     historialFechaMiniHeader: {
@@ -2263,14 +2325,14 @@ const styles = StyleSheet.create({
     historialFechaMiniLabel: {
         flex: 1,
         color: '#5B21B6',
-        fontSize: 11,
+        fontSize: 14,
         fontWeight: '900',
     },
 
     historialFechaRealizadoMiniLabel: {
         flex: 1,
         color: GREEN,
-        fontSize: 11,
+        fontSize: 14,
         fontWeight: '900',
     },
 
@@ -2283,6 +2345,11 @@ const styles = StyleSheet.create({
     historialFechaRealizadoMiniValue: {
         color: GREEN,
         fontSize: 15,
+        fontWeight: '900',
+    },
+    historialHoraRealizadoInline: {
+        color: GREEN,
+        fontSize: 16,
         fontWeight: '900',
     },
 });

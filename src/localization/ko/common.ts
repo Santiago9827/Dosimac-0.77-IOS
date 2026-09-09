@@ -5,6 +5,7 @@ export default {
   welcome: '환영합니다',
   change_language: '언어 변경',
   Tabs: '홈',
+  cerrar: "닫기",
 
   Lista_instalaciones: '설치',
   Maintenance: '유지보수',
@@ -49,7 +50,58 @@ instalacionConectadaCorrectamente: "설치가 올바르게 연결되었습니다
 noPuedeConectarInstalacionSeleccionada: "선택한 설치에 연결할 수 없습니다. WiFi 네트워크 또는 서버 IP를 확인하세요.",  
 conectando: "연결 중",
 conectandoInstalacionSeleccionada: "선택한 설치에 연결하는 중...",
-
+ipNoConfiguradaTitulo: "IP가 설정되지 않았습니다",
+ipNoConfiguradaMensaje: "서버 IP 주소를 입력하세요.",
+datosIncompletosTitulo: "데이터가 완전하지 않습니다",
+datosIncompletosMensaje: "사용자 이름과 비밀번호를 입력하거나 두 필드를 모두 비워 두세요.",
+guardadaSinConexionTitulo: "연결 없이 설치 정보가 저장되었습니다",
+guardadaSinConexionMensaje: "설치 정보는 저장되었지만 서버에 연결할 수 없습니다.",
+guardadaConAvisoTitulo: "경고와 함께 설치 정보가 저장되었습니다",
+guardadaConAvisoMensaje: "설치 정보는 저장되었지만 로그인할 수 없습니다.",
+guardadaTitulo: "설치 정보가 저장되었습니다",
+guardadaSinLoginMensaje: "설치 정보가 올바르게 저장되었지만 사용자 이름과 비밀번호가 없습니다.",
+guardadaConSesionMensaje: "설치 정보가 올바르게 저장되었고 세션이 시작되었습니다.",
+errorTitulo: "오류",
+noGuardarMensaje: "설치 정보를 저장할 수 없습니다.",
+sinDatosTitulo: "공유할 데이터가 없습니다",
+sinDatosMensaje: "설치 정보에 데이터가 없습니다.",
+noCompartirTitulo: "공유할 수 없습니다",
+noCompartirMensaje: "설치 데이터를 공유하는 중 오류가 발생했습니다.",
+ noSeHaPodidoConectar: "연결할 수 없습니다",
+    noDatosInstalacion: "이 설치의 데이터를 찾을 수 없습니다.",
+    ipNoConfigurada: "IP가 설정되지 않았습니다",
+    instalacionSinServerIp: "이 설치에는 설정된 서버 IP가 없습니다.",
+    revisaIpUsuarioClave: "이 설치의 IP, 사용자 또는 비밀번호를 확인하세요.",
+    errorConectarInstalacion: "설치에 연결하는 중 오류가 발생했습니다.",
+qr: {
+    titulo: "QR 코드",
+    instalacionDosimac: "DOSIMAC 설치",
+    sinDatosTitulo: "QR을 생성할 데이터가 없습니다",
+    sinDatosMensaje: "설치 정보에 데이터가 없습니다.",
+    aviso: "이 QR 코드에는 설치 데이터가 포함되어 있습니다. 승인된 사람에게만 공유하세요.",
+      tipoIncorrecto: "잘못된 유형",
+        versionIncorrecta: "잘못된 버전",
+        vacio: "비어 있음",
+        vacia: "비어 있음",
+        sinDatosInstalacion: "QR 코드에 설치 데이터가 포함되어 있지 않습니다.",
+        leidoVacio: "QR 코드가 비어 있는 것으로 읽혔습니다.",
+        noContieneInstalacionValida: "이 QR 코드는 유효한 DOSIMAC 설치 정보를 포함하지 않습니다.",
+        escanearQrInstalacion: "설치 QR 스캔",
+        escanearInstalacion: "설치 스캔",
+},
+compartir: {
+    tituloDosimac: "DOSIMAC 설치",
+    nombre: "이름",
+    localidad: "지역",
+    provincia: "주/도",
+    direccionIpServidor: "서버 IP 주소",
+    usuario: "사용자",
+    contrasena: "비밀번호",
+    redWifi: "WiFi 네트워크",
+    contrasenaWifi: "WiFi 비밀번호",
+    tituloShare: "DOSIMAC 설치",
+    sinNombre: "이름 없음",
+},
 
 No_hay_dispositivos: '장치 없음',
   Aviso: '알림',
@@ -1150,6 +1202,11 @@ tareasMovimientos: {
     salida: "출고",
     realizada: "완료됨"
   },
+  orden: {
+    porFecha: "날짜순",
+    porCorral: "우리순",
+    porId: "ID순",
+},
 
   tarjetas: {
     tareasPendientesMovimientos: "대기 중인 이동 작업",
@@ -1194,6 +1251,12 @@ tareasMovimientosDetalle: {
     gestacion: "임신사",
     maternidad: "분만사"
   },
+  modalRealizar: {
+    confirmarTitulo: "작업 실행",
+    confirmarMensaje: "선택한 작업 {{total}}개를 실행하시겠습니까?",
+},
+
+
 
   acciones: {
     filtros: "필터",
@@ -1204,7 +1267,8 @@ tareasMovimientosDetalle: {
     aceptar: "확인",
     cancelar: "취소",
     confirmar: "확인",
-    validando: "확인 중..."
+    validando: "확인 중...",
+    realizar: "실행",
   },
 
   orden: {
@@ -1334,7 +1398,8 @@ filtrosHistorialMovimientos: {
     tipoMovimiento: "이동 유형",
     fecha: "날짜",
     corral: "돈방",
-    idAnimal: "동물 ID"
+    idAnimal: "동물 ID",
+    seccion: "구역",
   },
 
   opciones: {

@@ -5,6 +5,7 @@ export default {
   welcome: '歡迎',
   change_language: '切換語言',
   Tabs: '首頁',
+  cerrar: "關閉",
 
   Lista_instalaciones: '安裝',
   Maintenance: '維護',
@@ -49,8 +50,28 @@ export default {
   noPuedeConectarInstalacionSeleccionada: "無法連線到所選安裝。請檢查 WiFi 網路或伺服器 IP。",
   conectando: "連線中",
   conectandoInstalacionSeleccionada: "正在連線到所選安裝...",
-
-
+   noSeHaPodidoConectar: "無法連線",
+    noDatosInstalacion: "找不到此安裝資料。",
+    ipNoConfigurada: "尚未設定 IP",
+    instalacionSinServerIp: "此安裝尚未設定伺服器 IP。",
+    revisaIpUsuarioClave: "請檢查此安裝的 IP、使用者或密碼。",
+    errorConectarInstalacion: "連接到安裝時發生錯誤。",
+  qr: {
+    titulo: "QR 碼",
+    instalacionDosimac: "DOSIMAC 安裝資料",
+    sinDatosTitulo: "沒有可產生 QR 碼的資料",
+    sinDatosMensaje: "此安裝資料不包含任何資料。",
+    aviso: "此 QR 碼包含安裝資料。請只與授權人員分享。",
+      tipoIncorrecto: "類型不正確",
+        versionIncorrecta: "版本不正確",
+        vacio: "空白",
+        vacia: "空白",
+        sinDatosInstalacion: "QR 碼不包含安裝資料。",
+        leidoVacio: "QR 碼讀取為空白。",
+        noContieneInstalacionValida: "此 QR 碼不包含有效的 DOSIMAC 安裝資料。",
+        escanearQrInstalacion: "掃描安裝 QR 碼",
+        escanearInstalacion: "掃描安裝",
+  },
   No_hay_dispositivos: '沒有裝置',
   Aviso: '通知',
   SearchingDevices: '正在搜尋裝置...',
@@ -76,6 +97,36 @@ export default {
   Corralnovalida: "無效的畜欄編號",
   NumeroMaquinanovalida: "無效的機器編號",
   configuarIntalacion: "在使用此功能之前需要設定安裝",
+  ipNoConfiguradaTitulo: "尚未設定 IP",
+  ipNoConfiguradaMensaje: "請輸入伺服器 IP 位址。",
+  datosIncompletosTitulo: "資料不完整",
+  datosIncompletosMensaje: "請填寫使用者名稱和密碼，或將兩個欄位都留空。",
+  guardadaSinConexionTitulo: "安裝資料已儲存但未連線",
+  guardadaSinConexionMensaje: "安裝資料已儲存，但無法連接到伺服器。",
+  guardadaConAvisoTitulo: "安裝資料已儲存並帶有提醒",
+  guardadaConAvisoMensaje: "安裝資料已儲存，但無法登入。",
+  guardadaTitulo: "安裝資料已儲存",
+  guardadaSinLoginMensaje: "安裝資料已正確儲存，但沒有使用者名稱和密碼。",
+  guardadaConSesionMensaje: "安裝資料已正確儲存，且工作階段已啟動。",
+  errorTitulo: "錯誤",
+  noGuardarMensaje: "無法儲存安裝資料。",
+  sinDatosTitulo: "沒有可分享的資料",
+  sinDatosMensaje: "此安裝資料不包含任何資料。",
+noCompartirTitulo: "無法分享",
+noCompartirMensaje: "分享安裝資料時發生錯誤。",
+compartir: {
+    tituloDosimac: "DOSIMAC 安裝資料",
+    nombre: "名稱",
+    localidad: "地區",
+    provincia: "省份",
+    direccionIpServidor: "伺服器 IP 位址",
+    usuario: "使用者",
+    contrasena: "密碼",
+    redWifi: "WiFi 網路",
+    contrasenaWifi: "WiFi 密碼",
+    tituloShare: "DOSIMAC 安裝資料",
+    sinNombre: "未命名",
+},
 
   login_title: "登入",
   login_subtitle: "請輸入您的資料。必須先在 IP 設定選單中設定 IP，才能登入。",
@@ -1153,6 +1204,11 @@ export default {
       salida: "離開",
       realizada: "已完成"
     },
+    orden: {
+      porFecha: "按日期",
+      porCorral: "按欄位",
+      porId: "按 ID",
+    },
 
     tarjetas: {
       tareasPendientesMovimientos: "待處理的移動任務",
@@ -1207,7 +1263,12 @@ export default {
       aceptar: "接受",
       cancelar: "取消",
       confirmar: "確認",
-      validando: "正在驗證..."
+      validando: "正在驗證...",
+      realizar: "執行",
+    },
+    modalRealizar: {
+      confirmarTitulo: "執行操作",
+      confirmarMensaje: "確定要執行 {{total}} 個已選任務嗎？",
     },
 
     orden: {
@@ -1337,7 +1398,8 @@ export default {
       tipoMovimiento: "移動類型",
       fecha: "日期",
       corral: "欄位",
-      idAnimal: "動物 ID"
+      idAnimal: "動物 ID",
+      seccion: "區段",
     },
 
     opciones: {

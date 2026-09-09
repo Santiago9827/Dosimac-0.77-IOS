@@ -5,6 +5,7 @@ export default {
   welcome: 'Bienvenue',
   change_language: 'Changer de langue',
   Tabs: 'Accueil',
+  cerrar: "Fermer",
 
   Lista_instalaciones: 'Installations',
   Maintenance: 'Maintenance',
@@ -49,8 +50,61 @@ export default {
   noPuedeConectarInstalacionSeleccionada: "Impossible de se connecter à l’installation sélectionnée. Vérifiez le réseau WiFi ou l’adresse IP du serveur.",
   conectando: "Connexion en cours",
   conectandoInstalacionSeleccionada: "Connexion à l’installation sélectionnée...",
+ipNoConfiguradaTitulo: "IP non configurée",
+ipNoConfiguradaMensaje: "Saisissez l’adresse IP du serveur.",
+datosIncompletosTitulo: "Données incomplètes",
+datosIncompletosMensaje: "Renseignez le nom d’utilisateur et le mot de passe, ou laissez les deux champs vides.",
+guardadaSinConexionTitulo: "Installation enregistrée sans connexion",
+guardadaSinConexionMensaje: "L’installation a été enregistrée, mais la connexion au serveur a échoué.",
+guardadaConAvisoTitulo: "Installation enregistrée avec avertissement",
+guardadaConAvisoMensaje: "L’installation a été enregistrée, mais la connexion n’a pas pu être établie.",
+guardadaTitulo: "Installation enregistrée",
+guardadaSinLoginMensaje: "L’installation a été enregistrée correctement, mais elle n’a pas de nom d’utilisateur ni de mot de passe.",
+guardadaConSesionMensaje: "L’installation a été enregistrée correctement et la session a été démarrée.",
+errorTitulo: "Erreur",
+noGuardarMensaje: "Impossible d’enregistrer l’installation.",
+sinDatosTitulo: "Aucune donnée à partager",
+sinDatosMensaje: "L’installation ne contient aucune donnée.",
+noCompartirTitulo: "Impossible de partager",
+noCompartirMensaje: "Une erreur s’est produite lors du partage des données de l’installation.",
+     noSeHaPodidoConectar: "Impossible de se connecter",
+    noDatosInstalacion: "Aucune donnée n’a été trouvée pour cette installation.",
+    ipNoConfigurada: "IP non configurée",
+    instalacionSinServerIp: "L’installation n’a pas d’IP serveur configurée.",
+    revisaIpUsuarioClave: "Vérifiez l’IP, l’utilisateur ou le mot de passe de cette installation.",
+    errorConectarInstalacion: "Une erreur s’est produite lors de la connexion à l’installation.",
 
 
+qr: {
+    titulo: "Code QR",
+    instalacionDosimac: "Installation DOSIMAC",
+    sinDatosTitulo: "Aucune donnée pour générer le QR",
+    sinDatosMensaje: "L’installation ne contient aucune donnée.",
+    aviso: "Ce code QR contient des données de l’installation. Partagez-le uniquement avec des personnes autorisées.",
+ tipoIncorrecto: "Type incorrect",
+        versionIncorrecta: "Version incorrecte",
+        vacio: "vide",
+        vacia: "vide",
+        sinDatosInstalacion: "Le QR ne contient pas de données d’installation.",
+        leidoVacio: "Le QR a été lu vide.",
+        noContieneInstalacionValida: "Ce code QR ne contient pas une installation DOSIMAC valide.",
+        escanearQrInstalacion: "Scanner le QR de l’installation",
+        escanearInstalacion: "Scanner l’installation",
+  },
+
+compartir: {
+    tituloDosimac: "INSTALLATION DOSIMAC",
+    nombre: "Nom",
+    localidad: "Localité",
+    provincia: "Province",
+    direccionIpServidor: "Adresse IP du serveur",
+    usuario: "Utilisateur",
+    contrasena: "Mot de passe",
+    redWifi: "Réseau WiFi",
+    contrasenaWifi: "Mot de passe WiFi",
+    tituloShare: "Installation DOSIMAC",
+    sinNombre: "Sans nom",
+},
 
 
   No_hay_dispositivos: 'Aucun appareil',
@@ -1156,6 +1210,12 @@ export default {
       realizada: "Terminée"
     },
 
+    orden: {
+    porFecha: "Par date",
+    porCorral: "Par case",
+    porId: "Par ID",
+},
+
     tarjetas: {
       tareasPendientesMovimientos: "Tâches de mouvements en attente",
       idAnimal: "ID animal",
@@ -1198,6 +1258,10 @@ export default {
       gestacion: "Gestation",
       maternidad: "Maternité"
     },
+    modalRealizar: {
+    confirmarTitulo: "Réaliser l’opération",
+    confirmarMensaje: "Voulez-vous vraiment réaliser {{total}} tâches sélectionnées ?",
+},
 
     acciones: {
       filtros: "Filtres",
@@ -1208,7 +1272,8 @@ export default {
       aceptar: "Accepter",
       cancelar: "Annuler",
       confirmar: "Confirmer",
-      validando: "Validation..."
+      validando: "Validation...",
+      realizar: "Réaliser",
     },
 
     orden: {
@@ -1339,7 +1404,8 @@ export default {
       tipoMovimiento: "Type de mouvement",
       fecha: "Date",
       corral: "Case",
-      idAnimal: "ID animal"
+      idAnimal: "ID animal",
+      seccion: "Section",
     },
 
     opciones: {
