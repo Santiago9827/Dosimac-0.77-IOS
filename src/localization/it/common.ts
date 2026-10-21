@@ -1002,6 +1002,8 @@ qr: {
     link: "Tocca qui",
   },
   generalHome: {
+    retrasoProgramadoTitulo: "Ritardo programmato per i trattamenti",
+retrasoProgramadoDescripcion: "Consulta dei ritardi configurati per recinto.",
     servidorCtifeedDesactualizadoTitulo: "Server CTIFEED non aggiornato",
     servidorCtifeedDesactualizadoTexto: "È necessario aggiornare il server CTIFEED per utilizzare questa funzionalità.",
     tareasMovimientosTitulo: "Attività di movimento",
@@ -1009,7 +1011,8 @@ qr: {
     movementAnimalTitle: "Movimento animale",
     readerDescription: "Lettore di marche auricolari.",
     keyboardDescription: "Tastiera",
-
+tareasTitulo: "Attività",
+tareasDescripcion: "Consulta e gestione delle attività.",
     ctifeedTitle: "CTIFEED",
     ctifeedDescription: "Accedi al portale principale.",
 
@@ -1030,6 +1033,23 @@ qr: {
     connectingTitle: "Connessione...",
     connectingText: "Verifica della connessione con l'installazione selezionata.",
   },
+
+  // Italiano
+retrasoProgramado: {
+    titulo: "Ritardo programmato per i trattamenti",
+    cargando: "Caricamento dei ritardi programmati...",
+    errorTitulo: "Impossibile caricare i dati",
+    errorCargaMensaje: "Impossibile caricare i ritardi programmati.",
+    reintentar: "Riprova",
+    emptyTitulo: "Nessun ritardo programmato",
+    emptyDescripcion: "Non sono stati trovati ritardi configurati per recinto.",
+    agrupacion: "Gruppo",
+    corrales: "Recinti",
+    retrasoIntervalo: "Ritardo intervallo",
+    minuto: "minuto",
+    minutos: "minuti",
+    al: "a"
+},
   movimientoAnimalMaternidad: {
     smallLabel: "MOVIMENTO",
     title: "Maternità",

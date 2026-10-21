@@ -40,56 +40,57 @@ export default {
   colocaQrInstalacionCamara: "설치 QR 코드를 카메라 화면 안에 맞춰 주세요.",
   escaneaCodigoQr: "QR 코드를 스캔하세요",
   permisoCamaraNecesario: "카메라 권한 필요",
-permisoCamaraQrTexto: "QR 코드를 스캔하려면 카메라 접근을 허용해야 합니다.",
-qrNoValido: "유효하지 않은 QR 코드",
-qrNoEsInstalacionDosimac: "이 QR 코드는 DOSIMAC 설치 QR 코드가 아닙니다.",
-ipAplicadaSinCredenciales: "IP가 올바르게 적용되었지만 이 설치에는 Username과 비밀번호가 없습니다.",
-instalacionSeleccionada: "설치가 선택되었습니다",
-conexionExitosa: "연결 성공",
-instalacionConectadaCorrectamente: "설치가 올바르게 연결되었습니다.",
-noPuedeConectarInstalacionSeleccionada: "선택한 설치에 연결할 수 없습니다. WiFi 네트워크 또는 서버 IP를 확인하세요.",  
-conectando: "연결 중",
-conectandoInstalacionSeleccionada: "선택한 설치에 연결하는 중...",
-ipNoConfiguradaTitulo: "IP가 설정되지 않았습니다",
-ipNoConfiguradaMensaje: "서버 IP 주소를 입력하세요.",
-datosIncompletosTitulo: "데이터가 완전하지 않습니다",
-datosIncompletosMensaje: "사용자 이름과 비밀번호를 입력하거나 두 필드를 모두 비워 두세요.",
-guardadaSinConexionTitulo: "연결 없이 설치 정보가 저장되었습니다",
-guardadaSinConexionMensaje: "설치 정보는 저장되었지만 서버에 연결할 수 없습니다.",
-guardadaConAvisoTitulo: "경고와 함께 설치 정보가 저장되었습니다",
-guardadaConAvisoMensaje: "설치 정보는 저장되었지만 로그인할 수 없습니다.",
-guardadaTitulo: "설치 정보가 저장되었습니다",
-guardadaSinLoginMensaje: "설치 정보가 올바르게 저장되었지만 사용자 이름과 비밀번호가 없습니다.",
-guardadaConSesionMensaje: "설치 정보가 올바르게 저장되었고 세션이 시작되었습니다.",
-errorTitulo: "오류",
-noGuardarMensaje: "설치 정보를 저장할 수 없습니다.",
-sinDatosTitulo: "공유할 데이터가 없습니다",
-sinDatosMensaje: "설치 정보에 데이터가 없습니다.",
-noCompartirTitulo: "공유할 수 없습니다",
-noCompartirMensaje: "설치 데이터를 공유하는 중 오류가 발생했습니다.",
- noSeHaPodidoConectar: "연결할 수 없습니다",
-    noDatosInstalacion: "이 설치의 데이터를 찾을 수 없습니다.",
-    ipNoConfigurada: "IP가 설정되지 않았습니다",
-    instalacionSinServerIp: "이 설치에는 설정된 서버 IP가 없습니다.",
-    revisaIpUsuarioClave: "이 설치의 IP, 사용자 또는 비밀번호를 확인하세요.",
-    errorConectarInstalacion: "설치에 연결하는 중 오류가 발생했습니다.",
-qr: {
+  permisoCamaraQrTexto: "QR 코드를 스캔하려면 카메라 접근을 허용해야 합니다.",
+  qrNoValido: "유효하지 않은 QR 코드",
+  qrNoEsInstalacionDosimac: "이 QR 코드는 DOSIMAC 설치 QR 코드가 아닙니다.",
+  ipAplicadaSinCredenciales: "IP가 올바르게 적용되었지만 이 설치에는 Username과 비밀번호가 없습니다.",
+  instalacionSeleccionada: "설치가 선택되었습니다",
+  conexionExitosa: "연결 성공",
+  instalacionConectadaCorrectamente: "설치가 올바르게 연결되었습니다.",
+  noPuedeConectarInstalacionSeleccionada: "선택한 설치에 연결할 수 없습니다. WiFi 네트워크 또는 서버 IP를 확인하세요.",
+  conectando: "연결 중",
+  conectandoInstalacionSeleccionada: "선택한 설치에 연결하는 중...",
+  ipNoConfiguradaTitulo: "IP가 설정되지 않았습니다",
+  ipNoConfiguradaMensaje: "서버 IP 주소를 입력하세요.",
+  datosIncompletosTitulo: "데이터가 완전하지 않습니다",
+  datosIncompletosMensaje: "사용자 이름과 비밀번호를 입력하거나 두 필드를 모두 비워 두세요.",
+  guardadaSinConexionTitulo: "연결 없이 설치 정보가 저장되었습니다",
+  guardadaSinConexionMensaje: "설치 정보는 저장되었지만 서버에 연결할 수 없습니다.",
+  guardadaConAvisoTitulo: "경고와 함께 설치 정보가 저장되었습니다",
+  guardadaConAvisoMensaje: "설치 정보는 저장되었지만 로그인할 수 없습니다.",
+  guardadaTitulo: "설치 정보가 저장되었습니다",
+  guardadaSinLoginMensaje: "설치 정보가 올바르게 저장되었지만 사용자 이름과 비밀번호가 없습니다.",
+  guardadaConSesionMensaje: "설치 정보가 올바르게 저장되었고 세션이 시작되었습니다.",
+  errorTitulo: "오류",
+  noGuardarMensaje: "설치 정보를 저장할 수 없습니다.",
+  sinDatosTitulo: "공유할 데이터가 없습니다",
+  sinDatosMensaje: "설치 정보에 데이터가 없습니다.",
+  noCompartirTitulo: "공유할 수 없습니다",
+  noCompartirMensaje: "설치 데이터를 공유하는 중 오류가 발생했습니다.",
+  noSeHaPodidoConectar: "연결할 수 없습니다",
+  noDatosInstalacion: "이 설치의 데이터를 찾을 수 없습니다.",
+  ipNoConfigurada: "IP가 설정되지 않았습니다",
+  instalacionSinServerIp: "이 설치에는 설정된 서버 IP가 없습니다.",
+  revisaIpUsuarioClave: "이 설치의 IP, 사용자 또는 비밀번호를 확인하세요.",
+  errorConectarInstalacion: "설치에 연결하는 중 오류가 발생했습니다.",
+  qr: {
     titulo: "QR 코드",
     instalacionDosimac: "DOSIMAC 설치",
     sinDatosTitulo: "QR을 생성할 데이터가 없습니다",
     sinDatosMensaje: "설치 정보에 데이터가 없습니다.",
     aviso: "이 QR 코드에는 설치 데이터가 포함되어 있습니다. 승인된 사람에게만 공유하세요.",
-      tipoIncorrecto: "잘못된 유형",
-        versionIncorrecta: "잘못된 버전",
-        vacio: "비어 있음",
-        vacia: "비어 있음",
-        sinDatosInstalacion: "QR 코드에 설치 데이터가 포함되어 있지 않습니다.",
-        leidoVacio: "QR 코드가 비어 있는 것으로 읽혔습니다.",
-        noContieneInstalacionValida: "이 QR 코드는 유효한 DOSIMAC 설치 정보를 포함하지 않습니다.",
-        escanearQrInstalacion: "설치 QR 스캔",
-        escanearInstalacion: "설치 스캔",
-},
-compartir: {
+    tipoIncorrecto: "잘못된 유형",
+    versionIncorrecta: "잘못된 버전",
+    vacio: "비어 있음",
+    vacia: "비어 있음",
+    sinDatosInstalacion: "QR 코드에 설치 데이터가 포함되어 있지 않습니다.",
+    leidoVacio: "QR 코드가 비어 있는 것으로 읽혔습니다.",
+    noContieneInstalacionValida: "이 QR 코드는 유효한 DOSIMAC 설치 정보를 포함하지 않습니다.",
+    escanearQrInstalacion: "설치 QR 스캔",
+    escanearInstalacion: "설치 스캔",
+
+  },
+  compartir: {
     tituloDosimac: "DOSIMAC 설치",
     nombre: "이름",
     localidad: "지역",
@@ -101,9 +102,9 @@ compartir: {
     contrasenaWifi: "WiFi 비밀번호",
     tituloShare: "DOSIMAC 설치",
     sinNombre: "이름 없음",
-},
+  },
 
-No_hay_dispositivos: '장치 없음',
+  No_hay_dispositivos: '장치 없음',
   Aviso: '알림',
   SearchingDevices: '장치 검색 중...',
   NoSePuedeBorrarGranja: '새 농장은 삭제할 수 없습니다',
@@ -358,56 +359,56 @@ No_hay_dispositivos: '장치 없음',
   gestationReader_alertInvalidAssociatedCrotalMessage: "연결된 귀표가 유효하지 않습니다.",
   gestationReader_alertUpdateIdErrorTitle: "ID 업데이트 오류",
   gestationReader_readerMode: "리더",
-gestationReader_keyboardMode: "키보드",
+  gestationReader_keyboardMode: "키보드",
 
-gestationReader_keyboardEntryTitle: "키보드 입고",
-gestationReader_keyboardExitTitle: "키보드 출고",
-gestationReader_keyboardDescription: "휴대폰 키보드로 데이터를 직접 입력하세요.",
-gestationReader_keyboardId: "ID",
-gestationReader_keyboardCrotal: "이표",
-gestationReader_keyboardIdLabel: "동물 ID",
-gestationReader_keyboardCrotalLabel: "이표",
-gestationReader_keyboardIdPlaceholder: "ID 입력",
-gestationReader_keyboardCrotalPlaceholder: "이표 입력",
-gestationReader_keyboardAdd: "추가",
-gestationReader_keyboardAdding: "추가 중...",
+  gestationReader_keyboardEntryTitle: "키보드 입고",
+  gestationReader_keyboardExitTitle: "키보드 출고",
+  gestationReader_keyboardDescription: "휴대폰 키보드로 데이터를 직접 입력하세요.",
+  gestationReader_keyboardId: "ID",
+  gestationReader_keyboardCrotal: "이표",
+  gestationReader_keyboardIdLabel: "동물 ID",
+  gestationReader_keyboardCrotalLabel: "이표",
+  gestationReader_keyboardIdPlaceholder: "ID 입력",
+  gestationReader_keyboardCrotalPlaceholder: "이표 입력",
+  gestationReader_keyboardAdd: "추가",
+  gestationReader_keyboardAdding: "추가 중...",
 
-gestationReader_pendingRecordsTitle: "전송되지 않은 기록",
-gestationReader_buttonSendingBatch: "일괄 전송 중...",
-gestationReader_buttonSendBatch: "일괄 전송",
-gestationReader_buttonSendBatchCount: "일괄 전송 ({{count}})",
+  gestationReader_pendingRecordsTitle: "전송되지 않은 기록",
+  gestationReader_buttonSendingBatch: "일괄 전송 중...",
+  gestationReader_buttonSendBatch: "일괄 전송",
+  gestationReader_buttonSendBatchCount: "일괄 전송 ({{count}})",
 
-gestationReader_noPendingRecordsTitle: "기록 없음",
-gestationReader_noPendingRecordsText: "전송 대기 중인 기록이 없습니다.",
-gestationReader_batchSentTitle: "일괄 전송됨",
-gestationReader_batchSentText: "{{count}}개의 기록이 성공적으로 전송되었습니다.",
-gestationReader_batchWithErrorsTitle: "오류가 있는 일괄 전송",
+  gestationReader_noPendingRecordsTitle: "기록 없음",
+  gestationReader_noPendingRecordsText: "전송 대기 중인 기록이 없습니다.",
+  gestationReader_batchSentTitle: "일괄 전송됨",
+  gestationReader_batchSentText: "{{count}}개의 기록이 성공적으로 전송되었습니다.",
+  gestationReader_batchWithErrorsTitle: "오류가 있는 일괄 전송",
 
-gestationReader_recordSentTitle: "기록 전송됨",
-gestationReader_recordSentText: "이동이 성공적으로 전송되었습니다.",
+  gestationReader_recordSentTitle: "기록 전송됨",
+  gestationReader_recordSentText: "이동이 성공적으로 전송되었습니다.",
 
-gestationReader_invalidAnimalId: "동물 ID가 올바르지 않습니다.",
-gestationReader_invalidPenRecord: "기록의 우리가 올바르지 않습니다.",
-gestationReader_invalidCrotalRecord: "기록의 이표가 올바르지 않습니다.",
-gestationReader_duplicateIdPending: "ID {{id}}는 이미 전송되지 않은 기록 표에 있습니다.",
-gestationReader_duplicateCrotalPending: "이표 {{crotal}}는 이미 전송되지 않은 기록 표에 있습니다.",
-gestationReader_keyboardMissingId: "동물 ID를 입력하세요.",
-gestationReader_keyboardMissingCrotal: "동물 이표를 입력하세요.",
-gestationReader_keyboardMissingPen: "동물을 추가하기 전에 유효한 우리를 선택하세요.",
-gestationReader_noAnimalById: "ID {{id}}에 해당하는 동물이 없습니다.",
-gestationReader_noAnimalByCrotal: "이표 {{crotal}}에 해당하는 동물이 없습니다.",
-gestationReader_addAnimalError: "동물을 추가할 수 없습니다.",
+  gestationReader_invalidAnimalId: "동물 ID가 올바르지 않습니다.",
+  gestationReader_invalidPenRecord: "기록의 우리가 올바르지 않습니다.",
+  gestationReader_invalidCrotalRecord: "기록의 이표가 올바르지 않습니다.",
+  gestationReader_duplicateIdPending: "ID {{id}}는 이미 전송되지 않은 기록 표에 있습니다.",
+  gestationReader_duplicateCrotalPending: "이표 {{crotal}}는 이미 전송되지 않은 기록 표에 있습니다.",
+  gestationReader_keyboardMissingId: "동물 ID를 입력하세요.",
+  gestationReader_keyboardMissingCrotal: "동물 이표를 입력하세요.",
+  gestationReader_keyboardMissingPen: "동물을 추가하기 전에 유효한 우리를 선택하세요.",
+  gestationReader_noAnimalById: "ID {{id}}에 해당하는 동물이 없습니다.",
+  gestationReader_noAnimalByCrotal: "이표 {{crotal}}에 해당하는 동물이 없습니다.",
+  gestationReader_addAnimalError: "동물을 추가할 수 없습니다.",
 
-gestationReader_pendingAnimalHint: "읽은 동물이 여기에 표시됩니다.",
+  gestationReader_pendingAnimalHint: "읽은 동물이 여기에 표시됩니다.",
 
-gestationReader_changePenTitle: "우리 변경",
-gestationReader_changePenDescription: "새 입고 우리를 입력하세요.",
-gestationReader_newPenLabel: "새 우리",
-gestationReader_newPenPlaceholder: "예: 1",
-gestationReader_cancel: "취소",
-gestationReader_save: "저장",
-gestationReader_accept: "확인",
-gestationReader_sentHistoryTitle: "전송 기록",
+  gestationReader_changePenTitle: "우리 변경",
+  gestationReader_changePenDescription: "새 입고 우리를 입력하세요.",
+  gestationReader_newPenLabel: "새 우리",
+  gestationReader_newPenPlaceholder: "예: 1",
+  gestationReader_cancel: "취소",
+  gestationReader_save: "저장",
+  gestationReader_accept: "확인",
+  gestationReader_sentHistoryTitle: "전송 기록",
 
   maternityReader_screenTitle: "분만 리더기",
   maternityReader_alertMissingCrotalTitle: "이표가 없습니다",
@@ -542,60 +543,60 @@ gestationReader_sentHistoryTitle: "전송 기록",
   awrBluetoothPermissionMessage: "스캔하려면 Bluetooth를 켜고 권한을 허용하세요.",
 
   animalState: {
-        gestation: "임신",
-        maternity: "분만",
-        out_of_gestation: "임신 아님",
-        out_of_maternity: "분만 종료"
-    },
+    gestation: "임신",
+    maternity: "분만",
+    out_of_gestation: "임신 아님",
+    out_of_maternity: "분만 종료"
+  },
 
 
-    Reader_readingTitle: "이표 판독",
-    Reader_labelId: "ID",
-    Reader_labelCrotal: "이표",
-    Reader_labelCorral: "우리",
-    Reader_labelHouse: "축사",
-    Reader_labelState: "상태",
-    Reader_autoReadingBadge: "자동 판독",
+  Reader_readingTitle: "이표 판독",
+  Reader_labelId: "ID",
+  Reader_labelCrotal: "이표",
+  Reader_labelCorral: "우리",
+  Reader_labelHouse: "축사",
+  Reader_labelState: "상태",
+  Reader_autoReadingBadge: "자동 판독",
 
-    gestacionConfig_flowSectionTitle: "흐름 설정",
-gestacionConfig_workModeTitle: "작업 모드",
-gestacionConfig_workModeDescription: "리더기가 수행할 작업을 선택하세요.",
-gestacionConfig_entryDescription: "입장 등록",
-gestacionConfig_exitDescription: "퇴장 등록",
-gestacionConfig_readingDescription: "조회만 하기",
-gestacionConfig_searchDescription: "동물 검색",
+  gestacionConfig_flowSectionTitle: "흐름 설정",
+  gestacionConfig_workModeTitle: "작업 모드",
+  gestacionConfig_workModeDescription: "리더기가 수행할 작업을 선택하세요.",
+  gestacionConfig_entryDescription: "입장 등록",
+  gestacionConfig_exitDescription: "퇴장 등록",
+  gestacionConfig_readingDescription: "조회만 하기",
+  gestacionConfig_searchDescription: "동물 검색",
 
-gestacionConfig_sendSettingsTitle: "전송 설정",
-gestacionConfig_sendSettingsDescription: "동물을 읽을 때 흐름이 어떻게 동작할지 설정하세요.",
+  gestacionConfig_sendSettingsTitle: "전송 설정",
+  gestacionConfig_sendSettingsDescription: "동물을 읽을 때 흐름이 어떻게 동작할지 설정하세요.",
 
-gestacionConfig_corralSectionTitle: "입장 우리",
-gestacionConfig_corralSectionDescription: "등록을 계속하려면 이 정보가 필요합니다.",
+  gestacionConfig_corralSectionTitle: "입장 우리",
+  gestacionConfig_corralSectionDescription: "등록을 계속하려면 이 정보가 필요합니다.",
 
-gestacionConfig_alerts_notice: "알림",
-gestacionConfig_alerts_invalidCrotalFromBackend: "백엔드에서 비교할 유효한 귀표 번호를 반환하지 않았습니다.",
+  gestacionConfig_alerts_notice: "알림",
+  gestacionConfig_alerts_invalidCrotalFromBackend: "백엔드에서 비교할 유효한 귀표 번호를 반환하지 않았습니다.",
 
-common_accept: "확인",  
+  common_accept: "확인",
 
-maternidadConfig_flowSectionTitle: "흐름 설정",
-maternidadConfig_workModeTitle: "작업 모드",
-maternidadConfig_workModeDescription: "리더기가 수행할 작업을 선택하세요.",
-maternidadConfig_entryDescription: "입장 등록",
-maternidadConfig_exitDescription: "퇴장 등록",
-maternidadConfig_readingDescription: "조회만 하기",
-maternidadConfig_searchDescription: "동물 검색",
+  maternidadConfig_flowSectionTitle: "흐름 설정",
+  maternidadConfig_workModeTitle: "작업 모드",
+  maternidadConfig_workModeDescription: "리더기가 수행할 작업을 선택하세요.",
+  maternidadConfig_entryDescription: "입장 등록",
+  maternidadConfig_exitDescription: "퇴장 등록",
+  maternidadConfig_readingDescription: "조회만 하기",
+  maternidadConfig_searchDescription: "동물 검색",
 
-maternidadConfig_sendSettingsTitle: "전송 설정",
-maternidadConfig_sendSettingsDescription: "동물을 읽을 때 흐름이 어떻게 동작할지 설정하세요.",
+  maternidadConfig_sendSettingsTitle: "전송 설정",
+  maternidadConfig_sendSettingsDescription: "동물을 읽을 때 흐름이 어떻게 동작할지 설정하세요.",
 
-maternidadConfig_corralSectionTitle: "입장 우리",
-maternidadConfig_corralSectionDescription: "등록을 계속하려면 이 정보가 필요합니다.",
+  maternidadConfig_corralSectionTitle: "입장 우리",
+  maternidadConfig_corralSectionDescription: "등록을 계속하려면 이 정보가 필요합니다.",
 
-maternidadConfig_alert_invalidCrotalFromBackend: "백엔드에서 비교할 유효한 귀표 번호를 반환하지 않았습니다.",
-maternidadConfig_readOnlyTitle: "읽기 전용 권한",
-maternidadConfig_readOnlyModifySettings: "이 사용자는 읽기 전용 권한만 있습니다. 이 설정을 수정할 수 없습니다.",
-maternidadConfig_readOnlyUseFunction: "이 사용자는 읽기 전용 권한만 있습니다. 이 기능을 사용할 수 없습니다.",
+  maternidadConfig_alert_invalidCrotalFromBackend: "백엔드에서 비교할 유효한 귀표 번호를 반환하지 않았습니다.",
+  maternidadConfig_readOnlyTitle: "읽기 전용 권한",
+  maternidadConfig_readOnlyModifySettings: "이 사용자는 읽기 전용 권한만 있습니다. 이 설정을 수정할 수 없습니다.",
+  maternidadConfig_readOnlyUseFunction: "이 사용자는 읽기 전용 권한만 있습니다. 이 기능을 사용할 수 없습니다.",
 
- ajustesEnvioMaternidad: {
+  ajustesEnvioMaternidad: {
     headerTitle: "전송 설정",
     headerSubtitle: "동물을 읽을 때 흐름이 어떻게 동작할지 설정합니다.",
     cardTitle: "기록 전송",
@@ -603,850 +604,870 @@ maternidadConfig_readOnlyUseFunction: "이 사용자는 읽기 전용 권한만 
   },
 
   noAlimentadosMaternidad: {
-  animalId: "동물 ID",
-  corral: "돈방",
-  consumption: "섭취량",
-  withoutFeeding: "미급이",
-  day: "일",
-  days: "일",
-  loadingAnimals: "동물을 불러오는 중...",
-  title: "미급이 동물",
-  totalAnimalsMaternity: "분만사 전체 동물 수:",
-  notSeen: "미확인",
-  all: "전체",
-  sort: "정렬",
-  emptyTitle: "대기 중인 동물이 없습니다",
-  emptyText: "분만사에서 미급이 동물을 찾을 수 없습니다.",
-  sortBy: "정렬 기준",
-  daysWithoutFeeding: "미급이 일수",
-  sortDaysHelp: "미급이 일수를 기준으로 정렬합니다",
-  sortCorralHelp: "돈방 번호를 기준으로 정렬합니다",
-  descending: "내림차순",
-  ascending: "오름차순",
-  filterAnimals: "동물 필터",
-  allHelp: "모든 동물을 표시합니다",
-  unmarked: "표시 안 됨",
-  unmarkedHelp: "이미 확인한 동물을 숨깁니다",
-  clearMarkedTitle: "표시된 동물 지우기",
-  clearMarkedText: "확인한 동물의 모든 표시가 삭제됩니다.",
-  cancel: "취소",
-  clear: "지우기",
-  error: "오류",
-  serverConnectionError: "서버에 연결할 수 없습니다."
-},
-
-noAlimentadosGestacion: {
-  animalId: "동물 ID",
-  corral: "돈방",
-  consumption: "섭취량",
-  withoutFeeding: "미급이",
-  day: "일",
-  days: "일",
-  loadingAnimals: "동물을 불러오는 중...",
-  title: "미급이 동물",
-  totalAnimalsGestation: "임신사 전체 동물 수:",
-  notSeen: "미확인",
-  all: "전체",
-  sort: "정렬",
-  emptyTitle: "대기 중인 동물이 없습니다",
-  emptyText: "임신사에서 미급이 동물을 찾을 수 없습니다.",
-  sortBy: "정렬 기준",
-  daysWithoutFeeding: "미급이 일수",
-  sortDaysHelp: "미급이 일수를 기준으로 정렬합니다",
-  sortCorralHelp: "돈방 번호를 기준으로 정렬합니다",
-  descending: "내림차순",
-  ascending: "오름차순",
-  filterAnimals: "동물 필터",
-  allHelp: "모든 동물을 표시합니다",
-  unmarked: "표시 안 됨",
-  unmarkedHelp: "이미 확인한 동물을 숨깁니다",
-  clearMarkedTitle: "표시된 동물 지우기",
-  clearMarkedText: "확인한 동물의 모든 표시가 삭제됩니다.",
-  cancel: "취소",
-  clear: "지우기",
-  error: "오류",
-  serverConnectionError: "서버에 연결할 수 없습니다.",
-  viewStatus: "상태 보기",
-animalIdNotFound: "동물 식별자를 찾을 수 없습니다.",
-openAnimalInfoError: "동물 정보를 열 수 없습니다.",
-
-},
-capturaAnimalHome: {
-  selectOption: "옵션을 선택하세요",
-  unfedAnimalsTitle: "미급이 동물",
-  unfedAnimalsDescription: "예정된 급이를 받지 못한 동물을 확인합니다.",
-  twoFeedsTitle: "사료 2종",
-  twoFeedsDescription: "낙하구의 사료 변경을 관리합니다.",
-  animalStatusTitle: "동물 상태",
-animalStatusDescription: "동물 상태를 확인하거나 업데이트합니다.",
-birthCaptureTitle: "분만 기록",
-birthCaptureDescription: "생존, 사망 및 미라화 자돈을 기록합니다.",
-},
-cambioPiensoMaternidad: {
-  error: "오류",
-  loadTasksError: "사료 변경 작업을 불러올 수 없습니다.",
-  loadingTasks: "작업을 불러오는 중...",
-  title: "사료 변경",
-  pendingTask: "{{count}}개 대기 작업",
-  pendingTasks: "{{count}}개 대기 작업",
-  emptyTitle: "대기 중인 작업이 없습니다",
-  emptyText: "사료 변경 작업을 찾을 수 없습니다.",
-  animalId: "동물 ID",
-  corral: "돈방",
-  setTo: "설정",
-  destination: "목적지"
-},
-estadoAnimal: {
-  queryLabel: "조회",
-  title: "동물 상태",
-  subtitle: "동물을 식별할 방법을 선택하세요.",
-  corral: "돈방",
-  corralDescription: "돈방 번호를 입력하세요.",
-  id: "ID",
-  idDescription: "동물 식별자를 입력하세요.",
-  animalId: "동물 ID",
-  requiredData: "필수 데이터",
-  enterCorral: "돈방 번호를 입력하세요.",
-  enterId: "동물 식별자를 입력하세요.",
-  consulting: "조회 중...",
-  continue: "계속",
-  accept: "확인",
-  serverConnectionError: "서버에 연결할 수 없습니다.",
-  noIpConfigured: "IP가 설정되어 있지 않습니다.",
-  nextScreenPending: "다음 단계에서 동물 정보 화면을 만들겠습니다.",
-  corralMaternityDescription: "분만 우리 번호를 입력하세요.",
-idAnimalDescription: "분만 및 임신 구역에서 동물을 검색합니다.",
-animalNotFound: "동물을 찾을 수 없습니다",
-},
-matCorralDetail: {
-  viewStatus: "상태 보기",
-animalIdNotFound: "동물 식별자를 찾을 수 없습니다.",
-openAnimalInfoError: "동물 정보를 열 수 없습니다.",
-  penNotFound: "우리를 찾을 수 없습니다",
-  earTagAlreadyAssigned: "이표가 다른 동물에게 할당되어 있습니다",
-  readOnlyPermission: "읽기 전용 권한",
-readOnlyPermissionText: "이 사용자는 읽기 권한만 있습니다. 동물에 대한 작업을 수행할 수 없습니다.",
-  animalStatus: "동물 상태",
-  id: "ID",
-  earTag: "이표",
-  cycle: "주기",
-  day: "일",
-
-  curve: "곡선",
-  correction: "보정",
-  entryDate: "입식일",
-  farrowingDate: "분만일",
-  house: "동",
-  pen: "우리",
-  lastFeeding: "마지막 급이",
-presentPiglets: "생존 자돈",
-  inseminationDate: "수정일",
-  teatsNumber: "유두 수",
-
-  operations: "작업",
-
-  consumption: "섭취량",
-  ofGrams: "{{amount}} g 중",
-  oneDayWithoutFeeding: "1일 미급이",
-  daysWithoutFeeding: "{{count}}일 미급이",
-
-  noAnimalData: "동물 데이터 없음",
-  noAnimalDataText: "표시할 정보를 받지 못했습니다.",
-  back: "뒤로",
-  operationsPendingTitle: "작업",
-  operationsPendingText: "다음 단계에서 작업을 진행합니다.",
-  moveToWeaning: "이유 단계로 이동",
-  chooseOption: "이 동물에 대한 작업을 선택하세요.",
-  nextOperation: "다음 작업",
-  insertAnimal: "동물 추가",
-  moveToLactation: "수유 단계로 이동",
-  nextStep: "다음 단계",
-  actions: "작업 목록",
-
-  bodyCondition: "체형 상태",
-  subState: "하위 상태",
-  pigletCapture: "자돈 기록",
-  animalExit: "동물 출하",
-  replaceEarTag: "이표 교체",
-  changePen: "우리 변경",
-  anonymousAnimalId: "익명 동물 식별자",
-
-  cancel: "취소",
-  accept: "확인",
-  saving: "저장 중...",
-  error: "오류",
-
-  operationDone: "작업이 성공적으로 완료되었습니다.",
-  changeStateDone: "하위 상태가 성공적으로 업데이트되었습니다.",
-  changeStateError: "동물 상태를 변경할 수 없습니다.",
-  confirmNextOperation: "다음 작업으로 이동하시겠습니까?",
-  pkidChangeStateNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-
-  selectExitType: "적용할 출하 유형을 선택하세요.",
-  exitImmediate: "즉시 출하",
-  exitScheduled: "예약 출하",
-  exitScheduledEmptyHopper: "빈 호퍼 예약 출하",
-  cancelScheduledExit: "예약 출하 취소",
-  scheduledDate: "예약 날짜",
-  exitDateLimitText: "오늘 이전 날짜 또는 3일 이후 날짜는 선택할 수 없습니다.",
-  animalExitDone: "동물 출하가 성공적으로 완료되었습니다.",
-  animalExitError: "동물 출하를 완료할 수 없습니다.",
-  pkidExitNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-
-  selectCurve: "곡선 선택",
-  selectCurveText: "동물의 새 곡선을 선택하세요.",
-  loadingCurves: "곡선 로딩 중...",
-  noCurvesAvailable: "사용 가능한 곡선이 없습니다.",
-  confirmChangeCurve: "곡선을 변경하시겠습니까?",
-  loadCurvesError: "곡선을 불러올 수 없습니다.",
-  pkidChangeCurveNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-  changeCurveDone: "곡선이 성공적으로 업데이트되었습니다.",
-  changeCurveError: "곡선을 변경할 수 없습니다.",
-
-  selectBodyConditionText: "동물의 새 체형 상태를 선택하세요.",
-  loadingBodyConditions: "체형 상태 로딩 중...",
-  noBodyConditionsAvailable: "사용 가능한 체형 상태가 없습니다.",
-  confirmChangeBodyCondition: "체형 상태를 변경하시겠습니까?",
-  loadBodyConditionsError: "체형 상태를 불러올 수 없습니다.",
-  pkidChangeBodyConditionNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-  changeBodyConditionDone: "체형 상태가 성공적으로 업데이트되었습니다.",
-  changeBodyConditionError: "체형 상태를 변경할 수 없습니다.",
-
-  selectSubStateText: "동물의 새 하위 상태를 수동으로 선택하세요.",
-  confirmChangeSubState: "하위 상태를 변경하시겠습니까?",
-
-  currentPen: "현재 우리: {{pen}}",
-  newPen: "새 우리",
-  enterNewPen: "새 우리를 입력하세요.",
-  pkidChangePenNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-  changePenDone: "우리가 성공적으로 업데이트되었습니다.",
-  changePenError: "우리를 변경할 수 없습니다.",
-
-  currentEarTag: "현재 이표: {{earTag}}",
-  newEarTag: "새 이표",
-  enterNewEarTag: "새 이표를 입력하세요.",
-  pkidEarTagNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-  replaceEarTagDone: "이표가 성공적으로 업데이트되었습니다.",
-  replaceEarTagError: "이표를 교체할 수 없습니다.",
-
-  identifyAnonymousAnimalText: "동물에게 ID 또는 이표를 할당할지 선택하세요.",
-  newId: "새 ID",
-  enterNewId: "새 ID를 입력하세요.",
-  idExample: "예: 1010",
-  earTagExample: "예: 123",
-  notAnonymousAnimalText: "이 동물은 이미 ID 또는 이표가 할당되어 있어 익명 동물이 아닙니다.",
-  pkidIdentifyNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-  identifyAnonymousAnimalDone: "동물 식별자가 성공적으로 업데이트되었습니다.",
-  identifyAnonymousAnimalError: "익명 동물을 식별할 수 없습니다.",
-
-  livePiglets: "생존",
-  deadPiglets: "사망",
-  mummifiedPiglets: "미라화",
-  totalBornPiglets: "총 출생 수",
-  pigletCaptureText: "생존, 사망 및 미라화 자돈 수를 입력하세요.",
-  captureBeforeLactationText: "수유 단계로 이동하기 전에 출생 자돈을 기록하세요.",
-  weaningPigletsOnlyRead: "이유 단계에서는 자돈을 조회만 할 수 있습니다.",
-  pkidPigletsNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
-  pigletCaptureDone: "자돈 기록이 성공적으로 저장되었습니다.",
-  pigletCaptureError: "자돈 기록을 저장할 수 없습니다.",
-},
-subState: {
-  prepartum: "분만 전",
-  lactation: "수유",
-  weaning: "이유",
-},
-
-capturaParto: {
-  birthDataTitle: "분만 데이터",
-  birthDataSubtitle: "분만을 기록하기 전에 동물 데이터를 확인하세요.",
-  corral: "우리",
-  id: "ID",
-  date: "날짜",
-  subState: "하위 상태",
-
-  dataCollectionTitle: "데이터 수집",
-  dataCollectionSubtitle: "생존, 사망 및 미라화 자돈 수를 입력하세요.",
-  weaningReadOnly: "이유 단계에서는 데이터 조회만 가능합니다.",
-
-  totalBorn: "총 출생 수",
-  live: "생존",
-  dead: "사망",
-  mummified: "미라화",
-
-  prepartum: "분만 전",
-  farrowing: "분만",
-  lactation: "수유",
-  weaning: "이유",
-
-  accept: "확인",
-  cancel: "취소",
-  saving: "저장 중...",
-
-  sentTitle: "기록 전송됨",
-  sentMessage: "분만 기록이 성공적으로 저장되었습니다.",
-
-  errorTitle: "오류",
-  invalidAnimalTitle: "유효하지 않은 동물",
-  invalidAnimalText: "동물 내부 식별자를 찾을 수 없습니다.",
-  reportSendError: "분만 기록을 저장할 수 없습니다.",
-
-  invalidDateTitle: "유효하지 않은 날짜",
-  invalidDateMessage: "분만일은 오늘 이후일 수 없습니다.",
-  changeDate: "날짜 변경",
-
-  selectDateTitle: "날짜 선택",
-  selectDateMessage: "버튼을 사용하여 분만일을 조정하세요.",
-},
-capturaMaternidadEntrada: {
-  title: "분만 기록",
-  description: "분만을 기록하려면 우리 번호 또는 ID로 동물을 검색하세요.",
-  maternityLabel: "분만사",
-
-  corral: "우리",
-  corralDescription: "우리 번호로 동물을 검색합니다.",
-  id: "ID",
-  idDescription: "동물의 식별자로 검색합니다.",
-  animalId: "동물 ID",
-
-  corralExample: "예: 102",
-  idExample: "예: 1234",
-
-  consulting: "검색 중...",
-  continue: "계속",
-  accept: "확인",
-
-  serverConnectionError: "서버에 연결할 수 없습니다.",
-},
-altaBajaStack: {
-  tituloPantalla: "자돈 추가/감소",
-  descripcionPantalla: "자돈 추가 또는 감소를 등록하려면 어미를 우리 번호 또는 ID로 검색하세요.",
-},
-altaBajaLechones: {
-  heroTitle: "자돈 이동",
-  statusAlta: "추가",
-  statusBaja: "감소",
-
-  corralUpper: "우리",
-  idUpper: "ID",
-  dateUpper: "날짜",
-
-  movementType: "이동 유형",
-  movementSubtitle: "자돈 추가 또는 감소를 등록할지 선택하세요.",
-  adoption: "입양",
-  baja: "감소",
-
-  adoptionData: "입양 데이터",
-  donorMother: "공여 모돈",
-  donatesPiglets: "자돈을 제공합니다",
-  id: "ID",
-  transferredPiglets: "이동된 자돈",
-  totalAdopted: "총 입양 수",
-  total: "총계",
-
-  bajaReason: "감소 사유",
-  reasonCrushing: "압사",
-  reasonDiarrhea: "설사",
-  reasonLowViability: "낮은 생존력",
-  reasonDeformities: "기형",
-  reasonOther: "기타",
-
-  piglet: "자돈",
-  piglets: "자돈",
-  description: "설명",
-
-  editReason: "사유 수정",
-  addReason: "사유 추가",
-  reasonModalText: "자돈 수를 입력하고 사유를 설명하세요.",
-
-  saving: "저장 중...",
-  saveAlta: "추가 저장",
-  saveBaja: "감소 저장",
-  accept: "확인",
-  cancel: "취소",
-
-  error: "오류",
-  missingData: "누락된 데이터",
-  saveError: "저장 오류",
-  saveErrorText: "작업을 저장할 수 없습니다.",
-  selectedAnimalPkidNotFound: "선택한 동물의 내부 식별자를 찾을 수 없습니다.",
-
-  enterTransferredPiglets: "이동된 자돈 수를 입력하세요.",
-  invalidTotalTitle: "유효하지 않은 총계",
-  invalidPigletsNumber: "유효한 자돈 수를 입력하세요.",
-
-  missingDescriptionTitle: "설명이 필요합니다",
-  missingDescriptionText: "사유 설명을 입력하세요.",
-  invalidQuantityTitle: "유효하지 않은 수량",
-  invalidPigletQuantity: "유효한 자돈 수량을 입력하세요.",
-
-  selectReasonRequired: "감소 사유를 하나 이상 선택하세요.",
-
-  adoptionSavedTitle: "추가 저장됨",
-  adoptionSavedMessage: "{{count}}마리 자돈이 성공적으로 등록되었습니다.",
-
-  bajasSavedTitle: "감소 저장됨",
-  bajasSavedMessage: "{{piglets}}건의 감소가 {{reasons}}개 사유로 성공적으로 등록되었습니다.",
-},
-avisoAplicacionNoConfigurada: {
-  title: "애플리케이션이 구성되지 않았습니다",
-  text: "서버 IP 주소를 설정하세요",
-  link: "여기를 누르세요",
-},
-generalHome: {
-  servidorCtifeedDesactualizadoTitulo: "CTIFEED 서버가 오래되었습니다",
-servidorCtifeedDesactualizadoTexto: "이 기능을 사용하려면 CTIFEED 서버를 업데이트해야 합니다.",
-  tareasMovimientosTitulo: "이동 작업",
-tareasMovimientosDescripcion: "대기 중인 이동 작업을 조회하고 관리합니다.",
-  movementAnimalTitle: "동물 이동",
-  readerDescription: "이표 리더기.",
-  keyboardDescription: "키보드",
-
-  ctifeedTitle: "CTIFEED",
-  ctifeedDescription: "메인 포털에 접속합니다.",
-
-  modalApplicationNotConfiguredTitle: "애플리케이션이 구성되지 않았습니다",
-  modalNoSessionTitle: "세션이 시작되지 않았습니다",
-  modalInstallationUnavailableTitle: "설치 항목을 사용할 수 없습니다",
-  modalPreparingSessionTitle: "세션 준비 중",
-  modalReadOnlyPermissionTitle: "읽기 전용 권한",
-
-  modalApplicationNotConfiguredText: "구성된 설치 항목이 없습니다. 설치 목록으로 이동하여 하나를 선택하세요.",
-  modalNoSessionText: "설치 항목에 IP는 있지만 활성 세션이 없습니다. 설치 목록에서 사용자 이름과 비밀번호를 확인하세요.",
-  modalInstallationUnavailableText: "선택한 설치 항목에 연결할 수 없습니다. 올바른 WiFi 네트워크에 연결되어 있는지 확인하거나 서버 IP를 확인하세요.",
-  modalPreparingSessionText: "세션이 아직 로딩 중입니다. 몇 초 후 다시 시도하세요.",
-  modalReadOnlyPermissionText: "이 기능에 접근할 관리자 권한이 없습니다.",
-
-  accept: "확인",
-
-  connectingTitle: "연결 중...",
-  connectingText: "선택한 설치 항목과의 연결을 확인하는 중입니다.",
-},
-movimientoAnimalMaternidad: {
-  smallLabel: "이동",
-  title: "분만사",
-  subtitle: "키보드로 수동 입고 및 출고를 수행합니다.",
-
-  movementType: "이동 유형",
-  entry: "입고",
-  exit: "출고",
-
-  searchAnimal: "동물 검색",
-  entryHelper: "목적지 우리와 동물 ID를 입력하세요.",
-  exitHelper: "우리 번호 또는 ID로 출고할지 선택하세요.",
-
-  pen: "우리",
-  animalId: "동물 ID",
-  type: "유형",
-
-  sending: "전송 중...",
-  accept: "확인",
-  cancel: "취소",
-
-  confirmEntry: "입고 확인",
-  confirmExit: "출고 확인",
-  confirmSubtitle: "이동을 전송하기 전에 데이터를 확인하세요.",
-
-  incompleteDataTitle: "데이터가 불완전합니다",
-  entryIncompleteText: "우리 번호와 동물 ID를 입력하세요.",
-  exitPenIncompleteText: "출고할 우리 번호를 입력하세요.",
-  exitIdIncompleteText: "출고할 동물 ID를 입력하세요.",
-
-  invalidPenTitle: "유효하지 않은 우리",
-  invalidPenText: "우리 번호는 0보다 큰 유효한 숫자여야 합니다.",
-
-  sendErrorTitle: "전송 오류",
-  connectionErrorTitle: "연결 오류",
-  noIpConfigured: "설정된 IP가 없습니다.",
-  serverConnectionError: "서버에 연결할 수 없습니다.",
-  serverEmptyResponse: "서버가 메시지를 반환하지 않았습니다. HTTP 코드 {{status}}.",
-
-  entrySentTitle: "입고 전송됨",
-  entrySentText: "입고 이동이 성공적으로 전송되었습니다.",
-
-  exitSentTitle: "출고 전송됨",
-  exitByPenSentText: "우리 기준 출고가 성공적으로 전송되었습니다.",
-  exitByIdSentText: "ID 기준 출고가 성공적으로 전송되었습니다.",
-},
-movimientoAnimalGestacion: {
-  smallLabel: "임신사",
-  title: "동물 이동",
-  subtitle: "키보드로 수동 입고 및 출고를 수행합니다.",
-
-  movementType: "이동 유형",
-  entry: "입고",
-  exit: "출고",
-
-  searchAnimal: "동물 검색",
-  entryHelper: "목적지 우리와 동물 ID를 입력하세요.",
-  exitHelper: "임신사 출고를 위해 동물 ID를 입력하세요.",
-
-  pen: "우리",
-  animalId: "동물 ID",
-  type: "유형",
-
-  sending: "전송 중...",
-  accept: "확인",
-  cancel: "취소",
-
-  confirmEntry: "입고 확인",
-  confirmExit: "출고 확인",
-  confirmSubtitle: "이동을 전송하기 전에 데이터를 확인하세요.",
-
-  incompleteDataTitle: "데이터가 불완전합니다",
-  entryIncompleteText: "우리 번호와 동물 ID를 입력하세요.",
-  exitIdIncompleteText: "출고할 동물 ID를 입력하세요.",
-
-  invalidPenTitle: "유효하지 않은 우리",
-  invalidPenText: "우리 번호는 0보다 큰 유효한 숫자여야 합니다.",
-
-  sendErrorTitle: "전송 오류",
-  noIpConfigured: "설정된 IP가 없습니다.",
-  serverConnectionError: "서버에 연결할 수 없습니다.",
-  serverEmptyResponse: "서버가 메시지를 반환하지 않았습니다. HTTP 코드 {{status}}.",
-
-  entrySentTitle: "입고 전송됨",
-  entrySentText: "임신사 입고 이동이 성공적으로 전송되었습니다.",
-
-  exitSentTitle: "출고 전송됨",
-  exitByIdSentText: "ID 기준 임신사 출고가 성공적으로 전송되었습니다.",
-},
-
-gestCorralDetail: {
-   title: "임신 동물 상태",
-   emptyTitle: "이 우리에는 동물이 없습니다",
-
-   id: "ID",
-   crotal: "이표",
-   cycle: "주기",
-   day: "일차",
-
-   stateGestation: "임신",
-   stateOutOfGestation: "임신 아님",
-
-   curve: "곡선",
-   correction: "보정",
-   entryDate: "입고일",
-   inseminationDate: "수정일",
-   house: "동",
-   corral: "우리",
-   estimatedFarrowingDate: "예상 분만일",
-   lastFeeding: "마지막 급이",
-
-   oneDayWithoutFeeding: "1일 미급이",
-   daysWithoutFeeding: "{{count}}일 미급이",
-   of: "중",
-
-   operationsButton: "작업",
-   operationsTitle: "작업",
-   operationsSubtitle: "작업을 선택하세요",
-
-   operationInseminationDate: "수정일",
-   operationCurve: "곡선",
-   operationBodyCondition: "체형 상태",
-   operationChangePen: "우리 변경",
-   operationExitAnimal: "동물 출고",
-   operationReplaceEarTag: "이표 교체",
-
-   cancel: "취소",
-   accept: "확인",
-   saving: "저장 중...",
-
-   selectCurve: "곡선 선택",
-   loadingCurves: "곡선을 불러오는 중...",
-   noCurvesAvailable: "사용 가능한 곡선이 없습니다",
-
-   selectBodyCondition: "체형 상태 선택",
-   loadingBodyConditions: "체형 상태를 불러오는 중...",
-   noBodyConditionsAvailable: "사용 가능한 체형 상태가 없습니다",
-
-   changePenTitle: "우리 변경",
-   currentPen: "현재 우리: {{corral}}",
-   newPen: "새 우리",
-   changePenPlaceholder: "이동할 우리를 입력하세요",
-
-   replaceEarTagTitle: "이표 교체",
-   currentEarTag: "현재 이표: {{crotal}}",
-   newEarTag: "새 이표",
-   replaceEarTagPlaceholder: "새 이표를 입력하세요",
-
-   inseminationDateTitle: "수정일",
-   selectDate: "날짜를 선택하세요",
-   noFutureInseminationDate: "현재 날짜보다 이후의 날짜는 선택할 수 없습니다.",
-
-   exitAnimalTitle: "동물 출고",
-   exitAnimalGestation: "임신 동물 출고",
-   exitDate: "출고일",
-   noFutureExitDate: "출고일은 현재 날짜보다 이후일 수 없습니다.",
-
-   penNotFound: "우리를 찾을 수 없습니다",
-   changePenGenericError: "우리를 변경할 수 없습니다.",
-   earTagAlreadyAssigned: "이표가 다른 동물에게 할당되어 있습니다",
-   replaceEarTagGenericError: "이표를 교체할 수 없습니다.",
-},
-
-tareasMovimientos: {
-  tabs: {
-    tareas: "작업",
-    historial: "기록"
-  },
-
-  secciones: {
-    gestacion: "임신사",
-    maternidad: "분만사",
-    todos: "전체",
-    todas: "전체"
-  },
-
-  operaciones: {
-    entrada: "입고",
-    salida: "출고",
-    realizada: "완료됨"
-  },
-  orden: {
-    porFecha: "날짜순",
-    porCorral: "우리순",
-    porId: "ID순",
-},
-
-  tarjetas: {
-    tareasPendientesMovimientos: "대기 중인 이동 작업",
-    idAnimal: "동물 ID",
-    sinCrotal: "이표 없음",
-    corralDestino: "대상 돈방",
-    corralOrigen: "출발 돈방",
-    fecha: "예정 날짜",
-    fechaRealizado: "완료 날짜",
-  },
-
-  filtros: {
-    titulo: "필터",
-    filtrarPorFecha: "날짜로 필터링",
-    hoy: "오늘",
-    ayer: "어제",
-    fecha: "날짜",
-    formatoFecha: "DD/MM/YYYY"
-  },
-
-  carga: {
-    cargandoHistorial: "기록을 불러오는 중..."
-  },
-
-  vacio: {
-    sinResultados: "결과 없음",
-    sinMovimientosConFiltros: "해당 필터와 일치하는 완료된 이동이 없습니다.",
-    sinMovimientosTodavia: "아직 완료된 이동이 없습니다."
-  },
-
-  errores: {
-    actualizarServidorTareas: "이동 작업 기능을 사용하려면 서버를 업데이트해야 합니다.",
-    noCargarTareas: "작업을 불러올 수 없습니다.",
-    noCargarHistorialTitulo: "기록을 불러올 수 없습니다",
-    noCargarHistorial: "이동 기록을 불러올 수 없습니다.",
-    historialNoDisponible: "기록을 사용할 수 없습니다",
-    actualizarServidorHistorial: "이동 작업 기록을 사용하려면 서버를 업데이트해야 합니다."
-  }
-},
-tareasMovimientosDetalle: {
-  tabs: {
-    gestacion: "임신사",
-    maternidad: "분만사"
-  },
-  modalRealizar: {
-    confirmarTitulo: "작업 실행",
-    confirmarMensaje: "선택한 작업 {{total}}개를 실행하시겠습니까?",
-},
-
-
-
-  acciones: {
-    filtros: "필터",
-    ordenar: "정렬",
-    marcarRealizado: "완료로 표시",
-    marcarSeleccionadas: "표시 ({{total}})",
-    marcando: "표시 중...",
-    aceptar: "확인",
-    cancelar: "취소",
-    confirmar: "확인",
-    validando: "확인 중...",
-    realizar: "실행",
-  },
-
-  orden: {
-    corralAscendente: "돈방 오름차순",
-    corralDescendente: "돈방 내림차순"
-  },
-
-  operaciones: {
-    entrada: "입고",
-    salida: "출고",
-    trasladoEntrada: "이동 입고",
-    trasladoSalida: "이동 출고"
-  },
-
-  tarjetas: {
-    idAnimal: "동물 ID",
-    sinCrotal: "이표 없음",
-    corralDestino: "대상 돈방",
-    corralOrigen: "출발 돈방",
-    fecha: "날짜"
-  },
-
-  estados: {
-    cargandoTareas: "작업을 불러오는 중...",
-    noCargarTareasTitulo: "작업을 불러올 수 없습니다",
-    pulsaReintentar: "다시 시도하려면 누르세요",
-    sinTareasConFiltros: "해당 필터에 맞는 작업이 없습니다",
-    sinTareasPendientes: "대기 중인 작업이 없습니다",
-    cambiaFiltros: "적용된 필터를 변경해 보세요.",
-    sinMovimientosPendientes: "대기 중인 이동을 찾을 수 없습니다."
-  },
-
-  modalResultado: {
-    tareasRealizadasTitulo: "작업 완료",
-    tareasRealizadasMensaje: "선택한 작업이 완료로 표시되었습니다.",
-    tareaRealizadaTitulo: "작업 완료",
-    tareaRealizadaMensaje: "분만사 입고가 완료로 표시되었습니다.",
-    errorTitulo: "오류"
-  },
-
-  modalCorral: {
-    titulo: "돈방 확인",
-    mensaje: "분만사 입고의 대상 돈방을 확인하세요.",
-    labelCorralDestino: "대상 돈방",
-    placeholderCorral: "돈방을 입력하세요"
-  },
-
-  errores: {
-    noCargarTareas: "작업을 불러올 수 없습니다.",
-    entradaMaternidadTitulo: "분만사 입고",
-    soloUnaEntradaMaternidad: "분만사 입고는 한 번에 하나만 표시할 수 있습니다.",
-    soloUnaEntradaMaternidadCadaVez: "분만사 입고는 매번 하나만 표시할 수 있습니다.",
-    noMarcarTareas: "작업을 완료로 표시할 수 없습니다.",
-    corralMaximo9: "최대 9자리의 유효한 돈방 번호를 입력하세요.",
-    corralNoExiste: "돈방이 존재하지 않습니다.",
-    corralOcupado: "돈방이 사용 중입니다.",
-    noValidarCorral: "돈방을 확인할 수 없습니다.",
-    noValidarCorralMaternidad: "분만사 돈방을 확인할 수 없습니다."
-  }
-},
-filtrosTareasMovimientos: {
-  cabecera: {
-    titulo: "필터",
-    subtituloTareasDe: "{{seccion}} 작업",
-    limpiar: "초기화"
-  },
-
-  secciones: {
-    gestacion: "임신사",
-    maternidad: "분만사"
-  },
-
-  bloques: {
-    tipoMovimiento: "이동 유형",
-    fecha: "날짜",
+    animalId: "동물 ID",
     corral: "돈방",
-    idAnimal: "동물 ID"
+    consumption: "섭취량",
+    withoutFeeding: "미급이",
+    day: "일",
+    days: "일",
+    loadingAnimals: "동물을 불러오는 중...",
+    title: "미급이 동물",
+    totalAnimalsMaternity: "분만사 전체 동물 수:",
+    notSeen: "미확인",
+    all: "전체",
+    sort: "정렬",
+    emptyTitle: "대기 중인 동물이 없습니다",
+    emptyText: "분만사에서 미급이 동물을 찾을 수 없습니다.",
+    sortBy: "정렬 기준",
+    daysWithoutFeeding: "미급이 일수",
+    sortDaysHelp: "미급이 일수를 기준으로 정렬합니다",
+    sortCorralHelp: "돈방 번호를 기준으로 정렬합니다",
+    descending: "내림차순",
+    ascending: "오름차순",
+    filterAnimals: "동물 필터",
+    allHelp: "모든 동물을 표시합니다",
+    unmarked: "표시 안 됨",
+    unmarkedHelp: "이미 확인한 동물을 숨깁니다",
+    clearMarkedTitle: "표시된 동물 지우기",
+    clearMarkedText: "확인한 동물의 모든 표시가 삭제됩니다.",
+    cancel: "취소",
+    clear: "지우기",
+    error: "오류",
+    serverConnectionError: "서버에 연결할 수 없습니다."
   },
 
-  opciones: {
-    todos: "전체",
-    entrada: "입고",
-    salida: "출고",
-    todasLasFechas: "모든 날짜",
-    hoy: "오늘",
-    manana: "내일",
-    fecha: "날짜",
-    todosLosCorrales: "모든 돈방",
-    porCorral: "돈방별",
-    todosLosAnimales: "모든 동물",
-    porId: "ID별"
-  },
-
-  placeholders: {
-    dia: "DD",
-    mes: "MM",
-    anio: "YY/YYYY",
-    introduceCorral: "돈방을 입력하세요",
-    introduceIdAnimal: "동물 ID를 입력하세요"
-  },
-
-  validaciones: {
-    fechaCompleta: "일, 월, 연도를 입력하세요.",
-    diaDosCifras: "일은 2자리여야 합니다.",
-    mesDosCifras: "월은 2자리여야 합니다.",
-    anioDosOCuatroCifras: "연도는 2자리 또는 4자리여야 합니다.",
-    diaRango: "일은 01에서 31 사이여야 합니다.",
-    mesRango: "월은 01에서 12 사이여야 합니다.",
-    fechaNoExiste: "해당 날짜는 존재하지 않습니다.",
-    introduceCorral: "돈방 번호를 입력하세요.",
-    introduceIdAnimal: "동물 ID를 입력하세요."
-  },
-
-  botones: {
-    cancelar: "취소",
-    aceptar: "확인"
-  }
-},
-filtrosHistorialMovimientos: {
-  cabecera: {
-    titulo: "필터",
-    subtitulo: "이동 기록",
-    limpiar: "초기화"
-  },
-
-  bloques: {
-    tipoMovimiento: "이동 유형",
-    fecha: "날짜",
+  noAlimentadosGestacion: {
+    animalId: "동물 ID",
     corral: "돈방",
-    idAnimal: "동물 ID",
-    seccion: "구역",
+    consumption: "섭취량",
+    withoutFeeding: "미급이",
+    day: "일",
+    days: "일",
+    loadingAnimals: "동물을 불러오는 중...",
+    title: "미급이 동물",
+    totalAnimalsGestation: "임신사 전체 동물 수:",
+    notSeen: "미확인",
+    all: "전체",
+    sort: "정렬",
+    emptyTitle: "대기 중인 동물이 없습니다",
+    emptyText: "임신사에서 미급이 동물을 찾을 수 없습니다.",
+    sortBy: "정렬 기준",
+    daysWithoutFeeding: "미급이 일수",
+    sortDaysHelp: "미급이 일수를 기준으로 정렬합니다",
+    sortCorralHelp: "돈방 번호를 기준으로 정렬합니다",
+    descending: "내림차순",
+    ascending: "오름차순",
+    filterAnimals: "동물 필터",
+    allHelp: "모든 동물을 표시합니다",
+    unmarked: "표시 안 됨",
+    unmarkedHelp: "이미 확인한 동물을 숨깁니다",
+    clearMarkedTitle: "표시된 동물 지우기",
+    clearMarkedText: "확인한 동물의 모든 표시가 삭제됩니다.",
+    cancel: "취소",
+    clear: "지우기",
+    error: "오류",
+    serverConnectionError: "서버에 연결할 수 없습니다.",
+    viewStatus: "상태 보기",
+    animalIdNotFound: "동물 식별자를 찾을 수 없습니다.",
+    openAnimalInfoError: "동물 정보를 열 수 없습니다.",
+
+  },
+  capturaAnimalHome: {
+    selectOption: "옵션을 선택하세요",
+    unfedAnimalsTitle: "미급이 동물",
+    unfedAnimalsDescription: "예정된 급이를 받지 못한 동물을 확인합니다.",
+    twoFeedsTitle: "사료 2종",
+    twoFeedsDescription: "낙하구의 사료 변경을 관리합니다.",
+    animalStatusTitle: "동물 상태",
+    animalStatusDescription: "동물 상태를 확인하거나 업데이트합니다.",
+    birthCaptureTitle: "분만 기록",
+    birthCaptureDescription: "생존, 사망 및 미라화 자돈을 기록합니다.",
+  },
+  cambioPiensoMaternidad: {
+    error: "오류",
+    loadTasksError: "사료 변경 작업을 불러올 수 없습니다.",
+    loadingTasks: "작업을 불러오는 중...",
+    title: "사료 변경",
+    pendingTask: "{{count}}개 대기 작업",
+    pendingTasks: "{{count}}개 대기 작업",
+    emptyTitle: "대기 중인 작업이 없습니다",
+    emptyText: "사료 변경 작업을 찾을 수 없습니다.",
+    animalId: "동물 ID",
+    corral: "돈방",
+    setTo: "설정",
+    destination: "목적지"
+  },
+  estadoAnimal: {
+    queryLabel: "조회",
+    title: "동물 상태",
+    subtitle: "동물을 식별할 방법을 선택하세요.",
+    corral: "돈방",
+    corralDescription: "돈방 번호를 입력하세요.",
+    id: "ID",
+    idDescription: "동물 식별자를 입력하세요.",
+    animalId: "동물 ID",
+    requiredData: "필수 데이터",
+    enterCorral: "돈방 번호를 입력하세요.",
+    enterId: "동물 식별자를 입력하세요.",
+    consulting: "조회 중...",
+    continue: "계속",
+    accept: "확인",
+    serverConnectionError: "서버에 연결할 수 없습니다.",
+    noIpConfigured: "IP가 설정되어 있지 않습니다.",
+    nextScreenPending: "다음 단계에서 동물 정보 화면을 만들겠습니다.",
+    corralMaternityDescription: "분만 우리 번호를 입력하세요.",
+    idAnimalDescription: "분만 및 임신 구역에서 동물을 검색합니다.",
+    animalNotFound: "동물을 찾을 수 없습니다",
+  },
+  matCorralDetail: {
+    viewStatus: "상태 보기",
+    animalIdNotFound: "동물 식별자를 찾을 수 없습니다.",
+    openAnimalInfoError: "동물 정보를 열 수 없습니다.",
+    penNotFound: "우리를 찾을 수 없습니다",
+    earTagAlreadyAssigned: "이표가 다른 동물에게 할당되어 있습니다",
+    readOnlyPermission: "읽기 전용 권한",
+    readOnlyPermissionText: "이 사용자는 읽기 권한만 있습니다. 동물에 대한 작업을 수행할 수 없습니다.",
+    animalStatus: "동물 상태",
+    id: "ID",
+    earTag: "이표",
+    cycle: "주기",
+    day: "일",
+
+    curve: "곡선",
+    correction: "보정",
+    entryDate: "입식일",
+    farrowingDate: "분만일",
+    house: "동",
+    pen: "우리",
+    lastFeeding: "마지막 급이",
+    presentPiglets: "생존 자돈",
+    inseminationDate: "수정일",
+    teatsNumber: "유두 수",
+
+    operations: "작업",
+
+    consumption: "섭취량",
+    ofGrams: "{{amount}} g 중",
+    oneDayWithoutFeeding: "1일 미급이",
+    daysWithoutFeeding: "{{count}}일 미급이",
+
+    noAnimalData: "동물 데이터 없음",
+    noAnimalDataText: "표시할 정보를 받지 못했습니다.",
+    back: "뒤로",
+    operationsPendingTitle: "작업",
+    operationsPendingText: "다음 단계에서 작업을 진행합니다.",
+    moveToWeaning: "이유 단계로 이동",
+    chooseOption: "이 동물에 대한 작업을 선택하세요.",
+    nextOperation: "다음 작업",
+    insertAnimal: "동물 추가",
+    moveToLactation: "수유 단계로 이동",
+    nextStep: "다음 단계",
+    actions: "작업 목록",
+
+    bodyCondition: "체형 상태",
+    subState: "하위 상태",
+    pigletCapture: "자돈 기록",
+    animalExit: "동물 출하",
+    replaceEarTag: "이표 교체",
+    changePen: "우리 변경",
+    anonymousAnimalId: "익명 동물 식별자",
+
+    cancel: "취소",
+    accept: "확인",
+    saving: "저장 중...",
+    error: "오류",
+
+    operationDone: "작업이 성공적으로 완료되었습니다.",
+    changeStateDone: "하위 상태가 성공적으로 업데이트되었습니다.",
+    changeStateError: "동물 상태를 변경할 수 없습니다.",
+    confirmNextOperation: "다음 작업으로 이동하시겠습니까?",
+    pkidChangeStateNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+
+    selectExitType: "적용할 출하 유형을 선택하세요.",
+    exitImmediate: "즉시 출하",
+    exitScheduled: "예약 출하",
+    exitScheduledEmptyHopper: "빈 호퍼 예약 출하",
+    cancelScheduledExit: "예약 출하 취소",
+    scheduledDate: "예약 날짜",
+    exitDateLimitText: "오늘 이전 날짜 또는 3일 이후 날짜는 선택할 수 없습니다.",
+    animalExitDone: "동물 출하가 성공적으로 완료되었습니다.",
+    animalExitError: "동물 출하를 완료할 수 없습니다.",
+    pkidExitNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+
+    selectCurve: "곡선 선택",
+    selectCurveText: "동물의 새 곡선을 선택하세요.",
+    loadingCurves: "곡선 로딩 중...",
+    noCurvesAvailable: "사용 가능한 곡선이 없습니다.",
+    confirmChangeCurve: "곡선을 변경하시겠습니까?",
+    loadCurvesError: "곡선을 불러올 수 없습니다.",
+    pkidChangeCurveNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+    changeCurveDone: "곡선이 성공적으로 업데이트되었습니다.",
+    changeCurveError: "곡선을 변경할 수 없습니다.",
+
+    selectBodyConditionText: "동물의 새 체형 상태를 선택하세요.",
+    loadingBodyConditions: "체형 상태 로딩 중...",
+    noBodyConditionsAvailable: "사용 가능한 체형 상태가 없습니다.",
+    confirmChangeBodyCondition: "체형 상태를 변경하시겠습니까?",
+    loadBodyConditionsError: "체형 상태를 불러올 수 없습니다.",
+    pkidChangeBodyConditionNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+    changeBodyConditionDone: "체형 상태가 성공적으로 업데이트되었습니다.",
+    changeBodyConditionError: "체형 상태를 변경할 수 없습니다.",
+
+    selectSubStateText: "동물의 새 하위 상태를 수동으로 선택하세요.",
+    confirmChangeSubState: "하위 상태를 변경하시겠습니까?",
+
+    currentPen: "현재 우리: {{pen}}",
+    newPen: "새 우리",
+    enterNewPen: "새 우리를 입력하세요.",
+    pkidChangePenNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+    changePenDone: "우리가 성공적으로 업데이트되었습니다.",
+    changePenError: "우리를 변경할 수 없습니다.",
+
+    currentEarTag: "현재 이표: {{earTag}}",
+    newEarTag: "새 이표",
+    enterNewEarTag: "새 이표를 입력하세요.",
+    pkidEarTagNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+    replaceEarTagDone: "이표가 성공적으로 업데이트되었습니다.",
+    replaceEarTagError: "이표를 교체할 수 없습니다.",
+
+    identifyAnonymousAnimalText: "동물에게 ID 또는 이표를 할당할지 선택하세요.",
+    newId: "새 ID",
+    enterNewId: "새 ID를 입력하세요.",
+    idExample: "예: 1010",
+    earTagExample: "예: 123",
+    notAnonymousAnimalText: "이 동물은 이미 ID 또는 이표가 할당되어 있어 익명 동물이 아닙니다.",
+    pkidIdentifyNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+    identifyAnonymousAnimalDone: "동물 식별자가 성공적으로 업데이트되었습니다.",
+    identifyAnonymousAnimalError: "익명 동물을 식별할 수 없습니다.",
+
+    livePiglets: "생존",
+    deadPiglets: "사망",
+    mummifiedPiglets: "미라화",
+    totalBornPiglets: "총 출생 수",
+    pigletCaptureText: "생존, 사망 및 미라화 자돈 수를 입력하세요.",
+    captureBeforeLactationText: "수유 단계로 이동하기 전에 출생 자돈을 기록하세요.",
+    weaningPigletsOnlyRead: "이유 단계에서는 자돈을 조회만 할 수 있습니다.",
+    pkidPigletsNotFound: "동물 내부 식별자를 찾을 수 없습니다.",
+    pigletCaptureDone: "자돈 기록이 성공적으로 저장되었습니다.",
+    pigletCaptureError: "자돈 기록을 저장할 수 없습니다.",
+  },
+  subState: {
+    prepartum: "분만 전",
+    lactation: "수유",
+    weaning: "이유",
   },
 
-  opciones: {
-    todos: "전체",
-    entrada: "입고",
-    salida: "출고",
-    todasLasFechas: "모든 날짜",
-    hoy: "오늘",
-    manana: "내일",
-    fecha: "날짜",
-    todosLosCorrales: "모든 돈방",
-    porCorral: "돈방별",
-    todosLosAnimales: "모든 동물",
-    porId: "ID별"
+  capturaParto: {
+    birthDataTitle: "분만 데이터",
+    birthDataSubtitle: "분만을 기록하기 전에 동물 데이터를 확인하세요.",
+    corral: "우리",
+    id: "ID",
+    date: "날짜",
+    subState: "하위 상태",
+
+    dataCollectionTitle: "데이터 수집",
+    dataCollectionSubtitle: "생존, 사망 및 미라화 자돈 수를 입력하세요.",
+    weaningReadOnly: "이유 단계에서는 데이터 조회만 가능합니다.",
+
+    totalBorn: "총 출생 수",
+    live: "생존",
+    dead: "사망",
+    mummified: "미라화",
+
+    prepartum: "분만 전",
+    farrowing: "분만",
+    lactation: "수유",
+    weaning: "이유",
+
+    accept: "확인",
+    cancel: "취소",
+    saving: "저장 중...",
+
+    sentTitle: "기록 전송됨",
+    sentMessage: "분만 기록이 성공적으로 저장되었습니다.",
+
+    errorTitle: "오류",
+    invalidAnimalTitle: "유효하지 않은 동물",
+    invalidAnimalText: "동물 내부 식별자를 찾을 수 없습니다.",
+    reportSendError: "분만 기록을 저장할 수 없습니다.",
+
+    invalidDateTitle: "유효하지 않은 날짜",
+    invalidDateMessage: "분만일은 오늘 이후일 수 없습니다.",
+    changeDate: "날짜 변경",
+
+    selectDateTitle: "날짜 선택",
+    selectDateMessage: "버튼을 사용하여 분만일을 조정하세요.",
+  },
+  capturaMaternidadEntrada: {
+    title: "분만 기록",
+    description: "분만을 기록하려면 우리 번호 또는 ID로 동물을 검색하세요.",
+    maternityLabel: "분만사",
+
+    corral: "우리",
+    corralDescription: "우리 번호로 동물을 검색합니다.",
+    id: "ID",
+    idDescription: "동물의 식별자로 검색합니다.",
+    animalId: "동물 ID",
+
+    corralExample: "예: 102",
+    idExample: "예: 1234",
+
+    consulting: "검색 중...",
+    continue: "계속",
+    accept: "확인",
+
+    serverConnectionError: "서버에 연결할 수 없습니다.",
+  },
+  altaBajaStack: {
+    tituloPantalla: "자돈 추가/감소",
+    descripcionPantalla: "자돈 추가 또는 감소를 등록하려면 어미를 우리 번호 또는 ID로 검색하세요.",
+  },
+  altaBajaLechones: {
+    heroTitle: "자돈 이동",
+    statusAlta: "추가",
+    statusBaja: "감소",
+
+    corralUpper: "우리",
+    idUpper: "ID",
+    dateUpper: "날짜",
+
+    movementType: "이동 유형",
+    movementSubtitle: "자돈 추가 또는 감소를 등록할지 선택하세요.",
+    adoption: "입양",
+    baja: "감소",
+
+    adoptionData: "입양 데이터",
+    donorMother: "공여 모돈",
+    donatesPiglets: "자돈을 제공합니다",
+    id: "ID",
+    transferredPiglets: "이동된 자돈",
+    totalAdopted: "총 입양 수",
+    total: "총계",
+
+    bajaReason: "감소 사유",
+    reasonCrushing: "압사",
+    reasonDiarrhea: "설사",
+    reasonLowViability: "낮은 생존력",
+    reasonDeformities: "기형",
+    reasonOther: "기타",
+
+    piglet: "자돈",
+    piglets: "자돈",
+    description: "설명",
+
+    editReason: "사유 수정",
+    addReason: "사유 추가",
+    reasonModalText: "자돈 수를 입력하고 사유를 설명하세요.",
+
+    saving: "저장 중...",
+    saveAlta: "추가 저장",
+    saveBaja: "감소 저장",
+    accept: "확인",
+    cancel: "취소",
+
+    error: "오류",
+    missingData: "누락된 데이터",
+    saveError: "저장 오류",
+    saveErrorText: "작업을 저장할 수 없습니다.",
+    selectedAnimalPkidNotFound: "선택한 동물의 내부 식별자를 찾을 수 없습니다.",
+
+    enterTransferredPiglets: "이동된 자돈 수를 입력하세요.",
+    invalidTotalTitle: "유효하지 않은 총계",
+    invalidPigletsNumber: "유효한 자돈 수를 입력하세요.",
+
+    missingDescriptionTitle: "설명이 필요합니다",
+    missingDescriptionText: "사유 설명을 입력하세요.",
+    invalidQuantityTitle: "유효하지 않은 수량",
+    invalidPigletQuantity: "유효한 자돈 수량을 입력하세요.",
+
+    selectReasonRequired: "감소 사유를 하나 이상 선택하세요.",
+
+    adoptionSavedTitle: "추가 저장됨",
+    adoptionSavedMessage: "{{count}}마리 자돈이 성공적으로 등록되었습니다.",
+
+    bajasSavedTitle: "감소 저장됨",
+    bajasSavedMessage: "{{piglets}}건의 감소가 {{reasons}}개 사유로 성공적으로 등록되었습니다.",
+  },
+  avisoAplicacionNoConfigurada: {
+    title: "애플리케이션이 구성되지 않았습니다",
+    text: "서버 IP 주소를 설정하세요",
+    link: "여기를 누르세요",
+  },
+  generalHome: {
+    retrasoProgramadoTitulo: "치료 예약 지연",
+retrasoProgramadoDescripcion: "우리별로 설정된 지연 시간을 조회합니다.",
+    servidorCtifeedDesactualizadoTitulo: "CTIFEED 서버가 오래되었습니다",
+    servidorCtifeedDesactualizadoTexto: "이 기능을 사용하려면 CTIFEED 서버를 업데이트해야 합니다.",
+    tareasMovimientosTitulo: "이동 작업",
+    tareasMovimientosDescripcion: "대기 중인 이동 작업을 조회하고 관리합니다.",
+    movementAnimalTitle: "동물 이동",
+    readerDescription: "이표 리더기.",
+    keyboardDescription: "키보드",
+tareasTitulo: "작업",
+tareasDescripcion: "작업을 조회하고 관리합니다.",
+    ctifeedTitle: "CTIFEED",
+    ctifeedDescription: "메인 포털에 접속합니다.",
+
+    modalApplicationNotConfiguredTitle: "애플리케이션이 구성되지 않았습니다",
+    modalNoSessionTitle: "세션이 시작되지 않았습니다",
+    modalInstallationUnavailableTitle: "설치 항목을 사용할 수 없습니다",
+    modalPreparingSessionTitle: "세션 준비 중",
+    modalReadOnlyPermissionTitle: "읽기 전용 권한",
+
+    modalApplicationNotConfiguredText: "구성된 설치 항목이 없습니다. 설치 목록으로 이동하여 하나를 선택하세요.",
+    modalNoSessionText: "설치 항목에 IP는 있지만 활성 세션이 없습니다. 설치 목록에서 사용자 이름과 비밀번호를 확인하세요.",
+    modalInstallationUnavailableText: "선택한 설치 항목에 연결할 수 없습니다. 올바른 WiFi 네트워크에 연결되어 있는지 확인하거나 서버 IP를 확인하세요.",
+    modalPreparingSessionText: "세션이 아직 로딩 중입니다. 몇 초 후 다시 시도하세요.",
+    modalReadOnlyPermissionText: "이 기능에 접근할 관리자 권한이 없습니다.",
+
+    accept: "확인",
+
+    connectingTitle: "연결 중...",
+    connectingText: "선택한 설치 항목과의 연결을 확인하는 중입니다.",
   },
 
-  placeholders: {
-    dia: "DD",
-    mes: "MM",
-    anio: "YY/YYYY",
-    introduceCorral: "돈방을 입력하세요",
-    introduceIdAnimal: "동물 ID를 입력하세요"
-  },
-
-  validaciones: {
-    fechaCompleta: "일, 월, 연도를 입력하세요.",
-    diaDosCifras: "일은 2자리여야 합니다.",
-    mesDosCifras: "월은 2자리여야 합니다.",
-    anioDosOCuatroCifras: "연도는 2자리 또는 4자리여야 합니다.",
-    diaRango: "일은 01에서 31 사이여야 합니다.",
-    mesRango: "월은 01에서 12 사이여야 합니다.",
-    fechaNoExiste: "해당 날짜는 존재하지 않습니다.",
-    introduceCorral: "돈방 번호를 입력하세요.",
-    introduceIdAnimal: "동물 ID를 입력하세요."
-  },
-
-  botones: {
-    cancelar: "취소",
-    aceptar: "확인"
-  }
+  // Coreano
+retrasoProgramado: {
+    titulo: "치료 예약 지연",
+    cargando: "예약 지연을 불러오는 중...",
+    errorTitulo: "데이터를 불러올 수 없습니다",
+    errorCargaMensaje: "예약 지연을 불러올 수 없습니다.",
+    reintentar: "다시 시도",
+    emptyTitulo: "예약된 지연이 없습니다",
+    emptyDescripcion: "우리별로 설정된 지연을 찾을 수 없습니다.",
+    agrupacion: "그룹",
+    corrales: "우리",
+    retrasoIntervalo: "간격 지연",
+    minuto: "분",
+    minutos: "분",
+    al: "~"
 },
-modalSalidaPendiente: {
-  titulo: "대기 중인 출고",
-  mensaje: "이 동물에는 대기 중인 출고 작업이 있습니다. 먼저 출고를 완료한 후 선택한 입고를 진행하시겠습니까?",
-  animal: "동물",
-  botonConfirmar: "작업 실행",
-  trasladoEntradaTitulo: "입고 이동",
-soloUnTrasladoEntrada: "입고 이동은 한 번에 하나만 선택할 수 있습니다.",
-}
+  movimientoAnimalMaternidad: {
+    smallLabel: "이동",
+    title: "분만사",
+    subtitle: "키보드로 수동 입고 및 출고를 수행합니다.",
+
+    movementType: "이동 유형",
+    entry: "입고",
+    exit: "출고",
+
+    searchAnimal: "동물 검색",
+    entryHelper: "목적지 우리와 동물 ID를 입력하세요.",
+    exitHelper: "우리 번호 또는 ID로 출고할지 선택하세요.",
+
+    pen: "우리",
+    animalId: "동물 ID",
+    type: "유형",
+
+    sending: "전송 중...",
+    accept: "확인",
+    cancel: "취소",
+
+    confirmEntry: "입고 확인",
+    confirmExit: "출고 확인",
+    confirmSubtitle: "이동을 전송하기 전에 데이터를 확인하세요.",
+
+    incompleteDataTitle: "데이터가 불완전합니다",
+    entryIncompleteText: "우리 번호와 동물 ID를 입력하세요.",
+    exitPenIncompleteText: "출고할 우리 번호를 입력하세요.",
+    exitIdIncompleteText: "출고할 동물 ID를 입력하세요.",
+
+    invalidPenTitle: "유효하지 않은 우리",
+    invalidPenText: "우리 번호는 0보다 큰 유효한 숫자여야 합니다.",
+
+    sendErrorTitle: "전송 오류",
+    connectionErrorTitle: "연결 오류",
+    noIpConfigured: "설정된 IP가 없습니다.",
+    serverConnectionError: "서버에 연결할 수 없습니다.",
+    serverEmptyResponse: "서버가 메시지를 반환하지 않았습니다. HTTP 코드 {{status}}.",
+
+    entrySentTitle: "입고 전송됨",
+    entrySentText: "입고 이동이 성공적으로 전송되었습니다.",
+
+    exitSentTitle: "출고 전송됨",
+    exitByPenSentText: "우리 기준 출고가 성공적으로 전송되었습니다.",
+    exitByIdSentText: "ID 기준 출고가 성공적으로 전송되었습니다.",
+  },
+  movimientoAnimalGestacion: {
+    smallLabel: "임신사",
+    title: "동물 이동",
+    subtitle: "키보드로 수동 입고 및 출고를 수행합니다.",
+
+    movementType: "이동 유형",
+    entry: "입고",
+    exit: "출고",
+
+    searchAnimal: "동물 검색",
+    entryHelper: "목적지 우리와 동물 ID를 입력하세요.",
+    exitHelper: "임신사 출고를 위해 동물 ID를 입력하세요.",
+
+    pen: "우리",
+    animalId: "동물 ID",
+    type: "유형",
+
+    sending: "전송 중...",
+    accept: "확인",
+    cancel: "취소",
+
+    confirmEntry: "입고 확인",
+    confirmExit: "출고 확인",
+    confirmSubtitle: "이동을 전송하기 전에 데이터를 확인하세요.",
+
+    incompleteDataTitle: "데이터가 불완전합니다",
+    entryIncompleteText: "우리 번호와 동물 ID를 입력하세요.",
+    exitIdIncompleteText: "출고할 동물 ID를 입력하세요.",
+
+    invalidPenTitle: "유효하지 않은 우리",
+    invalidPenText: "우리 번호는 0보다 큰 유효한 숫자여야 합니다.",
+
+    sendErrorTitle: "전송 오류",
+    noIpConfigured: "설정된 IP가 없습니다.",
+    serverConnectionError: "서버에 연결할 수 없습니다.",
+    serverEmptyResponse: "서버가 메시지를 반환하지 않았습니다. HTTP 코드 {{status}}.",
+
+    entrySentTitle: "입고 전송됨",
+    entrySentText: "임신사 입고 이동이 성공적으로 전송되었습니다.",
+
+    exitSentTitle: "출고 전송됨",
+    exitByIdSentText: "ID 기준 임신사 출고가 성공적으로 전송되었습니다.",
+  },
+
+  gestCorralDetail: {
+    title: "임신 동물 상태",
+    emptyTitle: "이 우리에는 동물이 없습니다",
+
+    id: "ID",
+    crotal: "이표",
+    cycle: "주기",
+    day: "일차",
+
+    stateGestation: "임신",
+    stateOutOfGestation: "임신 아님",
+
+    curve: "곡선",
+    correction: "보정",
+    entryDate: "입고일",
+    inseminationDate: "수정일",
+    house: "동",
+    corral: "우리",
+    estimatedFarrowingDate: "예상 분만일",
+    lastFeeding: "마지막 급이",
+
+    oneDayWithoutFeeding: "1일 미급이",
+    daysWithoutFeeding: "{{count}}일 미급이",
+    of: "중",
+
+    operationsButton: "작업",
+    operationsTitle: "작업",
+    operationsSubtitle: "작업을 선택하세요",
+
+    operationInseminationDate: "수정일",
+    operationCurve: "곡선",
+    operationBodyCondition: "체형 상태",
+    operationChangePen: "우리 변경",
+    operationExitAnimal: "동물 출고",
+    operationReplaceEarTag: "이표 교체",
+
+    cancel: "취소",
+    accept: "확인",
+    saving: "저장 중...",
+
+    selectCurve: "곡선 선택",
+    loadingCurves: "곡선을 불러오는 중...",
+    noCurvesAvailable: "사용 가능한 곡선이 없습니다",
+
+    selectBodyCondition: "체형 상태 선택",
+    loadingBodyConditions: "체형 상태를 불러오는 중...",
+    noBodyConditionsAvailable: "사용 가능한 체형 상태가 없습니다",
+
+    changePenTitle: "우리 변경",
+    currentPen: "현재 우리: {{corral}}",
+    newPen: "새 우리",
+    changePenPlaceholder: "이동할 우리를 입력하세요",
+
+    replaceEarTagTitle: "이표 교체",
+    currentEarTag: "현재 이표: {{crotal}}",
+    newEarTag: "새 이표",
+    replaceEarTagPlaceholder: "새 이표를 입력하세요",
+
+    inseminationDateTitle: "수정일",
+    selectDate: "날짜를 선택하세요",
+    noFutureInseminationDate: "현재 날짜보다 이후의 날짜는 선택할 수 없습니다.",
+
+    exitAnimalTitle: "동물 출고",
+    exitAnimalGestation: "임신 동물 출고",
+    exitDate: "출고일",
+    noFutureExitDate: "출고일은 현재 날짜보다 이후일 수 없습니다.",
+
+    penNotFound: "우리를 찾을 수 없습니다",
+    changePenGenericError: "우리를 변경할 수 없습니다.",
+    earTagAlreadyAssigned: "이표가 다른 동물에게 할당되어 있습니다",
+    replaceEarTagGenericError: "이표를 교체할 수 없습니다.",
+  },
+
+  tareasMovimientos: {
+    tabs: {
+      tareas: "작업",
+      historial: "기록"
+    },
+
+    secciones: {
+      gestacion: "임신사",
+      maternidad: "분만사",
+      todos: "전체",
+      todas: "전체"
+    },
+
+    operaciones: {
+      entrada: "입고",
+      salida: "출고",
+      realizada: "완료됨"
+    },
+    orden: {
+      porFecha: "날짜순",
+      porCorral: "우리순",
+      porId: "ID순",
+    },
+
+    tarjetas: {
+      tareasPendientesMovimientos: "대기 중인 이동 작업",
+      idAnimal: "동물 ID",
+      sinCrotal: "이표 없음",
+      corralDestino: "대상 돈방",
+      corralOrigen: "출발 돈방",
+      fecha: "예정 날짜",
+      fechaRealizado: "완료 날짜",
+    },
+
+    filtros: {
+      titulo: "필터",
+      filtrarPorFecha: "날짜로 필터링",
+      hoy: "오늘",
+      ayer: "어제",
+      fecha: "날짜",
+      formatoFecha: "DD/MM/YYYY"
+    },
+
+    carga: {
+      cargandoHistorial: "기록을 불러오는 중..."
+    },
+
+    vacio: {
+      sinResultados: "결과 없음",
+      sinMovimientosConFiltros: "해당 필터와 일치하는 완료된 이동이 없습니다.",
+      sinMovimientosTodavia: "아직 완료된 이동이 없습니다."
+    },
+
+    errores: {
+      actualizarServidorTareas: "이동 작업 기능을 사용하려면 서버를 업데이트해야 합니다.",
+      noCargarTareas: "작업을 불러올 수 없습니다.",
+      noCargarHistorialTitulo: "기록을 불러올 수 없습니다",
+      noCargarHistorial: "이동 기록을 불러올 수 없습니다.",
+      historialNoDisponible: "기록을 사용할 수 없습니다",
+      actualizarServidorHistorial: "이동 작업 기록을 사용하려면 서버를 업데이트해야 합니다."
+    }
+  },
+  tareasMovimientosDetalle: {
+    tabs: {
+      gestacion: "임신사",
+      maternidad: "분만사"
+    },
+    modalRealizar: {
+      confirmarTitulo: "작업 실행",
+      confirmarMensaje: "선택한 작업 {{total}}개를 실행하시겠습니까?",
+    },
+
+
+
+    acciones: {
+      filtros: "필터",
+      ordenar: "정렬",
+      marcarRealizado: "완료로 표시",
+      marcarSeleccionadas: "표시 ({{total}})",
+      marcando: "표시 중...",
+      aceptar: "확인",
+      cancelar: "취소",
+      confirmar: "확인",
+      validando: "확인 중...",
+      realizar: "실행",
+    },
+
+    orden: {
+      corralAscendente: "돈방 오름차순",
+      corralDescendente: "돈방 내림차순"
+    },
+
+    operaciones: {
+      entrada: "입고",
+      salida: "출고",
+      trasladoEntrada: "이동 입고",
+      trasladoSalida: "이동 출고"
+    },
+
+    tarjetas: {
+      idAnimal: "동물 ID",
+      sinCrotal: "이표 없음",
+      corralDestino: "대상 돈방",
+      corralOrigen: "출발 돈방",
+      fecha: "날짜"
+    },
+
+    estados: {
+      cargandoTareas: "작업을 불러오는 중...",
+      noCargarTareasTitulo: "작업을 불러올 수 없습니다",
+      pulsaReintentar: "다시 시도하려면 누르세요",
+      sinTareasConFiltros: "해당 필터에 맞는 작업이 없습니다",
+      sinTareasPendientes: "대기 중인 작업이 없습니다",
+      cambiaFiltros: "적용된 필터를 변경해 보세요.",
+      sinMovimientosPendientes: "대기 중인 이동을 찾을 수 없습니다."
+    },
+
+    modalResultado: {
+      tareasRealizadasTitulo: "작업 완료",
+      tareasRealizadasMensaje: "선택한 작업이 완료로 표시되었습니다.",
+      tareaRealizadaTitulo: "작업 완료",
+      tareaRealizadaMensaje: "분만사 입고가 완료로 표시되었습니다.",
+      errorTitulo: "오류"
+    },
+
+    modalCorral: {
+      titulo: "돈방 확인",
+      mensaje: "분만사 입고의 대상 돈방을 확인하세요.",
+      labelCorralDestino: "대상 돈방",
+      placeholderCorral: "돈방을 입력하세요"
+    },
+
+    errores: {
+      noCargarTareas: "작업을 불러올 수 없습니다.",
+      entradaMaternidadTitulo: "분만사 입고",
+      soloUnaEntradaMaternidad: "분만사 입고는 한 번에 하나만 표시할 수 있습니다.",
+      soloUnaEntradaMaternidadCadaVez: "분만사 입고는 매번 하나만 표시할 수 있습니다.",
+      noMarcarTareas: "작업을 완료로 표시할 수 없습니다.",
+      corralMaximo9: "최대 9자리의 유효한 돈방 번호를 입력하세요.",
+      corralNoExiste: "돈방이 존재하지 않습니다.",
+      corralOcupado: "돈방이 사용 중입니다.",
+      noValidarCorral: "돈방을 확인할 수 없습니다.",
+      noValidarCorralMaternidad: "분만사 돈방을 확인할 수 없습니다."
+    }
+  },
+  filtrosTareasMovimientos: {
+    cabecera: {
+      titulo: "필터",
+      subtituloTareasDe: "{{seccion}} 작업",
+      limpiar: "초기화"
+    },
+
+    secciones: {
+      gestacion: "임신사",
+      maternidad: "분만사"
+    },
+
+    bloques: {
+      tipoMovimiento: "이동 유형",
+      fecha: "날짜",
+      corral: "돈방",
+      idAnimal: "동물 ID"
+    },
+
+    opciones: {
+      todos: "전체",
+      entrada: "입고",
+      salida: "출고",
+      todasLasFechas: "모든 날짜",
+      hoy: "오늘",
+      manana: "내일",
+      fecha: "날짜",
+      todosLosCorrales: "모든 돈방",
+      porCorral: "돈방별",
+      todosLosAnimales: "모든 동물",
+      porId: "ID별"
+    },
+
+    placeholders: {
+      dia: "DD",
+      mes: "MM",
+      anio: "YY/YYYY",
+      introduceCorral: "돈방을 입력하세요",
+      introduceIdAnimal: "동물 ID를 입력하세요"
+    },
+
+    validaciones: {
+      fechaCompleta: "일, 월, 연도를 입력하세요.",
+      diaDosCifras: "일은 2자리여야 합니다.",
+      mesDosCifras: "월은 2자리여야 합니다.",
+      anioDosOCuatroCifras: "연도는 2자리 또는 4자리여야 합니다.",
+      diaRango: "일은 01에서 31 사이여야 합니다.",
+      mesRango: "월은 01에서 12 사이여야 합니다.",
+      fechaNoExiste: "해당 날짜는 존재하지 않습니다.",
+      introduceCorral: "돈방 번호를 입력하세요.",
+      introduceIdAnimal: "동물 ID를 입력하세요."
+    },
+
+    botones: {
+      cancelar: "취소",
+      aceptar: "확인"
+    }
+  },
+  filtrosHistorialMovimientos: {
+    cabecera: {
+      titulo: "필터",
+      subtitulo: "이동 기록",
+      limpiar: "초기화"
+    },
+
+    bloques: {
+      tipoMovimiento: "이동 유형",
+      fecha: "날짜",
+      corral: "돈방",
+      idAnimal: "동물 ID",
+      seccion: "구역",
+    },
+
+    opciones: {
+      todos: "전체",
+      entrada: "입고",
+      salida: "출고",
+      todasLasFechas: "모든 날짜",
+      hoy: "오늘",
+      manana: "내일",
+      fecha: "날짜",
+      todosLosCorrales: "모든 돈방",
+      porCorral: "돈방별",
+      todosLosAnimales: "모든 동물",
+      porId: "ID별"
+    },
+
+    placeholders: {
+      dia: "DD",
+      mes: "MM",
+      anio: "YY/YYYY",
+      introduceCorral: "돈방을 입력하세요",
+      introduceIdAnimal: "동물 ID를 입력하세요"
+    },
+
+    validaciones: {
+      fechaCompleta: "일, 월, 연도를 입력하세요.",
+      diaDosCifras: "일은 2자리여야 합니다.",
+      mesDosCifras: "월은 2자리여야 합니다.",
+      anioDosOCuatroCifras: "연도는 2자리 또는 4자리여야 합니다.",
+      diaRango: "일은 01에서 31 사이여야 합니다.",
+      mesRango: "월은 01에서 12 사이여야 합니다.",
+      fechaNoExiste: "해당 날짜는 존재하지 않습니다.",
+      introduceCorral: "돈방 번호를 입력하세요.",
+      introduceIdAnimal: "동물 ID를 입력하세요."
+    },
+
+    botones: {
+      cancelar: "취소",
+      aceptar: "확인"
+    }
+  },
+  modalSalidaPendiente: {
+    titulo: "대기 중인 출고",
+    mensaje: "이 동물에는 대기 중인 출고 작업이 있습니다. 먼저 출고를 완료한 후 선택한 입고를 진행하시겠습니까?",
+    animal: "동물",
+    botonConfirmar: "작업 실행",
+    trasladoEntradaTitulo: "입고 이동",
+    soloUnTrasladoEntrada: "입고 이동은 한 번에 하나만 선택할 수 있습니다.",
+  }
 };

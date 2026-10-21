@@ -1002,13 +1002,16 @@ compartir: {
     link: "Appuyez ici",
   },
   generalHome: {
+    retrasoProgramadoTitulo: "Retard programmé pour les traitements",
+retrasoProgramadoDescripcion: "Consultation des retards configurés par case.",
     servidorCtifeedDesactualizadoTexto: "Cal actualitzar el servidor CTIFEED per utilitzar aquesta funcionalitat.",
     tareasMovimientosTitulo: "Tâches de mouvements",
     tareasMovimientosDescripcion: "Consultation et gestion des tâches de mouvements en attente.",
     movementAnimalTitle: "Mouvement animal",
     readerDescription: "Lecteur de boucles auriculaires.",
     keyboardDescription: "Clavier",
-
+tareasTitulo: "Tâches",
+tareasDescripcion: "Consultation et gestion des tâches.",
     ctifeedTitle: "CTIFEED",
     ctifeedDescription: "Accédez au portail principal.",
 
@@ -1029,6 +1032,23 @@ compartir: {
     connectingTitle: "Connexion...",
     connectingText: "Vérification de la connexion avec l'installation sélectionnée.",
   },
+
+  // Francés
+retrasoProgramado: {
+    titulo: "Retard programmé pour les traitements",
+    cargando: "Chargement des retards programmés...",
+    errorTitulo: "Impossible de charger les données",
+    errorCargaMensaje: "Impossible de charger les retards programmés.",
+    reintentar: "Réessayer",
+    emptyTitulo: "Aucun retard programmé",
+    emptyDescripcion: "Aucun retard configuré par case n'a été trouvé.",
+    agrupacion: "Groupe",
+    corrales: "Cases",
+    retrasoIntervalo: "Retard d'intervalle",
+    minuto: "minute",
+    minutos: "minutes",
+    al: "à"
+},
   movimientoAnimalMaternidad: {
     smallLabel: "MOUVEMENT",
     title: "Maternité",

@@ -15,6 +15,8 @@ import { TareasMovimientosScreen } from './TareasMovimientosScreen';
 import { TareasMovimientosDetalleScreen } from './TareasMovimientoDetalleScreen';
 import { FiltrosTareasMovimientosScreen } from './FiltrosTareasMovimientosScreen';
 import { FiltrosHistorialMovimientosScreen } from './FiltrosHistorialMovimientosScreen';
+import { MenuTareasScreen } from './MenuTareasScreen';
+import { RetrasoProgramadoTratamientosScreen } from './RetrasoProgramadoTratamientosScreen';
 //import { AllflexBluetoothScreen } from './AllflexBluetoothScreen';
 
 
@@ -84,8 +86,18 @@ export const GeneralStackNavigator = () => {
             /> */}
 
             <Stack.Screen
+                name="MenuTareas"
+                component={MenuTareasScreen}
+            />
+
+            <Stack.Screen
                 name="TareasMovimientos"
                 component={TareasMovimientosScreen}
+            />
+
+            <Stack.Screen
+                name="RetrasoProgramadoTratamientos"
+                component={RetrasoProgramadoTratamientosScreen}
             />
 
 

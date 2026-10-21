@@ -1006,6 +1006,8 @@ noCompartirMensaje: "S’ha produït un error en compartir les dades de la insta
     link: "Prem aquí",
   },
   generalHome: {
+    retrasoProgramadoTitulo: "Retard programat per a tractaments",
+retrasoProgramadoDescripcion: "Consulta dels retards configurats per corral.",
     servidorCtifeedDesactualizadoTitulo: "Servidor CTIFEED desactualitzat",
     servidorCtifeedDesactualizadoTexto: "Cal actualitzar el servidor CTIFEED per utilitzar aquesta funcionalitat.",
     tareasMovimientosTitulo: "Tasques de moviments",
@@ -1013,7 +1015,8 @@ noCompartirMensaje: "S’ha produït un error en compartir les dades de la insta
     movementAnimalTitle: "Moviment animal",
     readerDescription: "Lector de crotals.",
     keyboardDescription: "Teclat",
-
+tareasTitulo: "Tasques",
+tareasDescripcion: "Consulta i gestió de tasques.",
     ctifeedTitle: "CTIFEED",
     ctifeedDescription: "Accedeix al portal principal.",
 
@@ -1034,6 +1037,22 @@ noCompartirMensaje: "S’ha produït un error en compartir les dades de la insta
     connectingTitle: "Connectant...",
     connectingText: "Comprovant la connexió amb la instal·lació seleccionada.",
   },
+  
+retrasoProgramado: {
+    titulo: "Retard programat per a tractaments",
+    cargando: "Carregant retards programats...",
+    errorTitulo: "No s'han pogut carregar les dades",
+    errorCargaMensaje: "No s'han pogut carregar els retards programats.",
+    reintentar: "Torna-ho a intentar",
+    emptyTitulo: "No hi ha retards programats",
+    emptyDescripcion: "No s'han trobat retards configurats per corral.",
+    agrupacion: "Agrupació",
+    corrales: "Corrals",
+    retrasoIntervalo: "Retard interval",
+    minuto: "minut",
+    minutos: "minuts",
+    al: "al"
+},
   movimientoAnimalMaternidad: {
     smallLabel: "MOVIMENT",
     title: "Maternitat",

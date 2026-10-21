@@ -1685,3 +1685,87 @@ export async function consultarHistorialMovimientoMaternidad(): Promise<
         'maternidad',
     );
 }
+
+/* =========================================================
+   RETRASO PROGRAMADO PARA TRATAMIENTOS — MATERNIDAD
+   ========================================================= */
+
+export type ConfiguracionRetrasoProgramadoMaternidad = {
+    activarDelayPorDia: number;
+    corralesAgrupacion: number;
+    delayIncremento: number;
+    delayInicial: number;
+    diaFin: number;
+    diaInicio: number;
+    id: number;
+    intervalo: string;
+    ultimoCorral: number;
+};
+
+export type RetrasoProgramadoMaternidad = {
+    delay: number;
+    idCorral: number;
+};
+
+export async function consultarConfiguracionRetrasoProgramadoMaternidad(): Promise<ConfiguracionRetrasoProgramadoMaternidad | null> {
+    const endpoint = await construirEndpointApiDirecta(
+        'maternityIntervalDelayConfiguration',
+    );
+
+    console.log('===== CONSULTAR CONFIGURACIÓN RETRASO PROGRAMADO =====');
+    console.log('ENDPOINT:', endpoint);
+
+    const respuesta = await fetch(endpoint, {
+        method: 'GET',
+        headers: {
+            Accept: 'application/json',
+        },
+    });
+
+    const datos = await leerRespuesta(
+        respuesta,
+        'No se pudo consultar la configuración del retraso programado.',
+    );
+
+    return datos ?? null;
+}
+
+export async function consultarRetrasosProgramadosMaternidad(): Promise<RetrasoProgramadoMaternidad[]> {
+    const endpoint = await construirEndpointApiDirecta(
+        'maternityIntervalDelay',
+    );
+
+    console.log('===== CONSULTAR RETRASOS PROGRAMADOS MATERNIDAD =====');
+    console.log('ENDPOINT:', endpoint);
+
+    const respuesta = await fetch(endpoint, {
+        method: 'GET',
+        headers: {
+            Accept: 'application/json',
+        },
+    });
+
+    const datos = await leerRespuesta(
+        respuesta,
+        'No se pudieron consultar los retrasos programados.',
+    );
+
+    const lista = Array.isArray(datos)
+        ? datos
+        : Array.isArray(datos?.data)
+            ? datos.data
+            : Array.isArray(datos?.content)
+                ? datos.content
+                : [];
+
+    return lista
+        .map((item: any) => ({
+            delay: Number(item.delay),
+            idCorral: Number(item.idCorral),
+        }))
+        .filter(
+            (item: RetrasoProgramadoMaternidad) =>
+                Number.isFinite(item.delay) &&
+                Number.isFinite(item.idCorral),
+        );
+}

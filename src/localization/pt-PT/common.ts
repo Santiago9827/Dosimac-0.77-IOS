@@ -995,6 +995,10 @@ compartir: {
     link: "Toque aqui",
   },
   generalHome: {
+    retrasoProgramadoTitulo: "Atraso programado para tratamentos",
+retrasoProgramadoDescripcion: "Consulta dos atrasos configurados por curral.",
+    tareasTitulo: "Tarefas",
+tareasDescripcion: "Consulta e gestão de tarefas.",
     servidorCtifeedDesactualizadoTitulo: "Servidor CTIFEED desatualizado",
     servidorCtifeedDesactualizadoTexto: "É necessário atualizar o servidor CTIFEED para usar esta funcionalidade.",
     tareasMovimientosTitulo: "Tarefas de movimentos",
@@ -1023,6 +1027,22 @@ compartir: {
     connectingTitle: "A ligar...",
     connectingText: "A verificar a ligação com a instalação selecionada.",
   },
+  // Portugués
+retrasoProgramado: {
+    titulo: "Atraso programado para tratamentos",
+    cargando: "A carregar atrasos programados...",
+    errorTitulo: "Não foi possível carregar os dados",
+    errorCargaMensaje: "Não foi possível carregar os atrasos programados.",
+    reintentar: "Tentar novamente",
+    emptyTitulo: "Não há atrasos programados",
+    emptyDescripcion: "Não foram encontrados atrasos configurados por curral.",
+    agrupacion: "Agrupamento",
+    corrales: "Currais",
+    retrasoIntervalo: "Atraso do intervalo",
+    minuto: "minuto",
+    minutos: "minutos",
+    al: "a"
+},
   movimientoAnimalMaternidad: {
     smallLabel: "MOVIMENTO",
     title: "Maternidade",

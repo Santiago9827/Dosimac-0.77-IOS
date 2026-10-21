@@ -1001,6 +1001,8 @@ export default {
     link: "Naciśnij tutaj",
   },
   generalHome: {
+    retrasoProgramadoTitulo: "Zaplanowane opóźnienie leczenia",
+retrasoProgramadoDescripcion: "Przegląd opóźnień skonfigurowanych dla kojców.",
     servidorCtifeedDesactualizadoTitulo: "Nieaktualny serwer CTIFEED",
     servidorCtifeedDesactualizadoTexto: "Aby użyć tej funkcji, należy zaktualizować serwer CTIFEED.",
     tareasMovimientosTitulo: "Zadania przemieszczeń",
@@ -1008,7 +1010,8 @@ export default {
     movementAnimalTitle: "Ruch zwierząt",
     readerDescription: "Czytnik kolczyków.",
     keyboardDescription: "Klawiatura",
-
+tareasTitulo: "Zadania",
+tareasDescripcion: "Przeglądanie i zarządzanie zadaniami.",
     ctifeedTitle: "CTIFEED",
     ctifeedDescription: "Przejdź do głównego portalu.",
 
@@ -1029,6 +1032,22 @@ export default {
     connectingTitle: "Łączenie...",
     connectingText: "Sprawdzanie połączenia z wybraną instalacją.",
   },
+  // Polaco
+retrasoProgramado: {
+    titulo: "Zaplanowane opóźnienie leczenia",
+    cargando: "Ładowanie zaplanowanych opóźnień...",
+    errorTitulo: "Nie udało się załadować danych",
+    errorCargaMensaje: "Nie udało się załadować zaplanowanych opóźnień.",
+    reintentar: "Spróbuj ponownie",
+    emptyTitulo: "Brak zaplanowanych opóźnień",
+    emptyDescripcion: "Nie znaleziono opóźnień skonfigurowanych dla kojców.",
+    agrupacion: "Grupa",
+    corrales: "Kojce",
+    retrasoIntervalo: "Opóźnienie interwału",
+    minuto: "minuta",
+    minutos: "minut",
+    al: "do"
+},
   movimientoAnimalMaternidad: {
     smallLabel: "RUCH",
     title: "Porodówka",

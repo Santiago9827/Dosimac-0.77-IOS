@@ -56,13 +56,10 @@
 
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>Esta app usa Bluetooth para comunicarse con dispositivos cercanos.</string>
-	<key>UISupportedExternalAccessoryProtocols</key>
-<array>
-    <string></string>
-</array>
+	
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
-	<key>UIAppFonts</key>
+<string>La app necesita acceder a la ubicación para detectar redes cercanas y configurar dispositivos DOSIMAC.</string>	
+<key>UIAppFonts</key>
 	<array>
 		<string>Roboto-Black.ttf</string>
 		<string>Roboto-BlackItalic.ttf</string>

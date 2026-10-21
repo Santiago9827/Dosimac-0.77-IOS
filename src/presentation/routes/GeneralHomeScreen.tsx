@@ -296,13 +296,13 @@ export const GeneralHomeScreen = ({ navigation }: any) => {
                         </TouchableOpacity>
                     )}
                     <GeneralCard
-                        titulo={t('generalHome.tareasMovimientosTitulo')}
-                        descripcion={t('generalHome.tareasMovimientosDescripcion')}
+                        titulo={t('generalHome.tareasTitulo')}
+                        descripcion={t('generalHome.tareasDescripcion')}
                         icono="clipboard-outline"
                         color="#EA580C"
                         fondoIcono="#FFEDD5"
                         disabled={validandoConexion}
-                        onPress={() => navegarSiHayIp('TareasMovimientos', true)}
+                        onPress={() => navegarSiHayIp('MenuTareas', true)}
                     />
                     <GeneralCard
                         titulo={t('generalHome.movementAnimalTitle')}

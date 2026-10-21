@@ -40,49 +40,49 @@ export default {
   colocaQrInstalacionCamara: "Поместите QR-код установки в область камеры.",
   escaneaCodigoQr: "Отсканируйте QR-код",
   permisoCamaraNecesario: "Требуется разрешение на камеру",
-permisoCamaraQrTexto: "Необходимо разрешить доступ к камере, чтобы отсканировать QR-код.",
-qrNoValido: "Недействительный QR-код",
-qrNoEsInstalacionDosimac: "Это не QR-код установки DOSIMAC.",
-ipAplicadaSinCredenciales: "IP применён правильно, но у этой установки нет Username и пароля.",
-instalacionSeleccionada: "Установка выбрана",
+  permisoCamaraQrTexto: "Необходимо разрешить доступ к камере, чтобы отсканировать QR-код.",
+  qrNoValido: "Недействительный QR-код",
+  qrNoEsInstalacionDosimac: "Это не QR-код установки DOSIMAC.",
+  ipAplicadaSinCredenciales: "IP применён правильно, но у этой установки нет Username и пароля.",
+  instalacionSeleccionada: "Установка выбрана",
   conexionExitosa: "Успешное подключение",
-instalacionConectadaCorrectamente: "Установка успешно подключена.",
-noPuedeConectarInstalacionSeleccionada: "Не удаётся подключиться к выбранной установке. Проверьте сеть WiFi или IP-адрес сервера.",
-conectando: "Подключение",
-conectandoInstalacionSeleccionada: "Подключение к выбранной установке...",
-qr: {
+  instalacionConectadaCorrectamente: "Установка успешно подключена.",
+  noPuedeConectarInstalacionSeleccionada: "Не удаётся подключиться к выбранной установке. Проверьте сеть WiFi или IP-адрес сервера.",
+  conectando: "Подключение",
+  conectandoInstalacionSeleccionada: "Подключение к выбранной установке...",
+  qr: {
     titulo: "QR-код",
     instalacionDosimac: "Установка DOSIMAC",
     sinDatosTitulo: "Нет данных для создания QR-кода",
     sinDatosMensaje: "Установка не содержит никаких данных.",
     aviso: "Этот QR-код содержит данные установки. Делитесь им только с уполномоченными лицами.",
-},
-ipNoConfiguradaTitulo: "IP не настроен",
-ipNoConfiguradaMensaje: "Введите IP-адрес сервера.",
-datosIncompletosTitulo: "Неполные данные",
-datosIncompletosMensaje: "Введите имя пользователя и пароль или оставьте оба поля пустыми.",
-guardadaSinConexionTitulo: "Установка сохранена без подключения",
-guardadaSinConexionMensaje: "Установка сохранена, но не удалось подключиться к серверу.",
-guardadaConAvisoTitulo: "Установка сохранена с предупреждением",
-guardadaConAvisoMensaje: "Установка сохранена, но не удалось войти в систему.",
-guardadaTitulo: "Установка сохранена",
-guardadaSinLoginMensaje: "Установка успешно сохранена, но в ней нет имени пользователя и пароля.",
-guardadaConSesionMensaje: "Установка успешно сохранена, и сеанс был запущен.",
-errorTitulo: "Ошибка",
-noGuardarMensaje: "Не удалось сохранить установку.",
-sinDatosTitulo: "Нет данных для отправки",
-sinDatosMensaje: "Установка не содержит никаких данных.",
-noCompartirTitulo: "Не удалось поделиться",
-noCompartirMensaje: "Произошла ошибка при отправке данных установки.",
- noSeHaPodidoConectar: "Не удалось подключиться",
-    noDatosInstalacion: "Данные этой установки не найдены.",
-    ipNoConfigurada: "IP не настроен",
-    instalacionSinServerIp: "У этой установки не настроен Server IP.",
-    revisaIpUsuarioClave: "Проверьте IP, пользователя или пароль этой установки.",
-    errorConectarInstalacion: "Произошла ошибка при подключении к установке.",
+  },
+  ipNoConfiguradaTitulo: "IP не настроен",
+  ipNoConfiguradaMensaje: "Введите IP-адрес сервера.",
+  datosIncompletosTitulo: "Неполные данные",
+  datosIncompletosMensaje: "Введите имя пользователя и пароль или оставьте оба поля пустыми.",
+  guardadaSinConexionTitulo: "Установка сохранена без подключения",
+  guardadaSinConexionMensaje: "Установка сохранена, но не удалось подключиться к серверу.",
+  guardadaConAvisoTitulo: "Установка сохранена с предупреждением",
+  guardadaConAvisoMensaje: "Установка сохранена, но не удалось войти в систему.",
+  guardadaTitulo: "Установка сохранена",
+  guardadaSinLoginMensaje: "Установка успешно сохранена, но в ней нет имени пользователя и пароля.",
+  guardadaConSesionMensaje: "Установка успешно сохранена, и сеанс был запущен.",
+  errorTitulo: "Ошибка",
+  noGuardarMensaje: "Не удалось сохранить установку.",
+  sinDatosTitulo: "Нет данных для отправки",
+  sinDatosMensaje: "Установка не содержит никаких данных.",
+  noCompartirTitulo: "Не удалось поделиться",
+  noCompartirMensaje: "Произошла ошибка при отправке данных установки.",
+  noSeHaPodidoConectar: "Не удалось подключиться",
+  noDatosInstalacion: "Данные этой установки не найдены.",
+  ipNoConfigurada: "IP не настроен",
+  instalacionSinServerIp: "У этой установки не настроен Server IP.",
+  revisaIpUsuarioClave: "Проверьте IP, пользователя или пароль этой установки.",
+  errorConectarInstalacion: "Произошла ошибка при подключении к установке.",
 
 
-compartir: {
+  compartir: {
     tituloDosimac: "УСТАНОВКА DOSIMAC",
     nombre: "Название",
     localidad: "Населённый пункт",
@@ -94,18 +94,18 @@ compartir: {
     contrasenaWifi: "Пароль WiFi",
     tituloShare: "Установка DOSIMAC",
     sinNombre: "Без названия",
-     tipoIncorrecto: "Неверный тип",
-        versionIncorrecta: "Неверная версия",
-        vacio: "пусто",
-        vacia: "пустая",
-        sinDatosInstalacion: "QR-код не содержит данных установки.",
-        leidoVacio: "QR-код был считан как пустой.",
-        noContieneInstalacionValida: "Этот QR-код не содержит действительную установку DOSIMAC.",
-        escanearQrInstalacion: "Сканировать QR установки",
-        escanearInstalacion: "Сканировать установку",
-},
+    tipoIncorrecto: "Неверный тип",
+    versionIncorrecta: "Неверная версия",
+    vacio: "пусто",
+    vacia: "пустая",
+    sinDatosInstalacion: "QR-код не содержит данных установки.",
+    leidoVacio: "QR-код был считан как пустой.",
+    noContieneInstalacionValida: "Этот QR-код не содержит действительную установку DOSIMAC.",
+    escanearQrInstalacion: "Сканировать QR установки",
+    escanearInstalacion: "Сканировать установку",
+  },
 
-No_hay_dispositivos: 'Нет устройств',
+  No_hay_dispositivos: 'Нет устройств',
   Aviso: 'Уведомление',
   SearchingDevices: 'Поиск устройств...',
   NoSePuedeBorrarGranja: 'Нельзя удалить новую ферму',
@@ -365,56 +365,56 @@ No_hay_dispositivos: 'Нет устройств',
   gestationReader_alertInvalidAssociatedCrotalMessage: "Связанная бирка недействительна.",
   gestationReader_alertUpdateIdErrorTitle: "Ошибка при обновлении ID",
   gestationReader_readerMode: "Считыватель",
-gestationReader_keyboardMode: "Клавиатура",
+  gestationReader_keyboardMode: "Клавиатура",
 
-gestationReader_keyboardEntryTitle: "Ввод с клавиатуры",
-gestationReader_keyboardExitTitle: "Вывод с клавиатуры",
-gestationReader_keyboardDescription: "Введите данные вручную с клавиатуры телефона.",
-gestationReader_keyboardId: "ID",
-gestationReader_keyboardCrotal: "Бирка",
-gestationReader_keyboardIdLabel: "ID животного",
-gestationReader_keyboardCrotalLabel: "Бирка",
-gestationReader_keyboardIdPlaceholder: "Введите ID",
-gestationReader_keyboardCrotalPlaceholder: "Введите бирку",
-gestationReader_keyboardAdd: "Добавить",
-gestationReader_keyboardAdding: "Добавление...",
+  gestationReader_keyboardEntryTitle: "Ввод с клавиатуры",
+  gestationReader_keyboardExitTitle: "Вывод с клавиатуры",
+  gestationReader_keyboardDescription: "Введите данные вручную с клавиатуры телефона.",
+  gestationReader_keyboardId: "ID",
+  gestationReader_keyboardCrotal: "Бирка",
+  gestationReader_keyboardIdLabel: "ID животного",
+  gestationReader_keyboardCrotalLabel: "Бирка",
+  gestationReader_keyboardIdPlaceholder: "Введите ID",
+  gestationReader_keyboardCrotalPlaceholder: "Введите бирку",
+  gestationReader_keyboardAdd: "Добавить",
+  gestationReader_keyboardAdding: "Добавление...",
 
-gestationReader_pendingRecordsTitle: "Неотправленные записи",
-gestationReader_buttonSendingBatch: "Отправка партии...",
-gestationReader_buttonSendBatch: "Отправить партию",
-gestationReader_buttonSendBatchCount: "Отправить партию ({{count}})",
+  gestationReader_pendingRecordsTitle: "Неотправленные записи",
+  gestationReader_buttonSendingBatch: "Отправка партии...",
+  gestationReader_buttonSendBatch: "Отправить партию",
+  gestationReader_buttonSendBatchCount: "Отправить партию ({{count}})",
 
-gestationReader_noPendingRecordsTitle: "Нет записей",
-gestationReader_noPendingRecordsText: "Нет записей, ожидающих отправки.",
-gestationReader_batchSentTitle: "Партия отправлена",
-gestationReader_batchSentText: "{{count}} запись(ей) успешно отправлено.",
-gestationReader_batchWithErrorsTitle: "Партия с ошибками",
+  gestationReader_noPendingRecordsTitle: "Нет записей",
+  gestationReader_noPendingRecordsText: "Нет записей, ожидающих отправки.",
+  gestationReader_batchSentTitle: "Партия отправлена",
+  gestationReader_batchSentText: "{{count}} запись(ей) успешно отправлено.",
+  gestationReader_batchWithErrorsTitle: "Партия с ошибками",
 
-gestationReader_recordSentTitle: "Запись отправлена",
-gestationReader_recordSentText: "Перемещение успешно отправлено.",
+  gestationReader_recordSentTitle: "Запись отправлена",
+  gestationReader_recordSentText: "Перемещение успешно отправлено.",
 
-gestationReader_invalidAnimalId: "ID животного недействителен.",
-gestationReader_invalidPenRecord: "Станок записи недействителен.",
-gestationReader_invalidCrotalRecord: "Бирка записи недействительна.",
-gestationReader_duplicateIdPending: "ID {{id}} уже есть в таблице неотправленных записей.",
-gestationReader_duplicateCrotalPending: "Бирка {{crotal}} уже есть в таблице неотправленных записей.",
-gestationReader_keyboardMissingId: "Введите ID животного.",
-gestationReader_keyboardMissingCrotal: "Введите бирку животного.",
-gestationReader_keyboardMissingPen: "Выберите действительный станок перед добавлением животного.",
-gestationReader_noAnimalById: "Животного с ID {{id}} не существует.",
-gestationReader_noAnimalByCrotal: "Животного с биркой {{crotal}} не существует.",
-gestationReader_addAnimalError: "Не удалось добавить животное.",
+  gestationReader_invalidAnimalId: "ID животного недействителен.",
+  gestationReader_invalidPenRecord: "Станок записи недействителен.",
+  gestationReader_invalidCrotalRecord: "Бирка записи недействительна.",
+  gestationReader_duplicateIdPending: "ID {{id}} уже есть в таблице неотправленных записей.",
+  gestationReader_duplicateCrotalPending: "Бирка {{crotal}} уже есть в таблице неотправленных записей.",
+  gestationReader_keyboardMissingId: "Введите ID животного.",
+  gestationReader_keyboardMissingCrotal: "Введите бирку животного.",
+  gestationReader_keyboardMissingPen: "Выберите действительный станок перед добавлением животного.",
+  gestationReader_noAnimalById: "Животного с ID {{id}} не существует.",
+  gestationReader_noAnimalByCrotal: "Животного с биркой {{crotal}} не существует.",
+  gestationReader_addAnimalError: "Не удалось добавить животное.",
 
-gestationReader_pendingAnimalHint: "Считанные животные появятся здесь.",
+  gestationReader_pendingAnimalHint: "Считанные животные появятся здесь.",
 
-gestationReader_changePenTitle: "Изменить станок",
-gestationReader_changePenDescription: "Введите новый станок для ввода.",
-gestationReader_newPenLabel: "Новый станок",
-gestationReader_newPenPlaceholder: "Напр.: 1",
-gestationReader_cancel: "Отмена",
-gestationReader_save: "Сохранить",
-gestationReader_accept: "Принять",
-gestationReader_sentHistoryTitle: "История отправленных",
+  gestationReader_changePenTitle: "Изменить станок",
+  gestationReader_changePenDescription: "Введите новый станок для ввода.",
+  gestationReader_newPenLabel: "Новый станок",
+  gestationReader_newPenPlaceholder: "Напр.: 1",
+  gestationReader_cancel: "Отмена",
+  gestationReader_save: "Сохранить",
+  gestationReader_accept: "Принять",
+  gestationReader_sentHistoryTitle: "История отправленных",
 
   maternityReader_screenTitle: "Считыватель материнского отделения",
   maternityReader_alertMissingCrotalTitle: "Отсутствует бирка",
@@ -676,8 +676,8 @@ gestationReader_sentHistoryTitle: "История отправленных",
     error: "Ошибка",
     serverConnectionError: "Не удалось подключиться к серверу.",
     viewStatus: "Посмотреть статус",
-animalIdNotFound: "Идентификатор животного не найден.",
-openAnimalInfoError: "Не удалось открыть информацию о животном.",
+    animalIdNotFound: "Идентификатор животного не найден.",
+    openAnimalInfoError: "Не удалось открыть информацию о животном.",
   },
   capturaAnimalHome: {
     selectOption: "Выберите вариант",
@@ -721,18 +721,18 @@ openAnimalInfoError: "Не удалось открыть информацию о
     noIpConfigured: "IP-адрес не настроен.",
     nextScreenPending: "Экран информации о животном мы создадим на следующем шаге.",
     corralMaternityDescription: "Введите номер станка в маточнике.",
-idAnimalDescription: "Поиск животного в маточнике и супоросности.",
-animalNotFound: "Животное не найдено",
+    idAnimalDescription: "Поиск животного в маточнике и супоросности.",
+    animalNotFound: "Животное не найдено",
   },
   matCorralDetail: {
     viewStatus: "Посмотреть статус",
-animalIdNotFound: "Идентификатор животного не найден.",
-openAnimalInfoError: "Не удалось открыть информацию о животном.",
+    animalIdNotFound: "Идентификатор животного не найден.",
+    openAnimalInfoError: "Не удалось открыть информацию о животном.",
     earTagAlreadyAssigned: "Бирка назначена другому животному",
     penNotFound: "Станок не найден",
 
     readOnlyPermission: "Разрешение только на чтение",
-readOnlyPermissionText: "У этого пользователя есть только права на чтение. Он не может выполнять операции с животным.",
+    readOnlyPermissionText: "У этого пользователя есть только права на чтение. Он не может выполнять операции с животным.",
     animalStatus: "Состояние животного",
     id: "ID",
     earTag: "Бирка",
@@ -746,7 +746,7 @@ readOnlyPermissionText: "У этого пользователя есть тол�
     house: "Корпус",
     pen: "Станок",
     lastFeeding: "Последнее кормление",
-presentPiglets: "Живые поросята",
+    presentPiglets: "Живые поросята",
     inseminationDate: "Дата осеменения",
     teatsNumber: "Кол-во сосков",
 
@@ -864,593 +864,612 @@ presentPiglets: "Живые поросята",
   },
 
   capturaParto: {
-  birthDataTitle: "Данные опороса",
-  birthDataSubtitle: "Проверьте данные животного перед регистрацией опороса.",
-  corral: "Станок",
-  id: "ID",
-  date: "Дата",
-  subState: "Подсостояние",
-
-  dataCollectionTitle: "Сбор данных",
-  dataCollectionSubtitle: "Введите количество живорождённых, мёртвых и мумифицированных поросят.",
-  weaningReadOnly: "На этапе отъёма данные можно только просматривать.",
-
-  totalBorn: "Всего родилось",
-  live: "Живые",
-  dead: "Мёртвые",
-  mummified: "Мумифицированные",
-
-  prepartum: "Предродовой период",
-  farrowing: "Опорос",
-  lactation: "Лактация",
-  weaning: "Отъём",
-
-  accept: "Принять",
-  cancel: "Отмена",
-  saving: "Сохранение...",
-
-  sentTitle: "Запись отправлена",
-  sentMessage: "Регистрация опороса успешно сохранена.",
-
-  errorTitle: "Ошибка",
-  invalidAnimalTitle: "Недействительное животное",
-  invalidAnimalText: "Внутренний идентификатор животного не найден.",
-  reportSendError: "Не удалось сохранить регистрацию опороса.",
-
-  invalidDateTitle: "Недействительная дата",
-  invalidDateMessage: "Дата опороса не может быть позже сегодняшней.",
-  changeDate: "Изменить дату",
-
-  selectDateTitle: "Выбрать дату",
-  selectDateMessage: "Настройте дату опороса с помощью кнопок.",
-},
-
-capturaMaternidadEntrada: {
-  title: "Регистрация опороса",
-  description: "Найдите животное по станку или ID, чтобы зарегистрировать опорос.",
-  maternityLabel: "МАТЕРИНСТВО",
-
-  corral: "Станок",
-  corralDescription: "Найдите животное по номеру станка.",
-  id: "ID",
-  idDescription: "Найдите животное по его идентификатору.",
-  animalId: "ID животного",
-
-  corralExample: "Напр.: 102",
-  idExample: "Напр.: 1234",
-
-  consulting: "Поиск...",
-  continue: "Продолжить",
-  accept: "Принять",
-
-  serverConnectionError: "Не удалось подключиться к серверу.",
-},
-altaBajaStack: {
-  tituloPantalla: "Добавление/убыль поросят",
-  descripcionPantalla: "Найдите свиноматку по станку или ID, чтобы зарегистрировать добавление или убыль поросят.",
-},
-altaBajaLechones: {
-  heroTitle: "Перемещение поросят",
-  statusAlta: "Добавление",
-  statusBaja: "Убыль",
-
-  corralUpper: "СТАНОК",
-  idUpper: "ID",
-  dateUpper: "ДАТА",
-
-  movementType: "Тип движения",
-  movementSubtitle: "Выберите, хотите ли вы зарегистрировать добавление или убыль.",
-  adoption: "Усыновление",
-  baja: "Убыль",
-
-  adoptionData: "Данные усыновления",
-  donorMother: "Свиноматка-донор",
-  donatesPiglets: "Отдаёт поросят",
-  id: "ID",
-  transferredPiglets: "Перемещённые поросята",
-  totalAdopted: "Всего усыновлено",
-  total: "Всего",
-
-  bajaReason: "Причина убыли",
-  reasonCrushing: "Задавливание",
-  reasonDiarrhea: "Диарея",
-  reasonLowViability: "Низкая жизнеспособность",
-  reasonDeformities: "Деформации",
-  reasonOther: "Другое",
-
-  piglet: "поросёнок",
-  piglets: "поросята",
-  description: "Описание",
-
-  editReason: "Редактировать причину",
-  addReason: "Добавить причину",
-  reasonModalText: "Укажите количество поросят и опишите причину.",
-
-  saving: "Сохранение...",
-  saveAlta: "Сохранить добавление",
-  saveBaja: "Сохранить убыль",
-  accept: "Принять",
-  cancel: "Отмена",
-
-  error: "Ошибка",
-  missingData: "Не хватает данных",
-  saveError: "Ошибка сохранения",
-  saveErrorText: "Не удалось сохранить операцию.",
-  selectedAnimalPkidNotFound: "Внутренний идентификатор выбранного животного не найден.",
-
-  enterTransferredPiglets: "Введите количество перемещённых поросят.",
-  invalidTotalTitle: "Недействительное общее количество",
-  invalidPigletsNumber: "Введите допустимое количество поросят.",
-
-  missingDescriptionTitle: "Описание обязательно",
-  missingDescriptionText: "Введите описание причины.",
-  invalidQuantityTitle: "Недействительное количество",
-  invalidPigletQuantity: "Введите допустимое количество поросят.",
-
-  selectReasonRequired: "Выберите хотя бы одну причину убыли.",
-
-  adoptionSavedTitle: "Добавление сохранено",
-  adoptionSavedMessage: "{{count}} поросят успешно зарегистрировано.",
-
-  bajasSavedTitle: "Убыль сохранена",
-  bajasSavedMessage: "{{piglets}} случаев убыли успешно зарегистрировано по {{reasons}} причине(ам).",
-},
-avisoAplicacionNoConfigurada: {
-  title: "Приложение не настроено",
-  text: "Настройте IP-адрес сервера",
-  link: "Нажмите здесь",
-},
-generalHome: {
-  servidorCtifeedDesactualizadoTitulo: "Servidor CTIFEED desatualizado",
-servidorCtifeedDesactualizadoTexto: "Необходимо обновить сервер CTIFEED, чтобы использовать эту функцию.",
-  tareasMovimientosTitulo: "Задачи перемещения",
-tareasMovimientosDescripcion: "Просмотр и управление ожидающими задачами перемещения.",
-  movementAnimalTitle: "Перемещение животных",
-  readerDescription: "Считыватель ушных меток.",
-  keyboardDescription: "Клавиатура",
-
-  ctifeedTitle: "CTIFEED",
-  ctifeedDescription: "Перейти на главный портал.",
-
-  modalApplicationNotConfiguredTitle: "Приложение не настроено",
-  modalNoSessionTitle: "Сессия не начата",
-  modalInstallationUnavailableTitle: "Установка недоступна",
-  modalPreparingSessionTitle: "Подготовка сессии",
-  modalReadOnlyPermissionTitle: "Разрешение только на чтение",
-
-  modalApplicationNotConfiguredText: "Нет настроенной установки. Перейдите в раздел Установки и выберите одну.",
-  modalNoSessionText: "Установка имеет IP-адрес, но сессия не начата. Проверьте имя пользователя и пароль в разделе Установки.",
-  modalInstallationUnavailableText: "Не удаётся подключиться к выбранной установке. Проверьте подключение к правильной сети WiFi или проверьте IP-адрес сервера.",
-  modalPreparingSessionText: "Сессия ещё загружается. Повторите попытку через несколько секунд.",
-  modalReadOnlyPermissionText: "У вашего пользователя нет прав администратора для доступа к этой функции.",
-
-  accept: "Принять",
-
-  connectingTitle: "Подключение...",
-  connectingText: "Проверка соединения с выбранной установкой.",
-},
-movimientoAnimalMaternidad: {
-  smallLabel: "ПЕРЕМЕЩЕНИЕ",
-  title: "Материнство",
-  subtitle: "Выполняйте ручной ввод и вывод через клавиатуру.",
-
-  movementType: "Тип перемещения",
-  entry: "Ввод",
-  exit: "Вывод",
-
-  searchAnimal: "Найти животное",
-  entryHelper: "Введите целевой станок и ID животного.",
-  exitHelper: "Выберите, хотите ли выполнить вывод по станку или по ID.",
-
-  pen: "Станок",
-  animalId: "ID животного",
-  type: "Тип",
-
-  sending: "Отправка...",
-  accept: "Принять",
-  cancel: "Отмена",
-
-  confirmEntry: "Подтвердить ввод",
-  confirmExit: "Подтвердить вывод",
-  confirmSubtitle: "Проверьте данные перед отправкой перемещения.",
-
-  incompleteDataTitle: "Неполные данные",
-  entryIncompleteText: "Введите станок и ID животного.",
-  exitPenIncompleteText: "Введите станок для выполнения вывода.",
-  exitIdIncompleteText: "Введите ID животного для выполнения вывода.",
-
-  invalidPenTitle: "Недействительный станок",
-  invalidPenText: "Станок должен быть допустимым числом больше 0.",
-
-  sendErrorTitle: "Ошибка отправки",
-  connectionErrorTitle: "Ошибка соединения",
-  noIpConfigured: "IP-адрес не настроен.",
-  serverConnectionError: "Не удалось подключиться к серверу.",
-  serverEmptyResponse: "Сервер не вернул сообщение. HTTP-код {{status}}.",
-
-  entrySentTitle: "Ввод отправлен",
-  entrySentText: "Перемещение ввода успешно отправлено.",
-
-  exitSentTitle: "Вывод отправлен",
-  exitByPenSentText: "Вывод по станку успешно отправлен.",
-  exitByIdSentText: "Вывод по ID успешно отправлен.",
-},
-movimientoAnimalGestacion: {
-  smallLabel: "СУПОРОСНОСТЬ",
-  title: "Перемещение животных",
-  subtitle: "Выполняйте ручной ввод и вывод через клавиатуру.",
-
-  movementType: "Тип перемещения",
-  entry: "Ввод",
-  exit: "Вывод",
-
-  searchAnimal: "Найти животное",
-  entryHelper: "Введите целевой станок и ID животного.",
-  exitHelper: "Введите ID животного, чтобы выполнить вывод из супоросности.",
-
-  pen: "Станок",
-  animalId: "ID животного",
-  type: "Тип",
-
-  sending: "Отправка...",
-  accept: "Принять",
-  cancel: "Отмена",
-
-  confirmEntry: "Подтвердить ввод",
-  confirmExit: "Подтвердить вывод",
-  confirmSubtitle: "Проверьте данные перед отправкой перемещения.",
-
-  incompleteDataTitle: "Неполные данные",
-  entryIncompleteText: "Введите станок и ID животного.",
-  exitIdIncompleteText: "Введите ID животного для выполнения вывода.",
-
-  invalidPenTitle: "Недействительный станок",
-  invalidPenText: "Станок должен быть допустимым числом больше 0.",
-
-  sendErrorTitle: "Ошибка отправки",
-  noIpConfigured: "IP-адрес не настроен.",
-  serverConnectionError: "Не удалось подключиться к серверу.",
-  serverEmptyResponse: "Сервер не вернул сообщение. HTTP-код {{status}}.",
-
-  entrySentTitle: "Ввод отправлен",
-  entrySentText: "Перемещение ввода в супоросности успешно отправлено.",
-
-  exitSentTitle: "Вывод отправлен",
-  exitByIdSentText: "Вывод из супоросности по ID успешно отправлен.",
-},
-gestCorralDetail: {
-   title: "Статус животного в супоросности",
-   emptyTitle: "В этом станке нет животного",
-
-   id: "ID",
-   crotal: "Бирка",
-   cycle: "Цикл",
-   day: "День",
-
-   stateGestation: "Супоросность",
-   stateOutOfGestation: "Вне супоросности",
-
-   curve: "Кривая",
-   correction: "Коррекция",
-   entryDate: "Дата входа",
-   inseminationDate: "Дата осеменения",
-   house: "Помещение",
-   corral: "Станок",
-   estimatedFarrowingDate: "Ожидаемая дата опороса",
-   lastFeeding: "Последнее кормление",
-
-   oneDayWithoutFeeding: "1 день без кормления",
-   daysWithoutFeeding: "{{count}} дн. без кормления",
-   of: "из",
-
-   operationsButton: "Операции",
-   operationsTitle: "Операции",
-   operationsSubtitle: "Выберите операцию",
-
-   operationInseminationDate: "Дата осеменения",
-   operationCurve: "Кривая",
-   operationBodyCondition: "Упитанность",
-   operationChangePen: "Смена станка",
-   operationExitAnimal: "Вывод животного",
-   operationReplaceEarTag: "Заменить бирку",
-
-   cancel: "Отмена",
-   accept: "Принять",
-   saving: "Сохранение...",
-
-   selectCurve: "Выбрать кривую",
-   loadingCurves: "Загрузка кривых...",
-   noCurvesAvailable: "Нет доступных кривых",
-
-   selectBodyCondition: "Выбрать упитанность",
-   loadingBodyConditions: "Загрузка состояний упитанности...",
-   noBodyConditionsAvailable: "Нет доступных состояний упитанности",
-
-   changePenTitle: "Сменить станок",
-   currentPen: "Текущий станок: {{corral}}",
-   newPen: "Новый станок",
-   changePenPlaceholder: "Введите станок назначения",
-
-   replaceEarTagTitle: "Заменить бирку",
-   currentEarTag: "Текущая бирка: {{crotal}}",
-   newEarTag: "Новая бирка",
-   replaceEarTagPlaceholder: "Введите новую бирку",
-
-   inseminationDateTitle: "Дата осеменения",
-   selectDate: "Выберите дату",
-   noFutureInseminationDate: "Нельзя выбрать дату позже текущей.",
-
-   exitAnimalTitle: "Вывод животного",
-   exitAnimalGestation: "Вывод животного из супоросности",
-   exitDate: "Дата выхода",
-   noFutureExitDate: "Дата выхода не может быть позже текущей даты.",
-
-   penNotFound: "Станок не найден",
-   changePenGenericError: "Не удалось сменить станок.",
-   earTagAlreadyAssigned: "Бирка назначена другому животному",
-   replaceEarTagGenericError: "Не удалось заменить бирку.",
-},
-tareasMovimientos: {
-  tabs: {
-    tareas: "Задачи",
-    historial: "История"
+    birthDataTitle: "Данные опороса",
+    birthDataSubtitle: "Проверьте данные животного перед регистрацией опороса.",
+    corral: "Станок",
+    id: "ID",
+    date: "Дата",
+    subState: "Подсостояние",
+
+    dataCollectionTitle: "Сбор данных",
+    dataCollectionSubtitle: "Введите количество живорождённых, мёртвых и мумифицированных поросят.",
+    weaningReadOnly: "На этапе отъёма данные можно только просматривать.",
+
+    totalBorn: "Всего родилось",
+    live: "Живые",
+    dead: "Мёртвые",
+    mummified: "Мумифицированные",
+
+    prepartum: "Предродовой период",
+    farrowing: "Опорос",
+    lactation: "Лактация",
+    weaning: "Отъём",
+
+    accept: "Принять",
+    cancel: "Отмена",
+    saving: "Сохранение...",
+
+    sentTitle: "Запись отправлена",
+    sentMessage: "Регистрация опороса успешно сохранена.",
+
+    errorTitle: "Ошибка",
+    invalidAnimalTitle: "Недействительное животное",
+    invalidAnimalText: "Внутренний идентификатор животного не найден.",
+    reportSendError: "Не удалось сохранить регистрацию опороса.",
+
+    invalidDateTitle: "Недействительная дата",
+    invalidDateMessage: "Дата опороса не может быть позже сегодняшней.",
+    changeDate: "Изменить дату",
+
+    selectDateTitle: "Выбрать дату",
+    selectDateMessage: "Настройте дату опороса с помощью кнопок.",
   },
 
-  secciones: {
-    gestacion: "Супоросность",
-    maternidad: "Маточник",
-    todos: "Все",
-    todas: "Все"
-  },
+  capturaMaternidadEntrada: {
+    title: "Регистрация опороса",
+    description: "Найдите животное по станку или ID, чтобы зарегистрировать опорос.",
+    maternityLabel: "МАТЕРИНСТВО",
 
-  operaciones: {
-    entrada: "Вход",
-    salida: "Выход",
-    realizada: "Выполнено"
+    corral: "Станок",
+    corralDescription: "Найдите животное по номеру станка.",
+    id: "ID",
+    idDescription: "Найдите животное по его идентификатору.",
+    animalId: "ID животного",
+
+    corralExample: "Напр.: 102",
+    idExample: "Напр.: 1234",
+
+    consulting: "Поиск...",
+    continue: "Продолжить",
+    accept: "Принять",
+
+    serverConnectionError: "Не удалось подключиться к серверу.",
   },
-  orden: {
-    porFecha: "По дате",
-    porCorral: "По загону",
-    porId: "По ID",
+  altaBajaStack: {
+    tituloPantalla: "Добавление/убыль поросят",
+    descripcionPantalla: "Найдите свиноматку по станку или ID, чтобы зарегистрировать добавление или убыль поросят.",
+  },
+  altaBajaLechones: {
+    heroTitle: "Перемещение поросят",
+    statusAlta: "Добавление",
+    statusBaja: "Убыль",
+
+    corralUpper: "СТАНОК",
+    idUpper: "ID",
+    dateUpper: "ДАТА",
+
+    movementType: "Тип движения",
+    movementSubtitle: "Выберите, хотите ли вы зарегистрировать добавление или убыль.",
+    adoption: "Усыновление",
+    baja: "Убыль",
+
+    adoptionData: "Данные усыновления",
+    donorMother: "Свиноматка-донор",
+    donatesPiglets: "Отдаёт поросят",
+    id: "ID",
+    transferredPiglets: "Перемещённые поросята",
+    totalAdopted: "Всего усыновлено",
+    total: "Всего",
+
+    bajaReason: "Причина убыли",
+    reasonCrushing: "Задавливание",
+    reasonDiarrhea: "Диарея",
+    reasonLowViability: "Низкая жизнеспособность",
+    reasonDeformities: "Деформации",
+    reasonOther: "Другое",
+
+    piglet: "поросёнок",
+    piglets: "поросята",
+    description: "Описание",
+
+    editReason: "Редактировать причину",
+    addReason: "Добавить причину",
+    reasonModalText: "Укажите количество поросят и опишите причину.",
+
+    saving: "Сохранение...",
+    saveAlta: "Сохранить добавление",
+    saveBaja: "Сохранить убыль",
+    accept: "Принять",
+    cancel: "Отмена",
+
+    error: "Ошибка",
+    missingData: "Не хватает данных",
+    saveError: "Ошибка сохранения",
+    saveErrorText: "Не удалось сохранить операцию.",
+    selectedAnimalPkidNotFound: "Внутренний идентификатор выбранного животного не найден.",
+
+    enterTransferredPiglets: "Введите количество перемещённых поросят.",
+    invalidTotalTitle: "Недействительное общее количество",
+    invalidPigletsNumber: "Введите допустимое количество поросят.",
+
+    missingDescriptionTitle: "Описание обязательно",
+    missingDescriptionText: "Введите описание причины.",
+    invalidQuantityTitle: "Недействительное количество",
+    invalidPigletQuantity: "Введите допустимое количество поросят.",
+
+    selectReasonRequired: "Выберите хотя бы одну причину убыли.",
+
+    adoptionSavedTitle: "Добавление сохранено",
+    adoptionSavedMessage: "{{count}} поросят успешно зарегистрировано.",
+
+    bajasSavedTitle: "Убыль сохранена",
+    bajasSavedMessage: "{{piglets}} случаев убыли успешно зарегистрировано по {{reasons}} причине(ам).",
+  },
+  avisoAplicacionNoConfigurada: {
+    title: "Приложение не настроено",
+    text: "Настройте IP-адрес сервера",
+    link: "Нажмите здесь",
+  },
+  
+retrasoProgramado: {
+    titulo: "Запланированная задержка обработок",
+    cargando: "Загрузка запланированных задержек...",
+    errorTitulo: "Не удалось загрузить данные",
+    errorCargaMensaje: "Не удалось загрузить запланированные задержки.",
+    reintentar: "Повторить",
+    emptyTitulo: "Нет запланированных задержек",
+    emptyDescripcion: "Задержки, настроенные по загонам, не найдены.",
+    agrupacion: "Группа",
+    corrales: "Загоны",
+    retrasoIntervalo: "Задержка интервала",
+    minuto: "минута",
+    minutos: "минут",
+    al: "до"
 },
+  generalHome: {
+    retrasoProgramadoTitulo: "Запланированная задержка обработок",
+retrasoProgramadoDescripcion: "Просмотр задержек, настроенных по загонам.",
+    servidorCtifeedDesactualizadoTitulo: "Servidor CTIFEED desatualizado",
+    servidorCtifeedDesactualizadoTexto: "Необходимо обновить сервер CTIFEED, чтобы использовать эту функцию.",
+    tareasMovimientosTitulo: "Задачи перемещения",
+    tareasMovimientosDescripcion: "Просмотр и управление ожидающими задачами перемещения.",
+    movementAnimalTitle: "Перемещение животных",
+    readerDescription: "Считыватель ушных меток.",
+    keyboardDescription: "Клавиатура",
+tareasTitulo: "Задачи",
+tareasDescripcion: "Просмотр и управление задачами.",
+    ctifeedTitle: "CTIFEED",
+    ctifeedDescription: "Перейти на главный портал.",
 
-  tarjetas: {
-    tareasPendientesMovimientos: "Ожидающие задачи перемещения",
-    idAnimal: "ID животного",
-    sinCrotal: "Без ушной метки",
-    corralDestino: "Целевой загон",
-    corralOrigen: "Исходный загон",
-    fecha: "Запланированная дата",
-    fechaRealizado: "Дата выполнения",
+    modalApplicationNotConfiguredTitle: "Приложение не настроено",
+    modalNoSessionTitle: "Сессия не начата",
+    modalInstallationUnavailableTitle: "Установка недоступна",
+    modalPreparingSessionTitle: "Подготовка сессии",
+    modalReadOnlyPermissionTitle: "Разрешение только на чтение",
+
+    modalApplicationNotConfiguredText: "Нет настроенной установки. Перейдите в раздел Установки и выберите одну.",
+    modalNoSessionText: "Установка имеет IP-адрес, но сессия не начата. Проверьте имя пользователя и пароль в разделе Установки.",
+    modalInstallationUnavailableText: "Не удаётся подключиться к выбранной установке. Проверьте подключение к правильной сети WiFi или проверьте IP-адрес сервера.",
+    modalPreparingSessionText: "Сессия ещё загружается. Повторите попытку через несколько секунд.",
+    modalReadOnlyPermissionText: "У вашего пользователя нет прав администратора для доступа к этой функции.",
+
+    accept: "Принять",
+
+    connectingTitle: "Подключение...",
+    connectingText: "Проверка соединения с выбранной установкой.",
   },
+  movimientoAnimalMaternidad: {
+    smallLabel: "ПЕРЕМЕЩЕНИЕ",
+    title: "Материнство",
+    subtitle: "Выполняйте ручной ввод и вывод через клавиатуру.",
 
-  filtros: {
-    titulo: "Фильтры",
-    filtrarPorFecha: "Фильтр по дате",
-    hoy: "Сегодня",
-    ayer: "Вчера",
-    fecha: "Дата",
-    formatoFecha: "ДД/ММ/ГГГГ"
+    movementType: "Тип перемещения",
+    entry: "Ввод",
+    exit: "Вывод",
+
+    searchAnimal: "Найти животное",
+    entryHelper: "Введите целевой станок и ID животного.",
+    exitHelper: "Выберите, хотите ли выполнить вывод по станку или по ID.",
+
+    pen: "Станок",
+    animalId: "ID животного",
+    type: "Тип",
+
+    sending: "Отправка...",
+    accept: "Принять",
+    cancel: "Отмена",
+
+    confirmEntry: "Подтвердить ввод",
+    confirmExit: "Подтвердить вывод",
+    confirmSubtitle: "Проверьте данные перед отправкой перемещения.",
+
+    incompleteDataTitle: "Неполные данные",
+    entryIncompleteText: "Введите станок и ID животного.",
+    exitPenIncompleteText: "Введите станок для выполнения вывода.",
+    exitIdIncompleteText: "Введите ID животного для выполнения вывода.",
+
+    invalidPenTitle: "Недействительный станок",
+    invalidPenText: "Станок должен быть допустимым числом больше 0.",
+
+    sendErrorTitle: "Ошибка отправки",
+    connectionErrorTitle: "Ошибка соединения",
+    noIpConfigured: "IP-адрес не настроен.",
+    serverConnectionError: "Не удалось подключиться к серверу.",
+    serverEmptyResponse: "Сервер не вернул сообщение. HTTP-код {{status}}.",
+
+    entrySentTitle: "Ввод отправлен",
+    entrySentText: "Перемещение ввода успешно отправлено.",
+
+    exitSentTitle: "Вывод отправлен",
+    exitByPenSentText: "Вывод по станку успешно отправлен.",
+    exitByIdSentText: "Вывод по ID успешно отправлен.",
   },
+  movimientoAnimalGestacion: {
+    smallLabel: "СУПОРОСНОСТЬ",
+    title: "Перемещение животных",
+    subtitle: "Выполняйте ручной ввод и вывод через клавиатуру.",
 
-  carga: {
-    cargandoHistorial: "Загрузка истории..."
+    movementType: "Тип перемещения",
+    entry: "Ввод",
+    exit: "Вывод",
+
+    searchAnimal: "Найти животное",
+    entryHelper: "Введите целевой станок и ID животного.",
+    exitHelper: "Введите ID животного, чтобы выполнить вывод из супоросности.",
+
+    pen: "Станок",
+    animalId: "ID животного",
+    type: "Тип",
+
+    sending: "Отправка...",
+    accept: "Принять",
+    cancel: "Отмена",
+
+    confirmEntry: "Подтвердить ввод",
+    confirmExit: "Подтвердить вывод",
+    confirmSubtitle: "Проверьте данные перед отправкой перемещения.",
+
+    incompleteDataTitle: "Неполные данные",
+    entryIncompleteText: "Введите станок и ID животного.",
+    exitIdIncompleteText: "Введите ID животного для выполнения вывода.",
+
+    invalidPenTitle: "Недействительный станок",
+    invalidPenText: "Станок должен быть допустимым числом больше 0.",
+
+    sendErrorTitle: "Ошибка отправки",
+    noIpConfigured: "IP-адрес не настроен.",
+    serverConnectionError: "Не удалось подключиться к серверу.",
+    serverEmptyResponse: "Сервер не вернул сообщение. HTTP-код {{status}}.",
+
+    entrySentTitle: "Ввод отправлен",
+    entrySentText: "Перемещение ввода в супоросности успешно отправлено.",
+
+    exitSentTitle: "Вывод отправлен",
+    exitByIdSentText: "Вывод из супоросности по ID успешно отправлен.",
   },
+  gestCorralDetail: {
+    title: "Статус животного в супоросности",
+    emptyTitle: "В этом станке нет животного",
 
-  vacio: {
-    sinResultados: "Нет результатов",
-    sinMovimientosConFiltros: "Нет выполненных перемещений с этими фильтрами.",
-    sinMovimientosTodavia: "Пока нет выполненных перемещений."
+    id: "ID",
+    crotal: "Бирка",
+    cycle: "Цикл",
+    day: "День",
+
+    stateGestation: "Супоросность",
+    stateOutOfGestation: "Вне супоросности",
+
+    curve: "Кривая",
+    correction: "Коррекция",
+    entryDate: "Дата входа",
+    inseminationDate: "Дата осеменения",
+    house: "Помещение",
+    corral: "Станок",
+    estimatedFarrowingDate: "Ожидаемая дата опороса",
+    lastFeeding: "Последнее кормление",
+
+    oneDayWithoutFeeding: "1 день без кормления",
+    daysWithoutFeeding: "{{count}} дн. без кормления",
+    of: "из",
+
+    operationsButton: "Операции",
+    operationsTitle: "Операции",
+    operationsSubtitle: "Выберите операцию",
+
+    operationInseminationDate: "Дата осеменения",
+    operationCurve: "Кривая",
+    operationBodyCondition: "Упитанность",
+    operationChangePen: "Смена станка",
+    operationExitAnimal: "Вывод животного",
+    operationReplaceEarTag: "Заменить бирку",
+
+    cancel: "Отмена",
+    accept: "Принять",
+    saving: "Сохранение...",
+
+    selectCurve: "Выбрать кривую",
+    loadingCurves: "Загрузка кривых...",
+    noCurvesAvailable: "Нет доступных кривых",
+
+    selectBodyCondition: "Выбрать упитанность",
+    loadingBodyConditions: "Загрузка состояний упитанности...",
+    noBodyConditionsAvailable: "Нет доступных состояний упитанности",
+
+    changePenTitle: "Сменить станок",
+    currentPen: "Текущий станок: {{corral}}",
+    newPen: "Новый станок",
+    changePenPlaceholder: "Введите станок назначения",
+
+    replaceEarTagTitle: "Заменить бирку",
+    currentEarTag: "Текущая бирка: {{crotal}}",
+    newEarTag: "Новая бирка",
+    replaceEarTagPlaceholder: "Введите новую бирку",
+
+    inseminationDateTitle: "Дата осеменения",
+    selectDate: "Выберите дату",
+    noFutureInseminationDate: "Нельзя выбрать дату позже текущей.",
+
+    exitAnimalTitle: "Вывод животного",
+    exitAnimalGestation: "Вывод животного из супоросности",
+    exitDate: "Дата выхода",
+    noFutureExitDate: "Дата выхода не может быть позже текущей даты.",
+
+    penNotFound: "Станок не найден",
+    changePenGenericError: "Не удалось сменить станок.",
+    earTagAlreadyAssigned: "Бирка назначена другому животному",
+    replaceEarTagGenericError: "Не удалось заменить бирку.",
   },
+  tareasMovimientos: {
+    tabs: {
+      tareas: "Задачи",
+      historial: "История"
+    },
 
-  errores: {
-    actualizarServidorTareas: "Необходимо обновить сервер, чтобы использовать функцию задач перемещения.",
-    noCargarTareas: "Не удалось загрузить задачи.",
-    noCargarHistorialTitulo: "Не удалось загрузить историю",
-    noCargarHistorial: "Не удалось загрузить историю перемещений.",
-    historialNoDisponible: "История недоступна",
-    actualizarServidorHistorial: "Необходимо обновить сервер, чтобы использовать историю задач перемещения."
+    secciones: {
+      gestacion: "Супоросность",
+      maternidad: "Маточник",
+      todos: "Все",
+      todas: "Все"
+    },
+
+    operaciones: {
+      entrada: "Вход",
+      salida: "Выход",
+      realizada: "Выполнено"
+    },
+    orden: {
+      porFecha: "По дате",
+      porCorral: "По загону",
+      porId: "По ID",
+    },
+
+    tarjetas: {
+      tareasPendientesMovimientos: "Ожидающие задачи перемещения",
+      idAnimal: "ID животного",
+      sinCrotal: "Без ушной метки",
+      corralDestino: "Целевой загон",
+      corralOrigen: "Исходный загон",
+      fecha: "Запланированная дата",
+      fechaRealizado: "Дата выполнения",
+    },
+
+    filtros: {
+      titulo: "Фильтры",
+      filtrarPorFecha: "Фильтр по дате",
+      hoy: "Сегодня",
+      ayer: "Вчера",
+      fecha: "Дата",
+      formatoFecha: "ДД/ММ/ГГГГ"
+    },
+
+    carga: {
+      cargandoHistorial: "Загрузка истории..."
+    },
+
+    vacio: {
+      sinResultados: "Нет результатов",
+      sinMovimientosConFiltros: "Нет выполненных перемещений с этими фильтрами.",
+      sinMovimientosTodavia: "Пока нет выполненных перемещений."
+    },
+
+    errores: {
+      actualizarServidorTareas: "Необходимо обновить сервер, чтобы использовать функцию задач перемещения.",
+      noCargarTareas: "Не удалось загрузить задачи.",
+      noCargarHistorialTitulo: "Не удалось загрузить историю",
+      noCargarHistorial: "Не удалось загрузить историю перемещений.",
+      historialNoDisponible: "История недоступна",
+      actualizarServidorHistorial: "Необходимо обновить сервер, чтобы использовать историю задач перемещения."
+    }
+  },
+  tareasMovimientosDetalle: {
+    tabs: {
+      gestacion: "Супоросность",
+      maternidad: "Маточник"
+    },
+    modalRealizar: {
+      confirmarTitulo: "Выполнить операцию",
+      confirmarMensaje: "Вы уверены, что хотите выполнить {{total}} выбранных задач?",
+    },
+
+    acciones: {
+      filtros: "Фильтры",
+      ordenar: "Сортировать",
+      marcarRealizado: "Отметить как выполненное",
+      marcarSeleccionadas: "Отметить ({{total}})",
+      marcando: "Отмечается...",
+      aceptar: "Принять",
+      cancelar: "Отмена",
+      confirmar: "Подтвердить",
+      validando: "Проверка...",
+      realizar: "Выполнить",
+    },
+
+    orden: {
+      corralAscendente: "Загон по возрастанию",
+      corralDescendente: "Загон по убыванию"
+    },
+
+    operaciones: {
+      entrada: "Вход",
+      salida: "Выход",
+      trasladoEntrada: "Вход при перемещении",
+      trasladoSalida: "Выход при перемещении"
+    },
+
+    tarjetas: {
+      idAnimal: "ID животного",
+      sinCrotal: "Без ушной метки",
+      corralDestino: "Целевой загон",
+      corralOrigen: "Исходный загон",
+      fecha: "Дата"
+    },
+
+    estados: {
+      cargandoTareas: "Загрузка задач...",
+      noCargarTareasTitulo: "Не удалось загрузить задачи",
+      pulsaReintentar: "Нажмите, чтобы повторить",
+      sinTareasConFiltros: "Нет задач с этими фильтрами",
+      sinTareasPendientes: "Нет ожидающих задач",
+      cambiaFiltros: "Попробуйте изменить применённые фильтры.",
+      sinMovimientosPendientes: "Ожидающие перемещения не найдены."
+    },
+
+    modalResultado: {
+      tareasRealizadasTitulo: "Задачи выполнены",
+      tareasRealizadasMensaje: "Выбранные задачи отмечены как выполненные.",
+      tareaRealizadaTitulo: "Задача выполнена",
+      tareaRealizadaMensaje: "Вход в маточник отмечен как выполненный.",
+      errorTitulo: "Ошибка"
+    },
+
+    modalCorral: {
+      titulo: "Подтвердить загон",
+      mensaje: "Проверьте целевой загон для входа в маточник.",
+      labelCorralDestino: "Целевой загон",
+      placeholderCorral: "Введите загон"
+    },
+
+    errores: {
+      noCargarTareas: "Не удалось загрузить задачи.",
+      entradaMaternidadTitulo: "Вход в маточник",
+      soloUnaEntradaMaternidad: "Можно отметить только один вход в маточник за раз.",
+      soloUnaEntradaMaternidadCadaVez: "Можно отметить только один вход в маточник каждый раз.",
+      noMarcarTareas: "Не удалось отметить задачи как выполненные.",
+      corralMaximo9: "Введите действительный загон, максимум 9 цифр.",
+      corralNoExiste: "Загон не существует.",
+      corralOcupado: "Загон занят.",
+      noValidarCorral: "Не удалось проверить загон.",
+      noValidarCorralMaternidad: "Не удалось проверить загон маточника."
+    }
+  },
+  filtrosTareasMovimientos: {
+    cabecera: {
+      titulo: "Фильтры",
+      subtituloTareasDe: "Задачи: {{seccion}}",
+      limpiar: "Очистить"
+    },
+
+    secciones: {
+      gestacion: "Супоросность",
+      maternidad: "Маточник"
+    },
+
+    bloques: {
+      tipoMovimiento: "Тип перемещения",
+      fecha: "Дата",
+      corral: "Загон",
+      idAnimal: "ID животного"
+    },
+
+    opciones: {
+      todos: "Все",
+      entrada: "Вход",
+      salida: "Выход",
+      todasLasFechas: "Все даты",
+      hoy: "Сегодня",
+      manana: "Завтра",
+      fecha: "Дата",
+      todosLosCorrales: "Все загоны",
+      porCorral: "По загону",
+      todosLosAnimales: "Все животные",
+      porId: "По ID"
+    },
+
+    placeholders: {
+      dia: "ДД",
+      mes: "ММ",
+      anio: "ГГ/ГГГГ",
+      introduceCorral: "Введите загон",
+      introduceIdAnimal: "Введите ID животного"
+    },
+
+    validaciones: {
+      fechaCompleta: "Введите день, месяц и год.",
+      diaDosCifras: "День должен содержать 2 цифры.",
+      mesDosCifras: "Месяц должен содержать 2 цифры.",
+      anioDosOCuatroCifras: "Год должен содержать 2 или 4 цифры.",
+      diaRango: "День должен быть от 01 до 31.",
+      mesRango: "Месяц должен быть от 01 до 12.",
+      fechaNoExiste: "Дата не существует.",
+      introduceCorral: "Введите номер загона.",
+      introduceIdAnimal: "Введите ID животного."
+    },
+
+    botones: {
+      cancelar: "Отмена",
+      aceptar: "Принять"
+    }
+  },
+  filtrosHistorialMovimientos: {
+    cabecera: {
+      titulo: "Фильтры",
+      subtitulo: "История перемещений",
+      limpiar: "Очистить"
+    },
+
+    bloques: {
+      tipoMovimiento: "Тип перемещения",
+      fecha: "Дата",
+      corral: "Загон",
+      idAnimal: "ID животного",
+      seccion: "Раздел",
+    },
+
+    opciones: {
+      todos: "Все",
+      entrada: "Вход",
+      salida: "Выход",
+      todasLasFechas: "Все даты",
+      hoy: "Сегодня",
+      manana: "Завтра",
+      fecha: "Дата",
+      todosLosCorrales: "Все загоны",
+      porCorral: "По загону",
+      todosLosAnimales: "Все животные",
+      porId: "По ID"
+    },
+
+    placeholders: {
+      dia: "ДД",
+      mes: "ММ",
+      anio: "ГГ/ГГГГ",
+      introduceCorral: "Введите загон",
+      introduceIdAnimal: "Введите ID животного"
+    },
+
+    validaciones: {
+      fechaCompleta: "Введите день, месяц и год.",
+      diaDosCifras: "День должен содержать 2 цифры.",
+      mesDosCifras: "Месяц должен содержать 2 цифры.",
+      anioDosOCuatroCifras: "Год должен содержать 2 или 4 цифры.",
+      diaRango: "День должен быть от 01 до 31.",
+      mesRango: "Месяц должен быть от 01 до 12.",
+      fechaNoExiste: "Дата не существует.",
+      introduceCorral: "Введите номер загона.",
+      introduceIdAnimal: "Введите ID животного."
+    },
+
+    botones: {
+      cancelar: "Отмена",
+      aceptar: "Принять"
+    }
+  },
+  modalSalidaPendiente: {
+    titulo: "Ожидающий выход",
+    mensaje: "У этого животного есть ожидающая задача выхода. Хотите сначала выполнить выход, а затем выполнить выбранный вход?",
+    animal: "Животное",
+    botonConfirmar: "Выполнить операцию",
+    trasladoEntradaTitulo: "Перемещение на вход",
+    soloUnTrasladoEntrada: "Можно выбрать только одно перемещение на вход за раз.",
   }
-},
-tareasMovimientosDetalle: {
-  tabs: {
-    gestacion: "Супоросность",
-    maternidad: "Маточник"
-  },
-  modalRealizar: {
-    confirmarTitulo: "Выполнить операцию",
-    confirmarMensaje: "Вы уверены, что хотите выполнить {{total}} выбранных задач?",
-},
-
-  acciones: {
-    filtros: "Фильтры",
-    ordenar: "Сортировать",
-    marcarRealizado: "Отметить как выполненное",
-    marcarSeleccionadas: "Отметить ({{total}})",
-    marcando: "Отмечается...",
-    aceptar: "Принять",
-    cancelar: "Отмена",
-    confirmar: "Подтвердить",
-    validando: "Проверка...",
-    realizar: "Выполнить",
-  },
-
-  orden: {
-    corralAscendente: "Загон по возрастанию",
-    corralDescendente: "Загон по убыванию"
-  },
-
-  operaciones: {
-    entrada: "Вход",
-    salida: "Выход",
-    trasladoEntrada: "Вход при перемещении",
-    trasladoSalida: "Выход при перемещении"
-  },
-
-  tarjetas: {
-    idAnimal: "ID животного",
-    sinCrotal: "Без ушной метки",
-    corralDestino: "Целевой загон",
-    corralOrigen: "Исходный загон",
-    fecha: "Дата"
-  },
-
-  estados: {
-    cargandoTareas: "Загрузка задач...",
-    noCargarTareasTitulo: "Не удалось загрузить задачи",
-    pulsaReintentar: "Нажмите, чтобы повторить",
-    sinTareasConFiltros: "Нет задач с этими фильтрами",
-    sinTareasPendientes: "Нет ожидающих задач",
-    cambiaFiltros: "Попробуйте изменить применённые фильтры.",
-    sinMovimientosPendientes: "Ожидающие перемещения не найдены."
-  },
-
-  modalResultado: {
-    tareasRealizadasTitulo: "Задачи выполнены",
-    tareasRealizadasMensaje: "Выбранные задачи отмечены как выполненные.",
-    tareaRealizadaTitulo: "Задача выполнена",
-    tareaRealizadaMensaje: "Вход в маточник отмечен как выполненный.",
-    errorTitulo: "Ошибка"
-  },
-
-  modalCorral: {
-    titulo: "Подтвердить загон",
-    mensaje: "Проверьте целевой загон для входа в маточник.",
-    labelCorralDestino: "Целевой загон",
-    placeholderCorral: "Введите загон"
-  },
-
-  errores: {
-    noCargarTareas: "Не удалось загрузить задачи.",
-    entradaMaternidadTitulo: "Вход в маточник",
-    soloUnaEntradaMaternidad: "Можно отметить только один вход в маточник за раз.",
-    soloUnaEntradaMaternidadCadaVez: "Можно отметить только один вход в маточник каждый раз.",
-    noMarcarTareas: "Не удалось отметить задачи как выполненные.",
-    corralMaximo9: "Введите действительный загон, максимум 9 цифр.",
-    corralNoExiste: "Загон не существует.",
-    corralOcupado: "Загон занят.",
-    noValidarCorral: "Не удалось проверить загон.",
-    noValidarCorralMaternidad: "Не удалось проверить загон маточника."
-  }
-},
-filtrosTareasMovimientos: {
-  cabecera: {
-    titulo: "Фильтры",
-    subtituloTareasDe: "Задачи: {{seccion}}",
-    limpiar: "Очистить"
-  },
-
-  secciones: {
-    gestacion: "Супоросность",
-    maternidad: "Маточник"
-  },
-
-  bloques: {
-    tipoMovimiento: "Тип перемещения",
-    fecha: "Дата",
-    corral: "Загон",
-    idAnimal: "ID животного"
-  },
-
-  opciones: {
-    todos: "Все",
-    entrada: "Вход",
-    salida: "Выход",
-    todasLasFechas: "Все даты",
-    hoy: "Сегодня",
-    manana: "Завтра",
-    fecha: "Дата",
-    todosLosCorrales: "Все загоны",
-    porCorral: "По загону",
-    todosLosAnimales: "Все животные",
-    porId: "По ID"
-  },
-
-  placeholders: {
-    dia: "ДД",
-    mes: "ММ",
-    anio: "ГГ/ГГГГ",
-    introduceCorral: "Введите загон",
-    introduceIdAnimal: "Введите ID животного"
-  },
-
-  validaciones: {
-    fechaCompleta: "Введите день, месяц и год.",
-    diaDosCifras: "День должен содержать 2 цифры.",
-    mesDosCifras: "Месяц должен содержать 2 цифры.",
-    anioDosOCuatroCifras: "Год должен содержать 2 или 4 цифры.",
-    diaRango: "День должен быть от 01 до 31.",
-    mesRango: "Месяц должен быть от 01 до 12.",
-    fechaNoExiste: "Дата не существует.",
-    introduceCorral: "Введите номер загона.",
-    introduceIdAnimal: "Введите ID животного."
-  },
-
-  botones: {
-    cancelar: "Отмена",
-    aceptar: "Принять"
-  }
-},
-filtrosHistorialMovimientos: {
-  cabecera: {
-    titulo: "Фильтры",
-    subtitulo: "История перемещений",
-    limpiar: "Очистить"
-  },
-
-  bloques: {
-    tipoMovimiento: "Тип перемещения",
-    fecha: "Дата",
-    corral: "Загон",
-    idAnimal: "ID животного",
-    seccion: "Раздел",
-  },
-
-  opciones: {
-    todos: "Все",
-    entrada: "Вход",
-    salida: "Выход",
-    todasLasFechas: "Все даты",
-    hoy: "Сегодня",
-    manana: "Завтра",
-    fecha: "Дата",
-    todosLosCorrales: "Все загоны",
-    porCorral: "По загону",
-    todosLosAnimales: "Все животные",
-    porId: "По ID"
-  },
-
-  placeholders: {
-    dia: "ДД",
-    mes: "ММ",
-    anio: "ГГ/ГГГГ",
-    introduceCorral: "Введите загон",
-    introduceIdAnimal: "Введите ID животного"
-  },
-
-  validaciones: {
-    fechaCompleta: "Введите день, месяц и год.",
-    diaDosCifras: "День должен содержать 2 цифры.",
-    mesDosCifras: "Месяц должен содержать 2 цифры.",
-    anioDosOCuatroCifras: "Год должен содержать 2 или 4 цифры.",
-    diaRango: "День должен быть от 01 до 31.",
-    mesRango: "Месяц должен быть от 01 до 12.",
-    fechaNoExiste: "Дата не существует.",
-    introduceCorral: "Введите номер загона.",
-    introduceIdAnimal: "Введите ID животного."
-  },
-
-  botones: {
-    cancelar: "Отмена",
-    aceptar: "Принять"
-  }
-},
-modalSalidaPendiente: {
-  titulo: "Ожидающий выход",
-  mensaje: "У этого животного есть ожидающая задача выхода. Хотите сначала выполнить выход, а затем выполнить выбранный вход?",
-  animal: "Животное",
-  botonConfirmar: "Выполнить операцию",
-  trasladoEntradaTitulo: "Перемещение на вход",
-soloUnTrasladoEntrada: "Можно выбрать только одно перемещение на вход за раз.",
-}
 };
