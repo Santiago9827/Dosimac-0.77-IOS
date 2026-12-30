@@ -32,14 +32,75 @@ import {
 } from '../../stores/apiApp';
 import { mapearMaternidadADetalleAnimal } from '../../stores/mapearMaternidadADetalleAnimal';
 
-const FONDO = '#F6F8FC';
+// ─── Paleta verde azulado (igual que Android) ─────
+// (MORADO y AZUL mantienen el nombre para no tocar el resto del código)
+const FONDO = '#0E7C86';
 const BLANCO = '#FFFFFF';
-const BORDE = '#E2E8F0';
-const TEXTO = '#0F172A';
-const SECUNDARIO = '#64748B';
-const VERDE = '#22C55E';
-const MORADO = '#4C1D95';
-const AZUL = '#2563EB';
+const BORDE = '#E3EAEC';
+const TEXTO = '#0F2F33';
+const SECUNDARIO = '#6B7280';
+const VERDE = '#22A06B';
+const MORADO = '#0E7C86'; // antes morado → verde azulado principal
+const AZUL = '#0A5F67'; // antes azul (marcado como visto) → verde azulado oscuro
+const TEAL_SOFT = '#E6F3F4';
+const TEAL_BORDER = '#C4E2E5';
+
+/*
+ * Fondo degradado sin librerías: franjas finas solapadas,
+ * de verde azulado oscuro arriba a verde agua suave abajo.
+ */
+const GRADIENT_STOPS: [number, string][] = [
+    [0, '#0A5F67'],
+    [0.35, '#0E7C86'],
+    [0.7, '#4FA6AD'],
+    [1, '#8CC7CC'],
+];
+
+const hexToRgb = (hex: string) => {
+    const h = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+
+const colorAt = (p: number) => {
+    for (let i = 0; i < GRADIENT_STOPS.length - 1; i++) {
+        const [p1, c1] = GRADIENT_STOPS[i];
+        const [p2, c2] = GRADIENT_STOPS[i + 1];
+        if (p >= p1 && p <= p2) {
+            const k = (p - p1) / (p2 - p1);
+            const a = hexToRgb(c1);
+            const b = hexToRgb(c2);
+            const rgb = a.map((v, j) => Math.round(v + (b[j] - v) * k));
+            return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+        }
+    }
+    return GRADIENT_STOPS[GRADIENT_STOPS.length - 1][1];
+};
+
+const GRADIENT_STEPS = 140;
+const STRIP = 100 / GRADIENT_STEPS;
+const GRADIENT_STRIPS = Array.from({ length: GRADIENT_STEPS }, (_, i) => ({
+    color: colorAt(i / (GRADIENT_STEPS - 1)),
+    top: `${i * STRIP}%`,
+    height: `${STRIP * 2}%`,
+}));
+
+const GradientBackground = () => (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {GRADIENT_STRIPS.map((g, i) => (
+            <View
+                key={i}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    top: g.top as any,
+                    height: g.height as any,
+                    backgroundColor: g.color,
+                }}
+            />
+        ))}
+    </View>
+);
 
 type AnimalNoAlimentado = {
     animal?: {
@@ -765,9 +826,11 @@ export const NoAlimentadosMaternidadScreen = () => {
     if (cargando) {
         return (
             <View style={styles.pantallaCarga}>
+                <GradientBackground />
+
                 <ActivityIndicator
                     size="large"
-                    color={MORADO}
+                    color={BLANCO}
                 />
 
                 <Text style={styles.textoCarga}>
@@ -779,6 +842,9 @@ export const NoAlimentadosMaternidadScreen = () => {
 
     return (
         <View style={styles.pantalla}>
+            {/* Fondo degradado como en Android */}
+            <GradientBackground />
+
             <View style={styles.tarjetaCabecera}>
                 <Text style={styles.titulo}>
                     {t('noAlimentadosMaternidad.title')}
@@ -926,7 +992,7 @@ export const NoAlimentadosMaternidadScreen = () => {
                     <RefreshControl
                         refreshing={refrescando}
                         onRefresh={refrescar}
-                        tintColor={MORADO}
+                        tintColor={BLANCO}
                     />
                 }
                 initialNumToRender={8}
@@ -1275,7 +1341,7 @@ const styles = StyleSheet.create({
     },
 
     textoCarga: {
-        color: SECUNDARIO,
+        color: BLANCO,
         fontSize: 14,
         fontWeight: '800',
         marginTop: 10,
@@ -1297,7 +1363,7 @@ const styles = StyleSheet.create({
     titulo: {
         color: TEXTO,
         fontSize: 27,
-        fontWeight: '900',
+        fontWeight: '800',
         textAlign: 'center',
     },
 
@@ -1305,9 +1371,9 @@ const styles = StyleSheet.create({
         alignSelf: 'center',
         minWidth: 260,
         maxWidth: '100%',
-        backgroundColor: '#F5F3FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         borderRadius: 18,
         paddingHorizontal: 14,
         paddingVertical: 10,
@@ -1320,13 +1386,13 @@ const styles = StyleSheet.create({
     etiquetaTotal: {
         color: SECUNDARIO,
         fontSize: 13,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     valorTotal: {
         color: MORADO,
         fontSize: 20,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     filaBotonesCabecera: {
@@ -1351,16 +1417,16 @@ const styles = StyleSheet.create({
     textoContador: {
         color: SECUNDARIO,
         fontSize: 13,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     botonCabecera: {
         flex: 1,
         height: 42,
         borderRadius: 14,
-        backgroundColor: '#EEF2FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -1368,14 +1434,14 @@ const styles = StyleSheet.create({
     },
 
     botonCabeceraAzul: {
-        backgroundColor: '#EFF6FF',
-        borderColor: '#BFDBFE',
+        backgroundColor: TEAL_SOFT,
+        borderColor: TEAL_BORDER,
     },
 
     textoBotonCabecera: {
         color: MORADO,
         fontSize: 12,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     textoBotonAzul: {
@@ -1386,9 +1452,9 @@ const styles = StyleSheet.create({
         minWidth: 58,
         height: 42,
         borderRadius: 14,
-        backgroundColor: '#EFF6FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#BFDBFE',
+        borderColor: TEAL_BORDER,
         paddingHorizontal: 9,
         flexDirection: 'row',
         alignItems: 'center',
@@ -1404,7 +1470,7 @@ const styles = StyleSheet.create({
     textoLimpiar: {
         color: AZUL,
         fontSize: 14,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     textoDesactivado: {
@@ -1458,7 +1524,7 @@ const styles = StyleSheet.create({
         width: 38,
         height: 38,
         borderRadius: 14,
-        backgroundColor: '#F5F3FF',
+        backgroundColor: TEAL_SOFT,
         alignItems: 'center',
         justifyContent: 'center',
     },
@@ -1471,14 +1537,14 @@ const styles = StyleSheet.create({
     etiquetaIdentificacion: {
         color: SECUNDARIO,
         fontSize: 11,
-        fontWeight: '900',
+        fontWeight: '800',
         letterSpacing: 0.5,
     },
 
     valorIdentificacion: {
         color: TEXTO,
         fontSize: 18,
-        fontWeight: '900',
+        fontWeight: '800',
         marginTop: 1,
     },
 
@@ -1496,18 +1562,18 @@ const styles = StyleSheet.create({
     },
 
     chipCorral: {
-        backgroundColor: '#EDE9FE',
+        backgroundColor: TEAL_SOFT,
         borderRadius: 999,
         paddingHorizontal: 13,
         paddingVertical: 8,
         borderWidth: 1,
-        borderColor: '#C4B5FD',
+        borderColor: TEAL_BORDER,
     },
 
     textoChipCorral: {
         color: MORADO,
         fontSize: 14,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     botonVisto: {
@@ -1532,8 +1598,8 @@ const styles = StyleSheet.create({
     },
 
     cajaConsumo: {
-        backgroundColor: '#EFF6FF',
-        borderColor: '#BFDBFE',
+        backgroundColor: TEAL_SOFT,
+        borderColor: TEAL_BORDER,
     },
 
     cajaDias: {
@@ -1563,7 +1629,7 @@ const styles = StyleSheet.create({
     valorInformacion: {
         color: TEXTO,
         fontSize: 16,
-        fontWeight: '900',
+        fontWeight: '800',
         marginTop: 5,
     },
 
@@ -1604,7 +1670,7 @@ const styles = StyleSheet.create({
     textoProgreso: {
         color: TEXTO,
         fontSize: 14,
-        fontWeight: '900',
+        fontWeight: '800',
         textAlign: 'center',
     },
 
@@ -1621,7 +1687,7 @@ const styles = StyleSheet.create({
     tituloVacio: {
         color: TEXTO,
         fontSize: 18,
-        fontWeight: '900',
+        fontWeight: '800',
         marginTop: 8,
     },
 
@@ -1660,7 +1726,7 @@ const styles = StyleSheet.create({
     tituloMenu: {
         color: SECUNDARIO,
         fontSize: 13,
-        fontWeight: '900',
+        fontWeight: '800',
         marginBottom: 8,
     },
 
@@ -1679,7 +1745,7 @@ const styles = StyleSheet.create({
     textoOpcion: {
         color: TEXTO,
         fontSize: 15,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     textoActivo: {
@@ -1706,9 +1772,9 @@ const styles = StyleSheet.create({
     botonDireccion: {
         minHeight: 44,
         borderRadius: 14,
-        backgroundColor: '#EEF2FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -1718,7 +1784,7 @@ const styles = StyleSheet.create({
     textoDireccion: {
         color: MORADO,
         fontSize: 14,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     fondoModalConfirmacion: {
@@ -1760,7 +1826,7 @@ const styles = StyleSheet.create({
     tituloModalConfirmacion: {
         color: TEXTO,
         fontSize: 21,
-        fontWeight: '900',
+        fontWeight: '800',
         textAlign: 'center',
     },
 
@@ -1794,7 +1860,7 @@ const styles = StyleSheet.create({
     textoCancelar: {
         color: SECUNDARIO,
         fontSize: 15,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 
     botonAceptar: {
@@ -1809,7 +1875,7 @@ const styles = StyleSheet.create({
     textoAceptar: {
         color: BLANCO,
         fontSize: 15,
-        fontWeight: '900',
+        fontWeight: '800',
     },
     accionesTarjeta: {
         marginTop: 12,
@@ -1821,9 +1887,9 @@ const styles = StyleSheet.create({
         flex: 1,
         height: 44,
         borderRadius: 15,
-        backgroundColor: '#F5F3FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         paddingHorizontal: 16,
         flexDirection: 'row',
         alignItems: 'center',
@@ -1834,6 +1900,6 @@ const styles = StyleSheet.create({
     textoBotonVerEstado: {
         color: MORADO,
         fontSize: 14,
-        fontWeight: '900',
+        fontWeight: '800',
     },
 });

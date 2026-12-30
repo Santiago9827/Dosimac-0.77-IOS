@@ -29,7 +29,100 @@ import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 // }
 
 
+// ─── Paleta de colores ──────────────────────────────────────
 
+const PRIMARY = '#0E7C86';
+const WARM = '#E8930C';
+
+// Mezcla un color con blanco para obtener un fondo opaco
+const tintOpaco = (hex: string, amount: number) => {
+  const clean = String(hex ?? '').replace('#', '');
+
+  if (clean.length !== 6) return '#FFFFFF';
+
+  const mix = (i: number) => {
+    const c = parseInt(clean.slice(i, i + 2), 16);
+
+    return Math.round(255 - (255 - c) * amount)
+      .toString(16)
+      .padStart(2, '0');
+  };
+
+  return `#${mix(0)}${mix(2)}${mix(4)}`;
+};
+
+// ─── Fondo degradado ───────────────────────────────────────
+
+const GRADIENT_STOPS: [number, string][] = [
+  [0, '#0A5F67'],
+  [0.32, '#0E7C86'],
+  [0.58, '#86C4C9'],
+  [0.82, '#E2F0F1'],
+  [1, '#F3F7F8'],
+];
+
+const hexToRgb = (hex: string) => {
+  const h = hex.replace('#', '');
+
+  return [0, 2, 4].map((i) =>
+    parseInt(h.slice(i, i + 2), 16)
+  );
+};
+
+const colorAt = (p: number) => {
+  for (let i = 0; i < GRADIENT_STOPS.length - 1; i++) {
+    const [p1, c1] = GRADIENT_STOPS[i];
+    const [p2, c2] = GRADIENT_STOPS[i + 1];
+
+    if (p >= p1 && p <= p2) {
+      const k = (p - p1) / (p2 - p1);
+
+      const a = hexToRgb(c1);
+      const b = hexToRgb(c2);
+
+      const rgb = a.map((v, j) =>
+        Math.round(v + (b[j] - v) * k)
+      );
+
+      return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    }
+  }
+
+  return GRADIENT_STOPS[GRADIENT_STOPS.length - 1][1];
+};
+
+const GRADIENT_STEPS = 140;
+const STRIP = 100 / GRADIENT_STEPS;
+
+const GRADIENT_STRIPS = Array.from(
+  { length: GRADIENT_STEPS },
+  (_, i) => ({
+    color: colorAt(i / (GRADIENT_STEPS - 1)),
+    top: `${i * STRIP}%`,
+    height: `${STRIP * 2}%`,
+  })
+);
+
+const GradientBackground = () => (
+  <View
+    pointerEvents="none"
+    style={StyleSheet.absoluteFill}
+  >
+    {GRADIENT_STRIPS.map((s, i) => (
+      <View
+        key={i}
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: s.top as `${number}%`,
+          height: s.height as `${number}%`,
+          backgroundColor: s.color,
+        }}
+      />
+    ))}
+  </View>
+);
 
 export const FarmListScreen = ({ navigation, route }) => {
 
@@ -337,47 +430,198 @@ export const FarmListScreen = ({ navigation, route }) => {
   };
 
   const handleRender2 = (item: farmFacility) => {
+    const seleccionada = value === item.id.toString();
+
+    const ubicacion = [item.location, item.province]
+      .map((v) => String(v ?? '').trim())
+      .filter(Boolean)
+      .join(' · ');
+
     return (
+      <Pressable
+        onPress={() =>
+          navigation.navigate('Farm detalils', {
+            id: item.id,
+            isNewFarm: false,
+            SetectedValue: Number(value),
+          })
+        }
+        style={({ pressed }) => [
+          styles.farmCard,
 
+          seleccionada && {
+            borderColor: PRIMARY,
+            backgroundColor: tintOpaco(PRIMARY, 0.05),
+          },
 
-      <List.Item
-        style={{ paddingHorizontal: 10 }}
-        titleStyle={{ fontSize: 16, fontWeight: '600', textAlign: 'left', color: '#0a0a0a' }}
-        descriptionStyle={{ fontSize: 16, fontWeight: '100', textAlign: 'left', color: '#940909', paddingTop: 5 }}
-        title={item.name.toUpperCase()}
-        description={`${item.location}    ${item.province}`}
-        left={props => (
-          <View style={[props.style, { width: 40, alignItems: 'center', justifyContent: 'center' }]}>
-            <Ionicons
-              name="home-outline"
-              size={24}
-              color={props.color ?? '#6b7280'}
-            />
+          pressed && styles.farmCardPressed,
+        ]}
+      >
+        {/* Icono de instalación */}
+        <View
+          style={[
+            styles.farmIconBadge,
+            {
+              backgroundColor: seleccionada
+                ? PRIMARY
+                : tintOpaco(PRIMARY, 0.12),
+            },
+          ]}
+        >
+          <Ionicons
+            name="business-outline"
+            size={22}
+            color={seleccionada ? '#FFFFFF' : PRIMARY}
+          />
+        </View>
+
+        {/* Información de la instalación */}
+        <View style={styles.farmInfo}>
+          <View style={styles.farmTitleRow}>
+            <Text
+              style={styles.farmName}
+              numberOfLines={1}
+            >
+              {item.name}
+            </Text>
+
+            {seleccionada && (
+              <View style={styles.activePill}>
+                <View style={styles.activeDot} />
+
+                <Text style={styles.activePillText}>
+                  {t('common:Activa', {
+                    defaultValue: 'Activa',
+                  })}
+                </Text>
+              </View>
+            )}
           </View>
-        )}
-        right={() => (
-          <View style={styles.radioContainer}>
-            <RadioButton.Android
-              value={item.id.toString()}
-              status={value === item.id.toString() ? 'checked' : 'unchecked'}
-              onPress={() => seleccionarInstalacion(item)}
-              color="#0F766E"
-              uncheckedColor="#4B5563"
-            />
+
+          {!!ubicacion && (
+            <View style={styles.farmLocationRow}>
+              <Ionicons
+                name="location-outline"
+                size={14}
+                color={WARM}
+              />
+
+              <Text
+                style={styles.farmLocation}
+                numberOfLines={1}
+              >
+                {ubicacion}
+              </Text>
+            </View>
+          )}
+        </View>
+
+        {/* Selector de instalación */}
+        <Pressable
+          hitSlop={12}
+          accessibilityRole="radio"
+          accessibilityState={{
+            checked: seleccionada,
+          }}
+          accessibilityLabel={item.name}
+          onPress={(event) => {
+            event.stopPropagation();
+            seleccionarInstalacion(item);
+          }}
+          style={styles.radioTouch}
+        >
+          <View
+            style={[
+              styles.radioOuter,
+              {
+                borderColor: seleccionada
+                  ? PRIMARY
+                  : '#C3CAD6',
+              },
+            ]}
+          >
+            {seleccionada && (
+              <View
+                style={[
+                  styles.radioInner,
+                  {
+                    backgroundColor: PRIMARY,
+                  },
+                ]}
+              />
+            )}
           </View>
-        )} onPress={() => navigation.navigate('Farm detalils', { id: item.id, isNewFarm: false, SetectedValue: Number(value) })}
-      />
+        </Pressable>
+      </Pressable>
     );
   };
-
   const renderEmptyList = () => {
     return (
       <View style={styles.nodataContainer}>
-        <Text style={styles.nodata}>{t('common:Nodata')}</Text>
+        <View style={styles.nodataIcon}>
+          <Ionicons
+            name="business-outline"
+            size={34}
+            color={PRIMARY}
+          />
+        </View>
+
+        <Text style={styles.nodata}>
+          {t('common:Nodata')}
+        </Text>
+
+        <View style={styles.nodataActions}>
+          {/* Añadir instalación */}
+          <Pressable
+            style={({ pressed }) => [
+              styles.nodataButton,
+              pressed && styles.farmCardPressed,
+            ]}
+            onPress={() =>
+              navigation.navigate('Farm detalils', {
+                id: 0,
+                isNewFarm: true,
+                SetectedValue: 0,
+              })
+            }
+          >
+            <Ionicons
+              name="add"
+              size={18}
+              color={PRIMARY}
+            />
+
+            <Text style={styles.nodataButtonText}>
+              {t('common:Anadir', {
+                defaultValue: 'Añadir',
+              })}
+            </Text>
+          </Pressable>
+
+          {/* Escanear código QR */}
+          <Pressable
+            style={({ pressed }) => [
+              styles.nodataButtonOutline,
+              pressed && styles.farmCardPressed,
+            ]}
+            onPress={abrirScannerQR}
+          >
+            <Ionicons
+              name="scan-outline"
+              size={18}
+              color="#FFFFFF"
+            />
+
+            <Text style={styles.nodataButtonOutlineText}>
+              {t('common:EscanearQR', {
+                defaultValue: 'Escanear QR',
+              })}
+            </Text>
+          </Pressable>
+        </View>
       </View>
     );
-  }
-
+  };
   const normalizarCampoQR = (valor: any) => {
     if (valor === null || valor === undefined) {
       return '';
@@ -502,169 +746,219 @@ export const FarmListScreen = ({ navigation, route }) => {
   };
 
   return (
+    <View style={styles.screen}>
+      {/* Fondo degradado fijo */}
+      <GradientBackground />
 
-
-    <ScrollView>
-
-      <Appbar.Header elevated>
-
-        <Appbar.BackAction onPress={goToHome} />
-        <Appbar.Content title={t('common:Lista_instalaciones')} />
-        <Appbar.Action
-          accessibilityLabel={t('qr.escanearQrInstalacion')}
-          icon={({ size, color }) => (
-            <Ionicons
-              name="scan-outline"
-              size={size}
-              color={color}
-            />
-          )}
-          onPress={abrirScannerQR}
-        />
-        <Appbar.Action icon="add" onPress={() => { navigation.navigate("Farm detalils", { id: 0, isNewFarm: true, SetectedValue: 0 }) }} />
-        {/* <Appbar.Action icon="add" onPress={() => {UseSetFirstElement(!setFirstElment)}} /> */}
-      </Appbar.Header>
-
-
-      {/* <FlatList
-
-            data={itemLista}
-            renderItem={({item})=>handleRender2(item)}
-            keyExtractor={(item)=>item.id.toString()}
-            // extraData={renderFlag}
-         /> */}
-
-
-      <RadioButton.Group
-        value={value}
-        onValueChange={(nuevoValor) => {
-          const instalacionSeleccionada = farms.find(
-            (farm) => String(farm.id) === String(nuevoValor)
-          );
-
-          if (instalacionSeleccionada) {
-            seleccionarInstalacion(instalacionSeleccionada);
-          }
-        }}
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.screenContent}
+        showsVerticalScrollIndicator={false}
+        contentInsetAdjustmentBehavior="never"
       >
-        {loading ? null : farms.length === 0 ? (
-          renderEmptyList()
-        ) : (
-          <View>
-            {farms.map(item => (
-              <View key={item.id}>
-                {handleRender2(item)}
-                <Divider style={{ height: 8, backgroundColor: 'lightgray' }} />
-              </View>
-            ))}
-          </View>
-        )}
-      </RadioButton.Group>
-      <Modal
-        visible={scannerVisible}
-        transparent={false}
-        animationType="slide"
-        onRequestClose={cerrarScannerQR}
-      >
-        <View style={styles.scannerContainer}>
-          <Appbar.Header elevated>
-            <Appbar.BackAction onPress={cerrarScannerQR} />
-            <Appbar.Content title={t('qr.escanearInstalacion')} />
-          </Appbar.Header>
+        {/* ─── Cabecera ──────────────────────────── */}
 
-          <View style={styles.scannerBody}>
-            <Camera
-              style={styles.scannerCamera}
-              cameraType={CameraType.Back}
-              scanBarcode={true}
-              showFrame={true}
-              laserColor="red"
-              frameColor="white"
-              onReadCode={procesarCodigoQR}
-            />
+        <Appbar.Header style={styles.appbar}>
+          <Appbar.BackAction
+            color="#FFFFFF"
+            onPress={goToHome}
+          />
 
-            <View style={styles.scannerInfoBox}>
+          <Appbar.Content
+            title={t('common:Lista_instalaciones')}
+            titleStyle={styles.appbarTitle}
+          />
+
+          <Appbar.Action
+            color="#FFFFFF"
+            accessibilityLabel={t('qr.escanearQrInstalacion')}
+            icon={({ size, color }) => (
               <Ionicons
-                name="qr-code-outline"
-                size={34}
+                name="scan-outline"
+                size={size}
+                color={color}
+              />
+            )}
+            onPress={abrirScannerQR}
+          />
+
+          <Appbar.Action
+            color="#FFFFFF"
+            icon="add"
+            onPress={() => {
+              navigation.navigate('Farm detalils', {
+                id: 0,
+                isNewFarm: true,
+                SetectedValue: 0,
+              });
+            }}
+          />
+        </Appbar.Header>
+
+        {/* ─── Lista de instalaciones ────────────── */}
+
+        <RadioButton.Group
+          value={value}
+          onValueChange={(nuevoValor) => {
+            const instalacionSeleccionada = farms.find(
+              (farm) =>
+                String(farm.id) === String(nuevoValor)
+            );
+
+            if (instalacionSeleccionada) {
+              seleccionarInstalacion(instalacionSeleccionada);
+            }
+          }}
+        >
+          {loading ? (
+            <View style={styles.loadingBox}>
+              <ActivityIndicator
+                size="large"
                 color="#FFFFFF"
               />
-
-              <Text style={styles.scannerInfoTitle}>
-                {t('escaneaCodigoQr')}
+            </View>
+          ) : farms.length === 0 ? (
+            renderEmptyList()
+          ) : (
+            <View style={styles.listContainer}>
+              {/* Contador de instalaciones */}
+              <Text style={styles.listHeader}>
+                {farms.length}{' '}
+                {farms.length === 1
+                  ? t('common:instalacion', {
+                    defaultValue: 'instalación',
+                  })
+                  : t('common:instalaciones', {
+                    defaultValue: 'instalaciones',
+                  })}
               </Text>
 
-              <Text style={styles.scannerInfoText}>
-                {t('colocaQrInstalacionCamara')}
-              </Text>
+              {farms.map((item) => (
+                <View key={item.id}>
+                  {handleRender2(item)}
+                </View>
+              ))}
+            </View>
+          )}
+        </RadioButton.Group>
+
+        {/* ─── Modal escáner QR: original de iOS ─── */}
+
+        <Modal
+          visible={scannerVisible}
+          transparent={false}
+          animationType="slide"
+          onRequestClose={cerrarScannerQR}
+        >
+          <View style={styles.scannerContainer}>
+            <Appbar.Header elevated>
+              <Appbar.BackAction
+                onPress={cerrarScannerQR}
+              />
+
+              <Appbar.Content
+                title={t('qr.escanearInstalacion')}
+              />
+            </Appbar.Header>
+
+            <View style={styles.scannerBody}>
+              <Camera
+                style={styles.scannerCamera}
+                cameraType={CameraType.Back}
+                scanBarcode={true}
+                showFrame={true}
+                laserColor="red"
+                frameColor="white"
+                onReadCode={procesarCodigoQR}
+              />
+
+              <View style={styles.scannerInfoBox}>
+                <Ionicons
+                  name="qr-code-outline"
+                  size={34}
+                  color="#FFFFFF"
+                />
+
+                <Text style={styles.scannerInfoTitle}>
+                  {t('escaneaCodigoQr')}
+                </Text>
+
+                <Text style={styles.scannerInfoText}>
+                  {t('colocaQrInstalacionCamara')}
+                </Text>
+              </View>
             </View>
           </View>
-        </View>
-      </Modal>
-      <Modal
-        visible={modalConexionVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={cerrarModalConexion}
-      >
-        <View style={styles.modalConexionOverlay}>
-          <View style={styles.modalConexionCard}>
-            <View
-              style={[
-                styles.modalConexionIconBox,
-                {
-                  backgroundColor:
-                    modalConexionTipo === 'success'
-                      ? '#DCFCE7'
-                      : modalConexionTipo === 'error'
-                        ? '#FEE2E2'
-                        : '#E0F2FE',
-                },
-              ]}
-            >
-              {modalConexionTipo === 'loading' ? (
-                <ActivityIndicator size="large" color="#0891B2" />
-              ) : (
-                <Ionicons
-                  name={
-                    modalConexionTipo === 'success'
-                      ? 'checkmark-circle-outline'
-                      : 'alert-circle-outline'
-                  }
-                  size={44}
-                  color={
-                    modalConexionTipo === 'success'
-                      ? '#16A34A'
-                      : '#DC2626'
-                  }
-                />
+        </Modal>
+
+        {/* ─── Modal de conexión ─────────────────── */}
+
+        <Modal
+          visible={modalConexionVisible}
+          transparent
+          animationType="fade"
+          onRequestClose={cerrarModalConexion}
+        >
+          <View style={styles.modalConexionOverlay}>
+            <View style={styles.modalConexionCard}>
+              <View
+                style={[
+                  styles.modalConexionIconBox,
+                  {
+                    backgroundColor:
+                      modalConexionTipo === 'success'
+                        ? '#DCFCE7'
+                        : modalConexionTipo === 'error'
+                          ? '#FEE2E2'
+                          : '#E0F2FE',
+                  },
+                ]}
+              >
+                {modalConexionTipo === 'loading' ? (
+                  <ActivityIndicator
+                    size="large"
+                    color="#0891B2"
+                  />
+                ) : (
+                  <Ionicons
+                    name={
+                      modalConexionTipo === 'success'
+                        ? 'checkmark-circle-outline'
+                        : 'alert-circle-outline'
+                    }
+                    size={44}
+                    color={
+                      modalConexionTipo === 'success'
+                        ? '#16A34A'
+                        : '#DC2626'
+                    }
+                  />
+                )}
+              </View>
+
+              <Text style={styles.modalConexionTitulo}>
+                {modalConexionTitulo}
+              </Text>
+
+              <Text style={styles.modalConexionTexto}>
+                {modalConexionTexto}
+              </Text>
+
+              {modalConexionTipo === 'error' && (
+                <Pressable
+                  style={styles.modalConexionBotonError}
+                  onPress={cerrarModalConexion}
+                >
+                  <Text style={styles.modalConexionBotonTexto}>
+                    {t('Aceptar')}
+                  </Text>
+                </Pressable>
               )}
             </View>
-
-            <Text style={styles.modalConexionTitulo}>
-              {modalConexionTitulo}
-            </Text>
-
-            <Text style={styles.modalConexionTexto}>
-              {modalConexionTexto}
-            </Text>
-
-            {modalConexionTipo === 'error' && (
-              <Pressable
-                style={styles.modalConexionBotonError}
-                onPress={cerrarModalConexion}
-              >
-                <Text style={styles.modalConexionBotonTexto}>
-                  {t('Aceptar')}
-                </Text>
-              </Pressable>
-            )}
           </View>
-        </View>
-      </Modal>
-
-    </ScrollView>
-
+        </Modal>
+      </ScrollView>
+    </View>
   );
 };
 
@@ -704,27 +998,258 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
 
   },
-  nodataContainer: {
-    // flex: 1, 
-    alignContent: 'center',
-    justifyContent: 'center',
 
-    alignItems: 'center',
-    marginTop: 30,
-    backgroundColor: 'lightgrey',
-    paddingHorizontal: 10,
-  },
-  nodata: {
-    color: 'red',
-    fontSize: 20,
-    padding: 30,
-  },
+
   radioContainer: {
     width: 52,
     height: 52,
     alignItems: 'center',
     justifyContent: 'center',
   },
+
+
+  // ─── Pantalla ─────────────────────────────────
+
+  screen: {
+    flex: 1,
+    backgroundColor: '#F3F7F8',
+  },
+
+  scroll: {
+    flex: 1,
+    backgroundColor: 'transparent',
+  },
+
+  screenContent: {
+    flexGrow: 1,
+    paddingBottom: 32,
+  },
+
+  // ─── Cabecera ─────────────────────────────────
+
+  appbar: {
+    backgroundColor: 'transparent',
+    elevation: 0,
+    shadowOpacity: 0,
+  },
+
+  appbarTitle: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+  },
+
+  loadingBox: {
+    paddingVertical: 60,
+    alignItems: 'center',
+  },
+
+  // ─── Lista de instalaciones ───────────────────
+
+  listContainer: {
+    paddingHorizontal: 16,
+    paddingTop: 18,
+  },
+
+  listHeader: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: 'rgba(255,255,255,0.85)',
+    textTransform: 'uppercase',
+    letterSpacing: 0.8,
+    marginBottom: 12,
+    marginLeft: 4,
+  },
+
+  // ─── Tarjetas ─────────────────────────────────
+
+  farmCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+
+    borderRadius: 18,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    marginBottom: 12,
+
+    borderWidth: 1.5,
+    borderColor: '#EDF0F5',
+
+    // Sombras nativas de iOS
+    shadowColor: '#243653',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+  },
+
+  farmCardPressed: {
+    transform: [{ scale: 0.985 }],
+    opacity: 0.95,
+  },
+
+  farmIconBadge: {
+    width: 46,
+    height: 46,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  farmInfo: {
+    flex: 1,
+    minWidth: 0,
+    marginLeft: 14,
+    marginRight: 4,
+  },
+
+  farmTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  farmName: {
+    fontSize: 17,
+    fontWeight: '700',
+    color: '#1F2D40',
+    flexShrink: 1,
+  },
+
+  // ─── Indicador instalación activa ─────────────
+
+  activePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E3F6EC',
+    borderRadius: 20,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginLeft: 8,
+    flexShrink: 0,
+  },
+
+  activeDot: {
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: '#2FB67C',
+    marginRight: 5,
+  },
+
+  activePillText: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#1F8A5B',
+  },
+
+  // ─── Ubicación ────────────────────────────────
+
+  farmLocationRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+
+  farmLocation: {
+    fontSize: 14,
+    color: '#8692A5',
+    marginLeft: 4,
+    flexShrink: 1,
+  },
+
+  // ─── Selector circular ───────────────────────
+
+  radioTouch: {
+    paddingLeft: 8,
+    paddingVertical: 4,
+  },
+
+  radioOuter: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+  },
+
+  radioInner: {
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+  },
+
+  // ─── Estado vacío ─────────────────────────────
+
+  nodataContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 60,
+    paddingHorizontal: 24,
+  },
+
+  nodataIcon: {
+    width: 76,
+    height: 76,
+    borderRadius: 24,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 18,
+  },
+
+  nodata: {
+    color: '#FFFFFF',
+    fontSize: 17,
+    fontWeight: '600',
+    textAlign: 'center',
+    marginBottom: 22,
+  },
+
+  nodataActions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 10,
+  },
+
+  nodataButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 11,
+    paddingHorizontal: 18,
+    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+  },
+
+  nodataButtonText: {
+    color: PRIMARY,
+    fontSize: 15,
+    fontWeight: '700',
+  },
+
+  nodataButtonOutline: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: '#FFFFFF',
+  },
+
+  nodataButtonOutlineText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '700',
+  },
+
+  // ─── Modal de conexión ────────────────────────
 
   modalConexionOverlay: {
     flex: 1,
@@ -785,6 +1310,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '900',
   },
+
+  // ─── Escáner QR ───────────────────────────────
+
   scannerContainer: {
     flex: 1,
     backgroundColor: '#000000',
@@ -827,9 +1355,10 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginTop: 8,
   },
+})
 
 
-});
+
 
 const itemLista: farmFacility[] = [
   {

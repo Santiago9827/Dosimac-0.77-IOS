@@ -33,7 +33,8 @@ import { useLectorCrotales } from "../../stores/useLectorCrotales";
 type Modo = "entrada" | "salida" | "lectura" | "busqueda";
 
 const BRAND = "#0F766E";
-const BG = "#F6F7FB";
+// Fondo liso: el verde agua suave con el que termina el degradado de las demás pantallas
+const BG = "#8CC7CC";
 const CARD = "#FFFFFF";
 const BORDER = "#E5E7EB";
 const TEXT = "#0F172A";
@@ -915,6 +916,13 @@ export const ConfiguracionGestacionScreen = () => {
         valorBusqueda,
     ]);
 
+    // Solo estético: decide el color del botón Continuar
+    const botonContinuarActivo =
+        puedeContinuar &&
+        !buscandoAnimal &&
+        !leyendoBusquedaEspada &&
+        !esperandoCoincidencia;
+
     return (
         <KeyboardAvoidingView
             style={{ flex: 1, backgroundColor: BG }}
@@ -1424,13 +1432,29 @@ export const ConfiguracionGestacionScreen = () => {
                             leyendoBusquedaEspada ||
                             esperandoCoincidencia
                         }
-                        style={{
-                            borderRadius: 16,
-                            backgroundColor: puedeContinuar ? BRAND : "#94A3B8",
-                            ...SHADOW_CARD,
+                        style={
+                            botonContinuarActivo
+                                ? {
+                                    borderRadius: 16,
+                                    backgroundColor: BRAND,
+                                    ...SHADOW_CARD,
+                                }
+                                : {
+                                    // Desactivado: verde muy clarito con borde blanco, sin gris
+                                    borderRadius: 16,
+                                    backgroundColor: "#D3EBED",
+                                    borderWidth: 1.5,
+                                    borderColor: "#FFFFFF",
+                                    elevation: 0,
+                                    shadowOpacity: 0,
+                                }
+                        }
+                        contentStyle={{ height: 50 }}
+                        labelStyle={{
+                            fontSize: 16.5,
+                            fontWeight: "900",
+                            color: botonContinuarActivo ? "#FFFFFF" : "#4E8F95",
                         }}
-                        contentStyle={{ height: 46 }}
-                        labelStyle={{ fontSize: 16, fontWeight: "900" }}
                     >
                         {modo === "busqueda"
                             ? t("gestacionConfig_scan")

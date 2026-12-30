@@ -15,9 +15,70 @@ import { ConfiguracionGestacionScreen } from './ConfiguracionLecturaGestacionScr
 
 const TopTab = createMaterialTopTabNavigator();
 
-const TEXT = '#0F172A';
-const MUTED = '#64748B';
-const BG = '#EEF3FB';
+// Paleta verde azulado (igual que Android)
+const PRIMARY = '#0E7C86';
+const TEAL_SOFT = '#E0F2F3';
+const TEAL_BORDER = '#C4E2E5';
+const TEXT = '#0B4F56';
+const MUTED = '#6B7280';
+const BG = '#0E7C86';
+
+/*
+ * Fondo degradado sin librerías: franjas finas solapadas,
+ * de verde azulado oscuro arriba a verde agua suave abajo.
+ */
+const GRADIENT_STOPS: [number, string][] = [
+    [0, '#0A5F67'],
+    [0.35, '#0E7C86'],
+    [0.7, '#4FA6AD'],
+    [1, '#8CC7CC'],
+];
+
+const hexToRgb = (hex: string) => {
+    const h = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+
+const colorAt = (p: number) => {
+    for (let i = 0; i < GRADIENT_STOPS.length - 1; i++) {
+        const [p1, c1] = GRADIENT_STOPS[i];
+        const [p2, c2] = GRADIENT_STOPS[i + 1];
+        if (p >= p1 && p <= p2) {
+            const k = (p - p1) / (p2 - p1);
+            const a = hexToRgb(c1);
+            const b = hexToRgb(c2);
+            const rgb = a.map((v, j) => Math.round(v + (b[j] - v) * k));
+            return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+        }
+    }
+    return GRADIENT_STOPS[GRADIENT_STOPS.length - 1][1];
+};
+
+const GRADIENT_STEPS = 140;
+const STRIP = 100 / GRADIENT_STEPS;
+const GRADIENT_STRIPS = Array.from({ length: GRADIENT_STEPS }, (_, i) => ({
+    color: colorAt(i / (GRADIENT_STEPS - 1)),
+    top: `${i * STRIP}%`,
+    height: `${STRIP * 2}%`,
+}));
+
+const GradientBackground = () => (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {GRADIENT_STRIPS.map((g, i) => (
+            <View
+                key={i}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    top: g.top as any,
+                    height: g.height as any,
+                    backgroundColor: g.color,
+                }}
+            />
+        ))}
+    </View>
+);
 
 function CardLector({
     color,
@@ -40,14 +101,14 @@ function CardLector({
             onPress={onPress}
             style={styles.card}
         >
-            <View style={[styles.cardTopLine, { backgroundColor: color }]} />
-
+            {/* Igual que Android: sin raya de color e icono siempre en verde azulado.
+                color / fondoIcono se mantienen en las props pero se usa la paleta común */}
             <View style={styles.cardBody}>
-                <View style={[styles.iconCircle, { backgroundColor: fondoIcono }]}>
+                <View style={styles.iconCircle}>
                     <Ionicons
                         name={icono}
-                        size={32}
-                        color={color}
+                        size={31}
+                        color={PRIMARY}
                     />
                 </View>
 
@@ -79,6 +140,9 @@ function ConfiguracionAwrTemporal({ navigation }: any) {
 
     return (
         <View style={styles.screen}>
+            {/* Fondo degradado como en Android */}
+            <GradientBackground />
+
             <ScrollView
                 style={{ flex: 1 }}
                 contentContainerStyle={styles.scrollContent}
@@ -125,10 +189,10 @@ export const LecturaAntenaTopTabsNavigator = () => {
             initialRouteName="LectorMaternidadTab"
             screenOptions={{
                 tabBarShowIcon: false,
-                tabBarActiveTintColor: '#4C1D95',
+                tabBarActiveTintColor: PRIMARY,
                 tabBarInactiveTintColor: '#94A3B8',
                 tabBarIndicatorStyle: {
-                    backgroundColor: '#4C1D95',
+                    backgroundColor: PRIMARY,
                     height: 3,
                     borderRadius: 999,
                 },
@@ -150,7 +214,7 @@ export const LecturaAntenaTopTabsNavigator = () => {
                     fontWeight: '900',
                     textTransform: 'none',
                 },
-                tabBarPressColor: '#EEF2FF',
+                tabBarPressColor: TEAL_SOFT,
             }}
         >
             <TopTab.Screen
@@ -193,59 +257,60 @@ const styles = StyleSheet.create({
         gap: 18,
     },
 
+    // Texto de arriba en blanco para que se lea sobre el verde
     descriptionTop: {
-        fontSize: 17,
-        color: MUTED,
+        fontSize: 16.5,
+        color: '#FFFFFF',
         textAlign: 'center',
         marginBottom: 4,
-        fontWeight: '800',
+        fontWeight: '700',
+        lineHeight: 23,
     },
 
     card: {
         backgroundColor: '#FFFFFF',
         borderRadius: 22,
         overflow: 'hidden',
-        shadowColor: '#000',
-        shadowOpacity: 0.08,
+        borderWidth: 1,
+        borderColor: TEAL_BORDER,
+        shadowColor: '#0A5F67',
+        shadowOpacity: 0.12,
         shadowRadius: 8,
         shadowOffset: { width: 0, height: 4 },
-        elevation: 3,
-        borderWidth: 1,
-        borderColor: '#E5E7EB',
-    },
-
-    cardTopLine: {
-        height: 6,
+        elevation: 4,
     },
 
     cardBody: {
-        paddingVertical: 26,
+        paddingVertical: 22,
         paddingHorizontal: 18,
         alignItems: 'center',
     },
 
     iconCircle: {
-        width: 70,
-        height: 70,
-        borderRadius: 35,
+        width: 64,
+        height: 64,
+        borderRadius: 32,
+        backgroundColor: TEAL_SOFT,
+        borderWidth: 1,
+        borderColor: TEAL_BORDER,
         alignItems: 'center',
         justifyContent: 'center',
-        marginBottom: 16,
+        marginBottom: 12,
     },
 
     cardTitle: {
-        fontSize: 24,
-        fontWeight: '900',
+        fontSize: 20,
+        fontWeight: '800',
         color: TEXT,
         textAlign: 'center',
-        marginBottom: 8,
+        marginBottom: 6,
     },
 
     cardDescription: {
-        fontSize: 16,
+        fontSize: 15.5,
         color: MUTED,
         textAlign: 'center',
         lineHeight: 22,
-        fontWeight: '700',
+        fontWeight: '500',
     },
 });

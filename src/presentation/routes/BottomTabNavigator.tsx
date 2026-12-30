@@ -39,9 +39,9 @@ const AltaDispositivosStackNavigator = () => {
     </AltaDispositivosStack.Navigator>
   );
 };
-const primary = '#4C1D95';
+const primary = '#0E7C86';
 
-function HeaderMenuButton({ navigation }: any) {
+function HeaderMenuButton({ navigation, color = primary }: any) {
   return (
     <Pressable
       onPress={() => {
@@ -55,7 +55,7 @@ function HeaderMenuButton({ navigation }: any) {
       <Ionicons
         name="menu-outline"
         size={30}
-        color={primary}
+        color={color}
       />
     </Pressable>
   );
@@ -128,7 +128,7 @@ export const BottomTabNavigator = () => {
       <Tab.Screen
         name="GeneralTab"
         component={GeneralStackNavigator}
-        options={({ route }) => {
+        options={({ route, navigation }) => {
           const rutaActual = getFocusedRouteNameFromRoute(route) ?? 'GeneralHome';
 
           const ocultarHeader =

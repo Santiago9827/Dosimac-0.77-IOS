@@ -18,12 +18,14 @@ import { useTranslation } from 'react-i18next';
 
 type MovimientoTipo = 'entrada' | 'salida';
 
-const BG = '#F8FAFC';
+// Fondo liso: el verde agua suave con el que termina el degradado de las demás pantallas
+const BG = '#8CC7CC';
 const CARD = '#FFFFFF';
 const TEXT = '#0F172A';
 const MUTED = '#64748B';
 const BORDER = '#E2E8F0';
-const PURPLE = '#4C1D95';
+// Antes morado: ahora verde azulado como el resto de la app
+const PURPLE = '#0E7C86';
 const GREEN = '#16A34A';
 const RED = '#DC2626';
 
@@ -552,21 +554,23 @@ export const MovimientoAnimalGestacionScreen = () => {
                         onPress={aceptarMovimiento}
                         style={[
                             styles.acceptButton,
-                            {
-                                backgroundColor:
-                                    puedeAceptar && !enviandoMovimiento
-                                        ? colorMovimiento
-                                        : '#CBD5E1',
-                            },
+                            puedeAceptar && !enviandoMovimiento
+                                ? { backgroundColor: colorMovimiento }
+                                : styles.acceptButtonDisabled,
                         ]}
                     >
                         <Ionicons
                             name="checkmark-circle-outline"
                             size={22}
-                            color="#FFFFFF"
+                            color={puedeAceptar && !enviandoMovimiento ? '#FFFFFF' : '#4E8F95'}
                         />
 
-                        <Text style={styles.acceptButtonText}>
+                        <Text
+                            style={[
+                                styles.acceptButtonText,
+                                !(puedeAceptar && !enviandoMovimiento) && { color: '#4E8F95' },
+                            ]}
+                        >
                             {enviandoMovimiento
                                 ? t('movimientoAnimalGestacion.sending')
                                 : t('movimientoAnimalGestacion.accept')}
@@ -924,6 +928,15 @@ const styles = StyleSheet.create({
         shadowRadius: 8,
         shadowOffset: { width: 0, height: 4 },
         elevation: 3,
+    },
+
+    // Desactivado: verde muy clarito con borde blanco, sin gris ni sombra
+    acceptButtonDisabled: {
+        backgroundColor: '#D3EBED',
+        borderWidth: 1.5,
+        borderColor: '#FFFFFF',
+        elevation: 0,
+        shadowOpacity: 0,
     },
 
     acceptButtonText: {

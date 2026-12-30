@@ -48,6 +48,76 @@ const BLUE = '#2563EB';
 const GREEN = '#0F766E';
 const ORANGE = '#EA580C';
 
+// Color de SALIDA: azul acero, combina con el fondo verde azulado (igual que Android)
+const SALIDA = '#2F6CA3';
+const SALIDA_SOFT = '#EDF4FB';
+const SALIDA_BORDER = '#A9C8E6';
+
+// Verde azulado para tarjetas, pestañas y barra de filtros/orden (igual que Android)
+const TEAL = '#0E7C86';
+const TEAL_DARK = '#0B4F56';
+const TEAL_SOFT = '#E6F3F4';
+const TEAL_SOFT2 = '#D6EDEF';
+const TEAL_BORDER = '#C4E2E5';
+const TEAL_BORDER_ACTIVE = '#8CC7CC';
+
+/*
+ * Fondo degradado igual que Android (sin librerías):
+ * franjas finas solapadas, de verde azulado oscuro a verde agua suave.
+ */
+const GRADIENT_STOPS: [number, string][] = [
+    [0, '#0A5F67'],
+    [0.35, '#0E7C86'],
+    [0.7, '#4FA6AD'],
+    [1, '#8CC7CC'],
+];
+
+const hexToRgb = (hex: string) => {
+    const h = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+
+const colorAt = (p: number) => {
+    for (let i = 0; i < GRADIENT_STOPS.length - 1; i++) {
+        const [p1, c1] = GRADIENT_STOPS[i];
+        const [p2, c2] = GRADIENT_STOPS[i + 1];
+        if (p >= p1 && p <= p2) {
+            const k = (p - p1) / (p2 - p1);
+            const a = hexToRgb(c1);
+            const b = hexToRgb(c2);
+            const rgb = a.map((v, j) => Math.round(v + (b[j] - v) * k));
+            return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+        }
+    }
+    return GRADIENT_STOPS[GRADIENT_STOPS.length - 1][1];
+};
+
+const GRADIENT_STEPS = 140;
+const STRIP = 100 / GRADIENT_STEPS;
+const GRADIENT_STRIPS = Array.from({ length: GRADIENT_STEPS }, (_, i) => ({
+    color: colorAt(i / (GRADIENT_STEPS - 1)),
+    top: `${i * STRIP}%`,
+    height: `${STRIP * 2}%`,
+}));
+
+const GradientBackground = () => (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {GRADIENT_STRIPS.map((g, i) => (
+            <View
+                key={i}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    top: g.top as any,
+                    height: g.height as any,
+                    backgroundColor: g.color,
+                }}
+            />
+        ))}
+    </View>
+);
+
 type ConteoMovimiento = {
     entrada: number;
     salida: number;
@@ -471,8 +541,6 @@ function CardTareaMovimiento({
                 disabled && styles.cardDisabled,
             ]}
         >
-            <View style={[styles.cardTopLine, { backgroundColor: color }]} />
-
             <View style={styles.cardBody}>
                 <View style={styles.cardHeader}>
                     <View
@@ -512,8 +580,8 @@ function CardTareaMovimiento({
                     <DatoMovimiento
                         titulo={t('tareasMovimientos.operaciones.salida')}
                         valor={salida}
-                        color={ORANGE}
-                        fondo="#FFF7ED"
+                        color={SALIDA}
+                        fondo={SALIDA_SOFT}
                         icono="exit-outline"
                         cargando={cargando}
                     />
@@ -598,6 +666,9 @@ function TareasTab() {
     );
 
     return (
+        <View style={styles.fondo}>
+        <GradientBackground />
+
         <ScrollView
             style={styles.screen}
             contentContainerStyle={styles.content}
@@ -622,8 +693,8 @@ function TareasTab() {
             <CardTareaMovimiento
                 titulo={t('tareasMovimientos.secciones.gestacion')}
                 icono="leaf-outline"
-                color={PURPLE}
-                fondoIcono="#F3E8FF"
+                color={TEAL}
+                fondoIcono="#E0F2F3"
                 entrada={conteos.gestacion.entrada}
                 salida={conteos.gestacion.salida}
                 cargando={cargando}
@@ -638,8 +709,8 @@ function TareasTab() {
             <CardTareaMovimiento
                 titulo={t('tareasMovimientos.secciones.maternidad')}
                 icono="home-outline"
-                color={BLUE}
-                fondoIcono="#DBEAFE"
+                color={TEAL}
+                fondoIcono="#E0F2F3"
                 entrada={conteos.maternidad.entrada}
                 salida={conteos.maternidad.salida}
                 cargando={cargando}
@@ -651,6 +722,7 @@ function TareasTab() {
                 }
             />
         </ScrollView>
+        </View>
     );
 }
 // function FiltroFechaHistorial({
@@ -824,15 +896,15 @@ function CardHistorialMovimiento({
 
     const colorOperacion = esEntrada
         ? GREEN
-        : ORANGE;
+        : SALIDA;
 
     const fondoSuave = esEntrada
         ? '#ECFDF5'
-        : '#FFF7ED';
+        : SALIDA_SOFT;
 
     const bordeSuave = esEntrada
         ? '#A7F3D0'
-        : '#FED7AA';
+        : SALIDA_BORDER;
 
     const iconoOperacion: string =
         esEntrada
@@ -1081,7 +1153,7 @@ function BarraAccionesHistorial({
                 <Ionicons
                     name="filter-outline"
                     size={17}
-                    color={PURPLE}
+                    color={TEAL}
                 />
 
                 <Text style={styles.historialFilterText}>
@@ -1106,7 +1178,7 @@ function BarraAccionesHistorial({
                     <Ionicons
                         name={iconoOrden}
                         size={17}
-                        color={PURPLE}
+                        color={TEAL}
                     />
 
                     <Text style={styles.historialFilterText}>
@@ -1120,7 +1192,7 @@ function BarraAccionesHistorial({
                                 : 'chevron-down-outline'
                         }
                         size={15}
-                        color={PURPLE}
+                        color={TEAL}
                     />
                 </TouchableOpacity>
 
@@ -1140,7 +1212,7 @@ function BarraAccionesHistorial({
                             <Ionicons
                                 name="calendar-outline"
                                 size={17}
-                                color={PURPLE}
+                                color={TEAL}
                             />
 
                             <Text style={styles.historialSeccionOptionText}>
@@ -1162,7 +1234,7 @@ function BarraAccionesHistorial({
                             <Ionicons
                                 name="home-outline"
                                 size={17}
-                                color={PURPLE}
+                                color={TEAL}
                             />
 
                             <Text style={styles.historialSeccionOptionText}>
@@ -1184,7 +1256,7 @@ function BarraAccionesHistorial({
                             <Ionicons
                                 name="paw-outline"
                                 size={17}
-                                color={PURPLE}
+                                color={TEAL}
                             />
 
                             <Text style={styles.historialSeccionOptionText}>
@@ -1468,7 +1540,9 @@ function HistorialTab() {
         );
     };
     return (
-        <View style={styles.screen}>
+        <View style={styles.fondo}>
+            <GradientBackground />
+
             <BarraAccionesHistorial
                 hayFiltrosActivos={hayFiltrosActivos}
                 ordenHistorial={ordenHistorial}
@@ -1510,7 +1584,7 @@ function HistorialTab() {
                     >
                         <ActivityIndicator
                             size="small"
-                            color={PURPLE}
+                            color={TEAL}
                         />
 
                         <Text
@@ -1608,10 +1682,10 @@ export const TareasMovimientosScreen = () => {
         <TopTab.Navigator
             initialRouteName="Tareas"
             screenOptions={{
-                tabBarActiveTintColor: PURPLE,
+                tabBarActiveTintColor: TEAL,
                 tabBarInactiveTintColor: '#94A3B8',
                 tabBarIndicatorStyle: {
-                    backgroundColor: PURPLE,
+                    backgroundColor: TEAL,
                     height: 3,
                     borderRadius: 999,
                 },
@@ -1629,7 +1703,7 @@ export const TareasMovimientosScreen = () => {
                     fontWeight: '900',
                     textTransform: 'none',
                 },
-                tabBarPressColor: '#EEF2FF',
+                tabBarPressColor: TEAL_SOFT,
             }}
         >
             <TopTab.Screen
@@ -1835,7 +1909,7 @@ const styles = StyleSheet.create({
     historialActionsBar: {
         backgroundColor: CARD,
         borderBottomWidth: 1,
-        borderBottomColor: BORDER,
+        borderBottomColor: TEAL_BORDER,
         paddingHorizontal: 12,
         paddingVertical: 10,
         flexDirection: 'row',
@@ -1849,9 +1923,9 @@ const styles = StyleSheet.create({
         flex: 1,
         height: 42,
         borderRadius: 14,
-        backgroundColor: '#EEF2FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         paddingHorizontal: 16,
         flexDirection: 'row',
         alignItems: 'center',
@@ -1869,9 +1943,9 @@ const styles = StyleSheet.create({
     historialSeccionButton: {
         height: 42,
         borderRadius: 14,
-        backgroundColor: '#EEF2FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         paddingHorizontal: 14,
         flexDirection: 'row',
         alignItems: 'center',
@@ -1880,8 +1954,8 @@ const styles = StyleSheet.create({
     },
 
     historialSeccionButtonActive: {
-        backgroundColor: '#F5F3FF',
-        borderColor: '#C4B5FD',
+        backgroundColor: TEAL_SOFT2,
+        borderColor: TEAL_BORDER_ACTIVE,
     },
 
     historialSeccionDropdown: {
@@ -1892,7 +1966,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         padding: 6,
         shadowColor: '#0F172A',
         shadowOpacity: 0.14,
@@ -1915,12 +1989,12 @@ const styles = StyleSheet.create({
     },
 
     historialSeccionOptionSelected: {
-        backgroundColor: '#F5F3FF',
+        backgroundColor: TEAL_SOFT,
     },
 
     historialSeccionOptionText: {
         flex: 1,
-        color: PURPLE,
+        color: TEAL_DARK,
         fontSize: 13,
         fontWeight: '900',
     },
@@ -1996,9 +2070,16 @@ const styles = StyleSheet.create({
         fontSize: 24,
         fontWeight: '900',
     },
+    // Contenedor con el degradado detrás
+    fondo: {
+        flex: 1,
+        backgroundColor: TEAL,
+    },
+
+    // Transparente para que se vea el degradado
     screen: {
         flex: 1,
-        backgroundColor: BG,
+        backgroundColor: 'transparent',
     },
 
     content: {
@@ -2040,12 +2121,12 @@ const styles = StyleSheet.create({
         overflow: 'hidden',
         marginBottom: 14,
         borderWidth: 1,
-        borderColor: BORDER,
-        shadowColor: '#0F172A',
-        shadowOpacity: 0.07,
+        borderColor: TEAL_BORDER,
+        shadowColor: '#0A5F67',
+        shadowOpacity: 0.12,
         shadowRadius: 9,
         shadowOffset: { width: 0, height: 4 },
-        elevation: 3,
+        elevation: 4,
     },
 
     cardTopLine: {
@@ -2054,6 +2135,7 @@ const styles = StyleSheet.create({
 
     cardBody: {
         padding: 16,
+        paddingTop: 18,
     },
 
     cardHeader: {
@@ -2067,12 +2149,14 @@ const styles = StyleSheet.create({
         width: 52,
         height: 52,
         borderRadius: 18,
+        borderWidth: 1,
+        borderColor: TEAL_BORDER,
         alignItems: 'center',
         justifyContent: 'center',
     },
 
     cardTitle: {
-        color: TEXT,
+        color: TEAL_DARK,
         fontSize: 22,
         fontWeight: '900',
     },
@@ -2239,13 +2323,13 @@ const styles = StyleSheet.create({
     },
 
     historialFilterButtonActive: {
-        backgroundColor: '#F5F3FF',
-        borderColor: '#C4B5FD',
+        backgroundColor: TEAL_SOFT2,
+        borderColor: TEAL_BORDER_ACTIVE,
     },
 
     historialFilterText: {
-        color: PURPLE,
-        fontSize: 12,
+        color: TEAL_DARK,
+        fontSize: 13,
         fontWeight: '900',
     },
 

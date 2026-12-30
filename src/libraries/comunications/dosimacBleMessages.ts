@@ -71,7 +71,10 @@ let setupState: STMinfo = { state: 0, responseRecieved: 0, waitRetries: 0, state
 let inicialState: STMinfo = { state: 0, responseRecieved: 0, waitRetries: 0, stateRetries: 0, error: 0 };
 
 let masterState: MasterState = { actualJob: 0, timerId: undefined, isInitialized: false, bleDevice: "", dInfoComState: -1, dInfomanState: 0, forceStop: false, unControlError: false };
+// Estados que no representan errores de configuración
+const codigosSinError = [0, 2, 4, 6, 11];
 
+let capturarErrorConfiguracion = false;
 // Inicio del envio de informacion
 export const pcomSendB = () => {
    console.log("****************ENVIO DE LA B ********************************");
@@ -347,6 +350,33 @@ const pcomresponseStatus = () => {
    masterState.dInfoComState = dosimacInfo.connectionState;
    masterState.dInfomanState = dosimacInfo.deviceState;
 
+   console.log("[DOSIMAC][RESULTADO]", {
+   connectionState: dosimacInfo.connectionState,
+   deviceState: dosimacInfo.deviceState,
+   capturarError: capturarErrorConfiguracion,
+   crcOk: parser.crcOk
+});
+
+// Capturar los errores de configuración
+if (
+   capturarErrorConfiguracion &&
+   parser.crcOk &&
+   dosimacInfo.connectionState === 0 &&
+   !codigosSinError.includes(dosimacInfo.deviceState)
+) {
+   const codigoError = dosimacInfo.deviceState;
+
+   console.log(
+      "[DOSIMAC][ERROR CONFIGURACION]",
+      codigoError
+   );
+
+   stmStore.getState().SetError(codigoError);
+
+   // Conservamos el primer error definitivo
+   capturarErrorConfiguracion = false;
+}
+
    if (process.env.BUILD_MODE === 'DEBUG') {
       console.log(parser.payLoad.toString('hex', 0, parser.payLoadSize));
       console.log("Version: ", parser.payLoad.readUint16LE(0).toString(16))
@@ -419,9 +449,18 @@ export const pcomActiveSetupState = () => {
    if (masterState.timerId !== undefined)
       clearTimeout(masterState.timerId);
 
+   // Limpiar errores de la configuración anterior
+   stmStore.getState().SetError(0);
+   capturarErrorConfiguracion = false;
+
    inicializeSMS(setupState);
+
    masterState.forceStop = false;
    masterState.unControlError = false;
+
+   // Reiniciar los estados del intento anterior
+   masterState.dInfoComState = -1;
+   masterState.dInfomanState = 0;
 
    masterState.actualJob = 2;
    masterState.timerId = masterStateMachine();
@@ -434,13 +473,16 @@ export const pcomSetDeviceId = (id: string) => {
 
 export const pcomStopStateMachine = () => {
    clearTimeout(masterState.timerId);
+
+   // Desactivar la captura de errores
+   capturarErrorConfiguracion = false;
+
    bleDisconnection(masterState.bleDevice);
    masterState.actualJob = 0;
    masterState.timerId = null;
    masterState.isInitialized = false;
    masterState.forceStop = true;
 }
-
 export const pcomCheckStatus = (): MasterState => {
    return masterState;
 }
@@ -590,6 +632,7 @@ export const stateMachineSetupConfiguration = (): number => {
                   setupState.stateRetries++;
                else {
                   setupState.stateRetries = 0;
+                  
                   masterState.unControlError = true;
                   return 500;
                }
@@ -600,6 +643,8 @@ export const stateMachineSetupConfiguration = (): number => {
             setupState.waitRetries = 0;
             setupState.responseRecieved = 0;
             setupState.state++;
+            capturarErrorConfiguracion = true;
+
             pcomDosimacSetup();
             return 300;
          }

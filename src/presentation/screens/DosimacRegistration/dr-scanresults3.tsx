@@ -1,10 +1,67 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { ActivityIndicator, Appbar, Text, Button, Portal, Dialog } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
 import * as ble from '../../../device/ble/bleLibrary';
 import { BlePeripheral } from '../../../device/ble/bleLibrary';
 import { SevenSegButton } from '../../components/shared/SevenSeg';
+
+// ─── Estética: misma paleta y degradado que el resto de la app ───
+const PRIMARY = '#0E7C86';
+
+const GRADIENT_STOPS: [number, string][] = [
+  [0, '#0A5F67'],
+  [0.35, '#0E7C86'],
+  [0.7, '#4FA6AD'],
+  [1, '#8CC7CC'],
+];
+
+const hexToRgb = (hex: string) => {
+  const h = hex.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+
+const colorAt = (p: number) => {
+  for (let i = 0; i < GRADIENT_STOPS.length - 1; i++) {
+    const [p1, c1] = GRADIENT_STOPS[i];
+    const [p2, c2] = GRADIENT_STOPS[i + 1];
+    if (p >= p1 && p <= p2) {
+      const k = (p - p1) / (p2 - p1);
+      const a = hexToRgb(c1);
+      const b = hexToRgb(c2);
+      const rgb = a.map((v, j) => Math.round(v + (b[j] - v) * k));
+      return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    }
+  }
+  return GRADIENT_STOPS[GRADIENT_STOPS.length - 1][1];
+};
+
+const GRADIENT_STEPS = 140;
+const STRIP = 100 / GRADIENT_STEPS;
+const GRADIENT_STRIPS = Array.from({ length: GRADIENT_STEPS }, (_, i) => ({
+  color: colorAt(i / (GRADIENT_STEPS - 1)),
+  top: `${i * STRIP}%`,
+  height: `${STRIP * 2}%`,
+}));
+
+const GradientBackground = () => (
+  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+    {GRADIENT_STRIPS.map((g, i) => (
+      <View
+        key={i}
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: g.top as any,
+          height: g.height as any,
+          backgroundColor: g.color,
+        }}
+      />
+    ))}
+  </View>
+);
 
 type Props = {
   navigation: any;
@@ -132,6 +189,11 @@ export const DRScanResultsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const operacion = route?.params?.operacion;
 
+  // Nombre del tipo de equipo, solo para mostrarlo en la card
+  const op = Number(operacion) || 0;
+  const tipoEquipo =
+    op === 1 ? 'DOSIMAC-I' : op === 3 ? 'DOSIMAC-G' : op === 4 ? 'DOSIMAC-W' : 'DOSIMAC';
+
   const dohideDialog = () => {
     setVisible(false);
     navigation.navigate('DR-NEWUPDATE');
@@ -253,10 +315,10 @@ export const DRScanResultsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const RenderIsScanning = () => (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <ActivityIndicator size="large" />
+      <ActivityIndicator size="large" color="#FFFFFF" />
 
       <View>
-        <Text style={{ fontFamily: 'Roboto-Light', fontSize: 20 }}>
+        <Text style={styles.scanningText}>
           {t('common:SearchingDevices') ?? 'Buscando equipos...'}
         </Text>
       </View>
@@ -297,10 +359,11 @@ export const DRScanResultsScreen: React.FC<Props> = ({ navigation, route }) => {
       console.log('Error limpiando antes de ir a DR-SETUP:', error);
     }
 
-    navigation.navigate('DR-SETUP', {
-      id: device.id,
-      operacion,
-    });
+   navigation.navigate('DR-SETUP', {
+  id: device.id,
+  operacion,
+  letrasEquipo: getDeviceLabel(device),
+});
   };
 
   const renderDevice = (device: BlePeripheral) => {
@@ -309,7 +372,8 @@ export const DRScanResultsScreen: React.FC<Props> = ({ navigation, route }) => {
     const label = getDeviceLabel(device);
 
     return (
-      <View key={device.id} style={{ marginTop: 15 }}>
+      // Cada botón va dentro de la única card blanca, con separación entre ellos
+      <View key={device.id} style={styles.deviceItem}>
         <SevenSegButton
           text={label}
           onPress={() => irASetup(device)}
@@ -324,25 +388,118 @@ export const DRScanResultsScreen: React.FC<Props> = ({ navigation, route }) => {
     );
   };
 
-  return (
-    <View style={{ flex: 1 }}>
-      <Appbar.Header elevated>
-        <Appbar.BackAction onPress={navigation.goBack} />
-        <Appbar.Content title={t('common:DosimacList') ?? 'Lista DOSIMAC'} />
-      </Appbar.Header>
+ return (
+  <View style={styles.screen}>
+    {/* Fondo degradado como en el resto de pantallas */}
+    <GradientBackground />
 
-      {scanning && <RenderIsScanning />}
+    <Appbar.Header style={styles.appbar}>
+      <Appbar.BackAction color="#FFFFFF" onPress={navigation.goBack} />
+      <Appbar.Content
+        title={t('common:DosimacList') ?? 'Lista DOSIMAC'}
+        titleStyle={styles.appbarTitle}
+      />
+    </Appbar.Header>
 
-      {!scanning &&
-        (hasDevices ? (
-          <View style={{ marginTop: 60, marginHorizontal: 40 }}>
+    {scanning && <RenderIsScanning />}
+
+    {!scanning &&
+      (hasDevices ? (
+        <ScrollView
+          style={{ flex: 1, backgroundColor: 'transparent' }}
+          contentContainerStyle={{
+            paddingTop: 36,
+            paddingHorizontal: 28,
+            paddingBottom: 40,
+          }}
+          showsVerticalScrollIndicator={true}
+        >
+          {/* Una sola card blanca: tipo de equipo arriba (una vez) y todos los equipos debajo */}
+          <View style={styles.deviceCard}>
+            <View style={styles.deviceHeader}>
+              <View style={styles.deviceIconBadge}>
+                <MaterialCommunityIcons name="bluetooth" size={16} color={PRIMARY} />
+              </View>
+              <Text style={styles.deviceType}>{tipoEquipo}</Text>
+            </View>
+
             {ble.devices.map(renderDevice)}
           </View>
-        ) : (
-          <RenderDevicesNotFound />
-        ))}
-    </View>
-  );
+        </ScrollView>
+      ) : (
+        <RenderDevicesNotFound />
+      ))}
+  </View>
+);
 };
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: PRIMARY,
+  },
+
+  // Cabecera verde como en Alta Dosimac
+  appbar: {
+    backgroundColor: '#0A5F67',
+    elevation: 0,
+    shadowOpacity: 0,
+  },
+
+  appbarTitle: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+  },
+
+  scanningText: {
+    fontFamily: 'Roboto-Light',
+    fontSize: 20,
+    color: '#FFFFFF',
+    marginTop: 12,
+  },
+
+  // Card blanca con todos los equipos encontrados
+  deviceCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 26,
+    padding: 14,
+    paddingTop: 12,
+    shadowColor: '#032A2E',
+    shadowOpacity: 0.22,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+  },
+
+  deviceHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 2,
+    paddingHorizontal: 4,
+  },
+
+  deviceIconBadge: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: '#E0F2F3',
+    borderWidth: 1,
+    borderColor: '#C4E2E5',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 8,
+  },
+
+  deviceType: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#0B4F56',
+    letterSpacing: 1,
+  },
+
+  // Separación entre botones dentro de la card
+  deviceItem: {
+    marginTop: 10,
+  },
+});
 
 export default DRScanResultsScreen;

@@ -26,6 +26,79 @@ import { guardarBaseUrlDesdeServerIp, validarInstalacionActiva } from "../../../
 import { sincronizarSesionInstalacion } from './sincronizarSesionInstalacion';
 import QRCode from 'react-native-qrcode-svg';
 
+
+// ─── Paleta de colores ─────────────────────────────
+
+const PRIMARY = '#0E7C86';
+const PRIMARY_DARK = '#0A5F67';
+const PRIMARY_SOFT = '#E0F2F3';
+const WARM = '#E8930C';
+const INPUT_BORDER = '#E1E6EA';
+const ICON_MUTED = '#8A97A0';
+
+// ─── Tarjeta de sección del formulario ──────────────
+
+const FormSection = ({
+  icon,
+  title,
+  children,
+}: {
+  icon: React.ComponentProps<typeof MaterialCommunityIcons>['name'];
+  title: string;
+  children?: React.ReactNode;
+}) => (
+  <View style={styles.section}>
+    <View style={styles.sectionHeader}>
+      <View style={styles.sectionIcon}>
+        <MaterialCommunityIcons
+          name={icon}
+          size={18}
+          color={PRIMARY}
+        />
+      </View>
+
+      <Text style={styles.sectionTitle}>
+        {title}
+      </Text>
+
+      <View style={styles.sectionBar} />
+    </View>
+
+    <View style={styles.sectionBody}>
+      {children}
+    </View>
+  </View>
+);
+
+// ─── Icono izquierdo de los campos ──────────────────
+
+const leftIcon = (
+  name: React.ComponentProps<typeof MaterialCommunityIcons>['name']
+) => (
+  <TextInput.Icon
+    icon={() => (
+      <MaterialCommunityIcons
+        name={name}
+        size={20}
+        color={ICON_MUTED}
+      />
+    )}
+    forceTextInputFocus={false}
+  />
+);
+
+// ─── Estética común de los TextInput ────────────────
+
+const inputLook = {
+  mode: 'outlined' as const,
+  outlineColor: INPUT_BORDER,
+  activeOutlineColor: PRIMARY,
+  outlineStyle: {
+    borderRadius: 14,
+  },
+  textColor: '#1F2D40',
+};
+
 export const FarmScreen = ({ navigation, route }) => {
   const [name, setName] = useState('');
   const [location, setLocation] = useState('');
@@ -58,43 +131,43 @@ export const FarmScreen = ({ navigation, route }) => {
 
   const compartirInstalacion = async () => {
     try {
-    const datosInstalacion: string[] = [
-  `📍 ${t('compartir.tituloDosimac')}`,
-  '',
-];
+      const datosInstalacion: string[] = [
+        `📍 ${t('compartir.tituloDosimac')}`,
+        '',
+      ];
 
       if (name.trim()) {
-      datosInstalacion.push(`🏠 ${t('compartir.nombre')}: ${name.trim()}`);
+        datosInstalacion.push(`🏠 ${t('compartir.nombre')}: ${name.trim()}`);
 
       }
 
       if (location.trim()) {
-       datosInstalacion.push(`🌍 ${t('compartir.localidad')}: ${location.trim()}`);
+        datosInstalacion.push(`🌍 ${t('compartir.localidad')}: ${location.trim()}`);
 
       }
 
       if (province.trim()) {
-datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
+        datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
       }
 
       if (serverIp.trim()) {
-       datosInstalacion.push(`🌐 ${t('compartir.direccionIpServidor')}: ${serverIp.trim()}`);
+        datosInstalacion.push(`🌐 ${t('compartir.direccionIpServidor')}: ${serverIp.trim()}`);
       }
 
       if (userName.trim()) {
-      datosInstalacion.push(`👤 ${t('compartir.usuario')}: ${userName.trim()}`);
+        datosInstalacion.push(`👤 ${t('compartir.usuario')}: ${userName.trim()}`);
       }
 
       if (password.trim()) {
-       datosInstalacion.push(`🔑 ${t('compartir.contrasena')}: ${password.trim()}`);
+        datosInstalacion.push(`🔑 ${t('compartir.contrasena')}: ${password.trim()}`);
       }
 
       if (ssid.trim()) {
-      datosInstalacion.push(`📶 ${t('compartir.redWifi')}: ${ssid.trim()}`);
+        datosInstalacion.push(`📶 ${t('compartir.redWifi')}: ${ssid.trim()}`);
       }
 
       if (wifiPassword.trim()) {
-       datosInstalacion.push(`🔒 ${t('compartir.contrasenaWifi')}: ${wifiPassword.trim()}`);
+        datosInstalacion.push(`🔒 ${t('compartir.contrasenaWifi')}: ${wifiPassword.trim()}`);
       }
 
       const hayDatos =
@@ -420,41 +493,58 @@ datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
   const KEYBOARD_OFFSET_IOS = 64;
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      {/* Appbar FUERA del ScrollView */}
-      <Appbar.Header elevated>
-        <Appbar.BackAction onPress={navigation.goBack} />
+    <SafeAreaView style={styles.page}>
 
-        <Appbar.Content title={t('common:DetallesInstalacion')} />
+      {/* ─── CABECERA ─────────────────────────────── */}
 
+      <Appbar.Header style={styles.appbar}>
+        <Appbar.BackAction
+          color="#FFFFFF"
+          onPress={navigation.goBack}
+        />
+
+        <Appbar.Content
+          title={t('common:DetallesInstalacion')}
+          titleStyle={styles.appbarTitle}
+        />
+
+        {/* Generar código QR */}
         <Appbar.Action
-          icon={(props) => (
+          color="#FFFFFF"
+          accessibilityLabel={t('qr.generarCodigoQr')}
+          icon={({ size, color }) => (
             <MaterialCommunityIcons
               name="qrcode"
-              size={props.size}
-              color={props.color}
+              size={size}
+              color={color}
             />
           )}
           onPress={abrirCodigoQR}
         />
 
+        {/* Compartir instalación */}
         <Appbar.Action
-          icon={(props) => (
+          color="#FFFFFF"
+          accessibilityLabel={t('compartir.compartirInstalacion')}
+          icon={({ size, color }) => (
             <MaterialCommunityIcons
               name="share-variant-outline"
-              size={props.size}
-              color={props.color}
+              size={size}
+              color={color}
             />
           )}
           onPress={compartirInstalacion}
         />
 
+        {/* Eliminar instalación */}
         <Appbar.Action
-          icon={(props) => (
+          color="#FFFFFF"
+          accessibilityLabel={t('acciones.eliminarInstalacion')}
+          icon={({ size, color }) => (
             <MaterialCommunityIcons
-              name="delete"
-              size={props.size}
-              color={props.color}
+              name="trash-can-outline"
+              size={size}
+              color={color}
             />
           )}
           onPress={() => {
@@ -478,10 +568,19 @@ datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
         />
       </Appbar.Header>
 
+      {/* ─── CONTENEDOR DEL FORMULARIO ─────────────── */}
+
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.select({ ios: 'padding', android: undefined })}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? KEYBOARD_OFFSET_IOS : 0}
+        behavior={Platform.select({
+          ios: 'padding',
+          android: undefined,
+        })}
+        keyboardVerticalOffset={
+          Platform.OS === 'ios'
+            ? KEYBOARD_OFFSET_IOS
+            : 0
+        }
       >
         <ScrollView
           ref={scrollRef}
@@ -492,118 +591,205 @@ datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
           overScrollMode="always"
           showsVerticalScrollIndicator
           contentInsetAdjustmentBehavior="always"
-          contentContainerStyle={{ flexGrow: 1, paddingBottom: 140 }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: 140,
+          }}
         >
-          <View style={{ marginTop: 20, gap: 10, marginHorizontal: 10, paddingHorizontal: 10 }}>
-            <TextInput
-              label={t("NombreGranja")}
-              mode="outlined"
-              placeholder={t('nombreGranja')}
-              value={name}
-              onChangeText={setName}
-            />
+          <View style={styles.form}>
 
-            <TextInput
-              label={t("Localidad")}
-              mode="outlined"
-              placeholder={t('Localidad')}
-              value={location}
-              onChangeText={setLocation}
-            />
+            {/* ─── DATOS DE LA INSTALACIÓN ─────────── */}
 
-            <TextInput
-              label={t("Provincia")}
-              mode="outlined"
-              placeholder={t('Provincia')}
-              value={province}
-              onChangeText={setProvince}
-            />
+            <FormSection
+              icon="office-building-outline"
+              title={t('seccionInstalacion', {
+                defaultValue: 'Instalación',
+              })}
+            >
+              {/* Nombre */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('home-outline')}
+                label={t('NombreGranja')}
+                placeholder={t('nombreGranja')}
+                value={name}
+                onChangeText={setName}
+              />
 
-            <TextInput
-              keyboardType="default"
-              label={t("Server")}
-              mode="outlined"
-              placeholder={t('Server')}
-              value={serverIp}
-              onChangeText={setServerIp}
-            />
+              {/* Localidad */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('map-marker-outline')}
+                label={t('Localidad')}
+                placeholder={t('Localidad')}
+                value={location}
+                onChangeText={setLocation}
+              />
 
-            <TextInput
-              label={t("username")}
-              mode="outlined"
-              placeholder={t("username")}
-              value={userName}
-              onChangeText={setUsername}
-            />
+              {/* Provincia */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('map-outline')}
+                label={t('Provincia')}
+                placeholder={t('Provincia')}
+                value={province}
+                onChangeText={setProvince}
+              />
+            </FormSection>
 
-            <TextInput
-              label={t("password")}
-              mode="outlined"
-              placeholder={t("password")}
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry={UserSecureEntry}
-              right={
-                <TextInput.Icon
-                  icon={() => (
-                    <IonIcon
-                      name={UserSecureEntry ? 'eye-outline' : 'eye-off-outline'}
-                      size={24}
-                      color="black"
-                    />
-                  )}
-                  onPress={() => setUserSecurityEntry(!UserSecureEntry)}
-                  forceTextInputFocus={false}
-                />
-              }
-            />
+            {/* ─── CONEXIÓN CON EL SERVIDOR ────────── */}
 
-            <TextInput
-              label={t("NombreWifi")}
-              mode="outlined"
-              placeholder={t("NombreWifi")}
-              value={ssid}
-              onChangeText={setSsid}
-            />
+            <FormSection
+              icon="server"
+              title={t('seccionConexion', {
+                defaultValue: 'Conexión',
+              })}
+            >
+              {/* Dirección del servidor */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('web')}
+                keyboardType="default"
+                label={t('Server')}
+                placeholder={t('Server')}
+                value={serverIp}
+                onChangeText={setServerIp}
+              />
 
-            <TextInput
-              label={t("PasswordWifi")}
-              mode="outlined"
-              placeholder={t("PasswordWifi")}
-              value={wifiPassword}
-              onChangeText={setWifiPassword}
-              secureTextEntry={flatTextSecureEntry}
-              right={
-                <TextInput.Icon
-                  icon={() => (
-                    <IonIcon
-                      name={flatTextSecureEntry ? 'eye-outline' : 'eye-off-outline'}
-                      size={24}
-                      color="black"
-                    />
-                  )}
-                  onPress={() => setFlatTextSecurityEntry(!flatTextSecureEntry)}
-                  forceTextInputFocus={false}
-                />
-              }
-            />
+              {/* Usuario */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('account-outline')}
+                label={t('username')}
+                placeholder={t('username')}
+                value={userName}
+                onChangeText={setUsername}
+              />
+
+              {/* Contraseña del servidor */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('key-outline')}
+                label={t('password')}
+                placeholder={t('password')}
+                value={password}
+                onChangeText={setPassword}
+                secureTextEntry={UserSecureEntry}
+                right={
+                  <TextInput.Icon
+                    icon={() => (
+                      <IonIcon
+                        name={
+                          UserSecureEntry
+                            ? 'eye-outline'
+                            : 'eye-off-outline'
+                        }
+                        size={22}
+                        color={ICON_MUTED}
+                      />
+                    )}
+                    onPress={() =>
+                      setUserSecurityEntry(!UserSecureEntry)
+                    }
+                    forceTextInputFocus={false}
+                  />
+                }
+              />
+            </FormSection>
+
+            {/* ─── RED WIFI ────────────────────────── */}
+
+            <FormSection
+              icon="wifi"
+              title={t('seccionWifi', {
+                defaultValue: 'Red WiFi',
+              })}
+            >
+              {/* Nombre de la red WiFi */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('wifi')}
+                label={t('NombreWifi')}
+                placeholder={t('NombreWifi')}
+                value={ssid}
+                onChangeText={setSsid}
+              />
+
+              {/* Contraseña WiFi */}
+              <TextInput
+                {...inputLook}
+                style={styles.input}
+                left={leftIcon('lock-outline')}
+                label={t('PasswordWifi')}
+                placeholder={t('PasswordWifi')}
+                value={wifiPassword}
+                onChangeText={setWifiPassword}
+                secureTextEntry={flatTextSecureEntry}
+                right={
+                  <TextInput.Icon
+                    icon={() => (
+                      <IonIcon
+                        name={
+                          flatTextSecureEntry
+                            ? 'eye-outline'
+                            : 'eye-off-outline'
+                        }
+                        size={22}
+                        color={ICON_MUTED}
+                      />
+                    )}
+                    onPress={() =>
+                      setFlatTextSecurityEntry(
+                        !flatTextSecureEntry
+                      )
+                    }
+                    forceTextInputFocus={false}
+                  />
+                }
+              />
+            </FormSection>
+
+            {/* ─── BOTÓN GUARDAR ───────────────────── */}
 
             <Pressable
-              android_ripple={{ color: 'blue' }}
-              style={[
+              style={({ pressed }) => [
                 styles.boton,
-                guardando && { backgroundColor: "#94A3B8" },
+                guardando && styles.botonGuardando,
+                pressed &&
+                !guardando &&
+                styles.botonPressed,
               ]}
               disabled={guardando}
               onPress={submitData}
             >
+              <MaterialCommunityIcons
+                name={
+                  guardando
+                    ? 'timer-sand'
+                    : 'content-save-outline'
+                }
+                size={22}
+                color="#FFFFFF"
+              />
+
               <Text style={styles.texto}>
                 {guardando ? t('saving') : t('Guardar')}
               </Text>
             </Pressable>
+
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
+
+      {/* ─── MODAL DEL CÓDIGO QR ──────────────────── */}
+
       <Modal
         visible={qrVisible}
         transparent
@@ -612,22 +798,27 @@ datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
       >
         <View style={styles.modalOverlay}>
           <View style={styles.qrModalCard}>
+
+            {/* Icono superior */}
             <View style={styles.qrIconBox}>
               <MaterialCommunityIcons
                 name="qrcode"
                 size={42}
-                color="#0F766E"
+                color={PRIMARY}
               />
             </View>
 
+            {/* Título */}
             <Text style={styles.qrModalTitle}>
               {t('qr.titulo')}
             </Text>
 
+            {/* Nombre de la instalación */}
             <Text style={styles.qrInstallationName}>
               {qrInstallationName}
             </Text>
 
+            {/* Código QR */}
             <View style={styles.qrBox}>
               {qrData ? (
                 <QRCode
@@ -637,46 +828,182 @@ datosInstalacion.push(`📌 ${t('compartir.provincia')}: ${province.trim()}`);
               ) : null}
             </View>
 
+            {/* Aviso */}
             <Text style={styles.qrWarning}>
               {t('qr.aviso')}
             </Text>
 
+            {/* Cerrar */}
             <Pressable
-              style={styles.qrCloseButton}
+              style={({ pressed }) => [
+                styles.qrCloseButton,
+                pressed && styles.botonPressed,
+              ]}
               onPress={() => setQrVisible(false)}
             >
               <Text style={styles.qrCloseButtonText}>
                 {t('cerrar')}
               </Text>
             </Pressable>
+
           </View>
         </View>
       </Modal>
-    </SafeAreaView>
 
+    </SafeAreaView>
   );
+
 };
 
 const styles = StyleSheet.create({
+
+  // ─── PANTALLA ──────────────────────────────────
+
+  page: {
+    flex: 1,
+    backgroundColor: '#F3F7F8',
+  },
+
   container: {
     paddingTop: 20,
     paddingHorizontal: 20,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  boton: {
-    backgroundColor: 'green',
-    borderRadius: 10,
-    padding: 10,
-    marginBottom: 10,
-    marginTop: 10,
-    width: '100%',
+
+  // ─── CABECERA ──────────────────────────────────
+
+  appbar: {
+    backgroundColor: PRIMARY,
+    shadowOpacity: 0,
+  },
+
+  appbarTitle: {
+    color: '#FFFFFF',
+    fontWeight: '700',
+  },
+
+  // ─── FORMULARIO ────────────────────────────────
+
+  form: {
+    marginTop: 18,
+    marginHorizontal: 16,
+    gap: 16,
+  },
+
+  // ─── TARJETAS DE SECCIÓN ────────────────────────
+
+  section: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 22,
+
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    paddingBottom: 18,
+
+    borderWidth: 1,
+    borderColor: '#EDF0F3',
+
+    // Sombras nativas de iOS
+    shadowColor: PRIMARY_DARK,
+    shadowOffset: {
+      width: 0,
+      height: 6,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+  },
+
+  sectionHeader: {
+    flexDirection: 'row',
     alignItems: 'center',
+    marginBottom: 12,
   },
+
+  sectionIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    backgroundColor: PRIMARY_SOFT,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 10,
+  },
+
+  sectionTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: PRIMARY_DARK,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+    flexShrink: 1,
+  },
+
+  sectionBar: {
+    width: 14,
+    height: 2,
+    borderRadius: 2,
+    backgroundColor: WARM,
+    marginLeft: 10,
+  },
+
+  sectionBody: {
+    gap: 12,
+  },
+
+  // ─── CAMPOS DE TEXTO ────────────────────────────
+
+  input: {
+    backgroundColor: '#FFFFFF',
+    fontSize: 16,
+  },
+
+  // ─── BOTÓN GUARDAR ──────────────────────────────
+
+  boton: {
+    flexDirection: 'row',
+    gap: 10,
+
+    backgroundColor: PRIMARY,
+    borderRadius: 18,
+
+    height: 56,
+    marginTop: 6,
+    marginBottom: 10,
+    width: '100%',
+
+    alignItems: 'center',
+    justifyContent: 'center',
+
+    // Sombras nativas de iOS
+    shadowColor: PRIMARY_DARK,
+    shadowOffset: {
+      width: 0,
+      height: 8,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 14,
+  },
+
+  botonGuardando: {
+    backgroundColor: '#94A3B8',
+    shadowOpacity: 0,
+  },
+
+  botonPressed: {
+    transform: [{ scale: 0.98 }],
+    opacity: 0.95,
+  },
+
   texto: {
-    fontSize: 20,
-    color: 'white',
+    fontSize: 17,
+    fontWeight: '700',
+    letterSpacing: 0.3,
+    color: '#FFFFFF',
   },
+
+  // ─── FONDO DE LOS MODALES ────────────────────────
+
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.45)',
@@ -685,22 +1012,37 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
 
+  // ─── MODAL DEL CÓDIGO QR ────────────────────────
+
   qrModalCard: {
     width: '100%',
     maxWidth: 370,
+
     backgroundColor: '#FFFFFF',
     borderRadius: 28,
     padding: 24,
+
     alignItems: 'center',
+
     borderWidth: 1,
     borderColor: '#E2E8F0',
+
+    shadowColor: '#0F172A',
+    shadowOffset: {
+      width: 0,
+      height: 8,
+    },
+    shadowOpacity: 0.12,
+    shadowRadius: 20,
   },
 
   qrIconBox: {
     width: 76,
     height: 76,
     borderRadius: 38,
-    backgroundColor: '#CCFBF1',
+
+    backgroundColor: PRIMARY_SOFT,
+
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 16,
@@ -708,16 +1050,17 @@ const styles = StyleSheet.create({
 
   qrModalTitle: {
     color: '#0F172A',
-    fontSize: 24,
-    fontWeight: '900',
+    fontSize: 22,
+    fontWeight: '800',
     textAlign: 'center',
   },
 
   qrInstallationName: {
     color: '#64748B',
     fontSize: 16,
-    fontWeight: '800',
+    fontWeight: '600',
     textAlign: 'center',
+
     marginTop: 6,
     marginBottom: 20,
   },
@@ -734,7 +1077,7 @@ const styles = StyleSheet.create({
   qrWarning: {
     color: '#64748B',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '500',
     textAlign: 'center',
     lineHeight: 21,
   },
@@ -742,16 +1085,19 @@ const styles = StyleSheet.create({
   qrCloseButton: {
     width: '100%',
     height: 50,
+
     borderRadius: 16,
-    backgroundColor: '#0F766E',
+    backgroundColor: PRIMARY,
+
     alignItems: 'center',
     justifyContent: 'center',
+
     marginTop: 22,
   },
 
   qrCloseButtonText: {
     color: '#FFFFFF',
     fontSize: 16,
-    fontWeight: '900',
+    fontWeight: '700',
   },
 });

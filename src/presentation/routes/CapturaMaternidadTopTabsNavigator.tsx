@@ -39,10 +39,10 @@ export const CapturaMaternidadTopTabsNavigator = () => {
       initialRouteName="CapturaPartoTab"
       screenOptions={{
         tabBarShowIcon: false,
-        tabBarActiveTintColor: '#4C1D95',
+       tabBarActiveTintColor: '#0E7C86',
         tabBarInactiveTintColor: '#94A3B8',
         tabBarIndicatorStyle: {
-          backgroundColor: '#4C1D95',
+         backgroundColor: '#0E7C86',
           height: 3,
           borderRadius: 999,
         },
@@ -59,7 +59,7 @@ export const CapturaMaternidadTopTabsNavigator = () => {
           fontWeight: '900',
           textTransform: 'none',
         },
-        tabBarPressColor: '#EEF2FF',
+        tabBarPressColor: '#E0F2F3',
       }}
     >
       <TopTab.Screen

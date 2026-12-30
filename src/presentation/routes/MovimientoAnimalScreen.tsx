@@ -6,7 +6,7 @@ import { MovimientoAnimalMaternidadScreen } from './MovimientoAnimalMaternidadSc
 
 const TopTab = createMaterialTopTabNavigator();
 
-const PURPLE = '#4C1D95';
+const PURPLE = '#0E7C86';
 
 export const MovimientoAnimalScreen = () => {
     return (
@@ -38,7 +38,7 @@ export const MovimientoAnimalScreen = () => {
                     fontWeight: '900',
                     textTransform: 'none',
                 },
-                tabBarPressColor: '#EEF2FF',
+                tabBarPressColor: '#E0F2F3',
             }}
         >
             <TopTab.Screen

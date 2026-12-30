@@ -21,13 +21,71 @@ import {
 
 type TipoBusqueda = 'corral' | 'id';
 
-const BRAND = '#4C1D95';
+// Antes morado: ahora verde azulado como el resto de la app
+const BRAND = '#0E7C86';
 const GREEN = '#0F766E';
 const TEXT = '#0F172A';
 const MUTED = '#64748B';
 const BORDER = '#E5E7EB';
-const BG = '#F8FAFC';
+const BG = '#0E7C86';
 const CARD = '#FFFFFF';
+
+/*
+ * Fondo degradado igual que el resto de pantallas (sin librerías):
+ * franjas finas solapadas, de verde azulado oscuro a verde agua suave.
+ */
+const GRADIENT_STOPS: [number, string][] = [
+    [0, '#0A5F67'],
+    [0.35, '#0E7C86'],
+    [0.7, '#4FA6AD'],
+    [1, '#8CC7CC'],
+];
+
+const hexToRgb = (hex: string) => {
+    const h = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+
+const colorAt = (p: number) => {
+    for (let i = 0; i < GRADIENT_STOPS.length - 1; i++) {
+        const [p1, c1] = GRADIENT_STOPS[i];
+        const [p2, c2] = GRADIENT_STOPS[i + 1];
+        if (p >= p1 && p <= p2) {
+            const k = (p - p1) / (p2 - p1);
+            const a = hexToRgb(c1);
+            const b = hexToRgb(c2);
+            const rgb = a.map((v, j) => Math.round(v + (b[j] - v) * k));
+            return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+        }
+    }
+    return GRADIENT_STOPS[GRADIENT_STOPS.length - 1][1];
+};
+
+const GRADIENT_STEPS = 140;
+const STRIP = 100 / GRADIENT_STEPS;
+const GRADIENT_STRIPS = Array.from({ length: GRADIENT_STEPS }, (_, i) => ({
+    color: colorAt(i / (GRADIENT_STEPS - 1)),
+    top: `${i * STRIP}%`,
+    height: `${STRIP * 2}%`,
+}));
+
+const GradientBackground = () => (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {GRADIENT_STRIPS.map((g, i) => (
+            <View
+                key={i}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    top: g.top as any,
+                    height: g.height as any,
+                    backgroundColor: g.color,
+                }}
+            />
+        ))}
+    </View>
+);
 
 export const CapturaMaternidadEntradaScreen = ({
     navigation,
@@ -223,7 +281,11 @@ export const CapturaMaternidadEntradaScreen = ({
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}
         >
+            {/* Fondo degradado como en Android */}
+            <GradientBackground />
+
             <ScrollView
+                style={{ flex: 1, backgroundColor: 'transparent' }}
                 ref={scrollRef}
                 contentContainerStyle={styles.scroll}
                 keyboardShouldPersistTaps="handled"
@@ -231,8 +293,6 @@ export const CapturaMaternidadEntradaScreen = ({
             >
                 <View style={styles.content}>
                     <View style={styles.headerCard}>
-                        <View style={styles.headerTopLine} />
-
                         <View style={styles.headerContent}>
                             <View style={styles.smallIconBox}>
                                 <Ionicons
@@ -292,7 +352,7 @@ export const CapturaMaternidadEntradaScreen = ({
                             )}
                             icono="finger-print-outline"
                             color={BRAND}
-                            fondo="#EEF2FF"
+                            fondo="#E0F2F3"
                         />
                     </View>
 
@@ -369,15 +429,17 @@ export const CapturaMaternidadEntradaScreen = ({
                         onPress={continuar}
                         style={[
                             styles.continueButton,
-                            {
-                                backgroundColor:
-                                    puedeContinuar && !cargando
-                                        ? BRAND
-                                        : '#CBD5E1',
-                            },
+                            puedeContinuar && !cargando
+                                ? { backgroundColor: BRAND }
+                                : styles.continueButtonDisabled,
                         ]}
                     >
-                        <Text style={styles.continueButtonText}>
+                        <Text
+                            style={[
+                                styles.continueButtonText,
+                                !(puedeContinuar && !cargando) && { color: '#4E8F95' },
+                            ]}
+                        >
                             {cargando
                                 ? t('capturaMaternidadEntrada.consulting', {
                                     defaultValue: 'Consultando...',
@@ -623,13 +685,21 @@ const styles = StyleSheet.create({
         borderRadius: 17,
         alignItems: 'center',
         justifyContent: 'center',
-        shadowColor: '#4C1D95',
+        shadowColor: '#0A5F67',
         shadowOpacity: 0.22,
         shadowRadius: 9,
         shadowOffset: {
             width: 0,
             height: 5,
         },
+    },
+
+    // Desactivado: verde muy clarito con borde blanco, sin gris ni sombra
+    continueButtonDisabled: {
+        backgroundColor: '#D3EBED',
+        borderWidth: 1.5,
+        borderColor: '#FFFFFF',
+        shadowOpacity: 0,
     },
 
     continueButtonText: {

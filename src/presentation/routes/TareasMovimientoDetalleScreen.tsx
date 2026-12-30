@@ -52,6 +52,75 @@ const PURPLE = '#4C1D95';
 const GREEN = '#0F766E';
 const ORANGE = '#C2410C';
 
+// Color de SALIDA: azul acero, combina con el fondo verde azulado
+// (antes naranja). Para probar otro tono, cambia solo estas 4 líneas.
+const SALIDA = '#2F6CA3';
+const SALIDA_SOFT = '#EDF4FB';
+const SALIDA_SOFT2 = '#E6F0F9';
+const SALIDA_BORDER = '#A9C8E6';
+
+// Verde azulado de la app (para fecha, barra de filtros y fondo)
+const TEAL = '#0E7C86';
+const TEAL_DARK = '#0A5F67';
+const TEAL_SOFT = '#E6F3F4';
+const TEAL_BORDER = '#C4E2E5';
+
+/*
+ * Fondo degradado igual que el resto de pantallas (sin librerías).
+ */
+const GRADIENT_STOPS: [number, string][] = [
+    [0, '#0A5F67'],
+    [0.35, '#0E7C86'],
+    [0.7, '#4FA6AD'],
+    [1, '#8CC7CC'],
+];
+
+const hexToRgb = (hex: string) => {
+    const h = hex.replace('#', '');
+    return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+};
+
+const colorAt = (p: number) => {
+    for (let i = 0; i < GRADIENT_STOPS.length - 1; i++) {
+        const [p1, c1] = GRADIENT_STOPS[i];
+        const [p2, c2] = GRADIENT_STOPS[i + 1];
+        if (p >= p1 && p <= p2) {
+            const k = (p - p1) / (p2 - p1);
+            const a = hexToRgb(c1);
+            const b = hexToRgb(c2);
+            const rgb = a.map((v, j) => Math.round(v + (b[j] - v) * k));
+            return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+        }
+    }
+    return GRADIENT_STOPS[GRADIENT_STOPS.length - 1][1];
+};
+
+const GRADIENT_STEPS = 140;
+const STRIP = 100 / GRADIENT_STEPS;
+const GRADIENT_STRIPS = Array.from({ length: GRADIENT_STEPS }, (_, i) => ({
+    color: colorAt(i / (GRADIENT_STEPS - 1)),
+    top: `${i * STRIP}%`,
+    height: `${STRIP * 2}%`,
+}));
+
+const GradientBackground = () => (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {GRADIENT_STRIPS.map((g, i) => (
+            <View
+                key={i}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    top: g.top as any,
+                    height: g.height as any,
+                    backgroundColor: g.color,
+                }}
+            />
+        ))}
+    </View>
+);
+
 /* =========================
    Tipos
 ========================= */
@@ -628,7 +697,7 @@ function BarraAccionesTareas({
                 <Ionicons
                     name="filter-outline"
                     size={17}
-                    color={PURPLE}
+                    color={TEAL}
                 />
 
                 <Text style={styles.actionText}>
@@ -684,7 +753,7 @@ function BarraAccionesTareas({
                                 : 'arrow-down-outline'
                         }
                         size={17}
-                        color={PURPLE}
+                        color={TEAL}
                     />
 
                     <Text style={styles.actionText}>
@@ -708,7 +777,7 @@ function BarraAccionesTareas({
                             <Ionicons
                                 name="arrow-up-outline"
                                 size={17}
-                                color={PURPLE}
+                                color={TEAL}
                             />
 
                             <Text style={styles.orderOptionText}>
@@ -719,7 +788,7 @@ function BarraAccionesTareas({
                                 <Ionicons
                                     name="checkmark-outline"
                                     size={18}
-                                    color={PURPLE}
+                                    color={TEAL}
                                 />
                             )}
                         </TouchableOpacity>
@@ -738,7 +807,7 @@ function BarraAccionesTareas({
                             <Ionicons
                                 name="arrow-down-outline"
                                 size={17}
-                                color={PURPLE}
+                                color={TEAL}
                             />
 
                             <Text style={styles.orderOptionText}>
@@ -749,7 +818,7 @@ function BarraAccionesTareas({
                                 <Ionicons
                                     name="checkmark-outline"
                                     size={18}
-                                    color={PURPLE}
+                                    color={TEAL}
                                 />
                             )}
                         </TouchableOpacity>
@@ -778,19 +847,19 @@ function CardTarea({
 
     const colorOperacion = esMovimientoEntrada
         ? GREEN
-        : ORANGE;
+        : SALIDA;
 
     const fondoSuave = esMovimientoEntrada
         ? '#ECFDF5'
-        : '#FFF7ED';
+        : SALIDA_SOFT;
 
     const fondoSuave2 = esMovimientoEntrada
         ? '#F0FDFA'
-        : '#FFF1E8';
+        : SALIDA_SOFT2;
 
     const bordeSuave = esMovimientoEntrada
         ? '#5EEAD4'
-        : '#FDBA74';
+        : SALIDA_BORDER;
 
     const iconoOperacion: string =
         esMovimientoEntrada
@@ -942,7 +1011,7 @@ function CardTarea({
                             <Ionicons
                                 name="calendar-outline"
                                 size={18}
-                                color={PURPLE}
+                                color={TEAL}
                             />
                         </View>
 
@@ -1149,14 +1218,14 @@ function ModalSalidaPendiente({
                         style={[
                             styles.modalIconBox,
                             {
-                                backgroundColor: '#FFF7ED',
+                                backgroundColor: SALIDA_SOFT,
                             },
                         ]}
                     >
                         <Ionicons
                             name="swap-horizontal-outline"
                             size={42}
-                            color={ORANGE}
+                            color={SALIDA}
                         />
                     </View>
 
@@ -2113,6 +2182,9 @@ function TareasListaTab({
 
     return (
         <View style={styles.screen}>
+            {/* Fondo degradado como en Android */}
+            <GradientBackground />
+
             <BarraAccionesTareas
                 onAbrirFiltros={() => {
                     setDesplegableOrdenVisible(false);
@@ -2457,36 +2529,38 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         paddingHorizontal: 10,
         paddingVertical: 9,
-        alignItems: 'flex-end',
-        justifyContent: 'flex-start',
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     corralResumenLabel: {
         color: MUTED,
         fontSize: 11,
         fontWeight: '800',
-        marginBottom: 5,
-        textAlign: 'right',
+        marginBottom: 4,
+        textAlign: 'center',
     },
     corralResumenValue: {
         color: TEXT,
         fontSize: 25,
         lineHeight: 29,
         fontWeight: '900',
-        textAlign: 'right',
+        textAlign: 'center',
     },
 
     fechaDetalleBox: {
         minHeight: 44,
         borderRadius: 14,
         borderWidth: 2,
-        borderColor: '#C4B5FD',
-        backgroundColor: '#F5F3FF',
-        paddingHorizontal: 10,
+        borderColor: TEAL_BORDER,
+        backgroundColor: '#F0F8F9',
+        paddingHorizontal: 8,
         paddingVertical: 7,
         marginBottom: 0,
 
         flexDirection: 'row',
         alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 6,
     },
 
     fechaDetalleLeft: {
@@ -2499,25 +2573,40 @@ const styles = StyleSheet.create({
         width: 30,
         height: 30,
         borderRadius: 10,
-        backgroundColor: '#EDE9FE',
+        backgroundColor: TEAL_SOFT,
 
         alignItems: 'center',
         justifyContent: 'center',
 
         marginRight: 6,
+        flexShrink: 0,
+
+        shadowColor: TEAL,
+        shadowOpacity: 0.10,
+        shadowRadius: 4,
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+
+        elevation: 2,
     },
 
     fechaDetalleLabel: {
-        color: '#5B21B6',
-        fontSize: 14,
+        flex: 1,
+        minWidth: 0,
+        color: TEAL_DARK,
+        fontSize: 13,
         fontWeight: '900',
     },
 
     fechaDetalleValue: {
-        color: PURPLE,
-        fontSize: 16,
+        color: TEAL,
+        fontSize: 15,
         fontWeight: '900',
-        marginLeft: 8,
+        marginLeft: 4,
+        flexShrink: 0,
+        textAlign: 'right',
     },
     screen: {
         flex: 1,
@@ -2556,9 +2645,9 @@ const styles = StyleSheet.create({
         flex: 1,
         height: 42,
         borderRadius: 14,
-        backgroundColor: '#EEF2FF',
+        backgroundColor: TEAL_SOFT,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
 
         flexDirection: 'row',
         alignItems: 'center',
@@ -2567,15 +2656,15 @@ const styles = StyleSheet.create({
     },
 
     actionButtonSelected: {
-        backgroundColor: '#F5F3FF',
-        borderColor: '#C4B5FD',
+        backgroundColor: '#D5ECEE',
+        borderColor: TEAL,
     },
 
     actionButtonMain: {
         flex: 1.35,
         height: 42,
         borderRadius: 14,
-        backgroundColor: PURPLE,
+        backgroundColor: TEAL_DARK,
 
         flexDirection: 'row',
         alignItems: 'center',
@@ -2587,7 +2676,7 @@ const styles = StyleSheet.create({
     },
 
     actionText: {
-        color: PURPLE,
+        color: TEAL_DARK,
         fontSize: 12,
         fontWeight: '900',
     },
@@ -2614,7 +2703,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFFFFF',
         borderRadius: 16,
         borderWidth: 1,
-        borderColor: '#DDD6FE',
+        borderColor: TEAL_BORDER,
         padding: 6,
 
         shadowColor: '#0F172A',
@@ -2640,12 +2729,12 @@ const styles = StyleSheet.create({
     },
 
     orderOptionSelected: {
-        backgroundColor: '#F5F3FF',
+        backgroundColor: TEAL_SOFT,
     },
 
     orderOptionText: {
         flex: 1,
-        color: PURPLE,
+        color: TEAL_DARK,
         fontSize: 13,
         fontWeight: '900',
     },
@@ -2747,12 +2836,14 @@ const styles = StyleSheet.create({
         paddingHorizontal: 11,
         paddingVertical: 9,
         justifyContent: 'center',
+        alignItems: 'center',
     },
     informationLabel: {
         color: MUTED,
         fontSize: 11,
         fontWeight: '800',
         marginBottom: 1,
+        textAlign: 'center',
     },
 
     animalId: {
@@ -2761,12 +2852,15 @@ const styles = StyleSheet.create({
         lineHeight: 29,
         fontWeight: '900',
         marginBottom: 2,
+        textAlign: 'center',
     },
 
     crotalSmall: {
-        color: '#64748B',
-        fontSize: 11,
+        color: '#475569',
+        fontSize: 14,
         fontWeight: '700',
+        letterSpacing: 0.3,
+        textAlign: 'center',
     },
     dateBox: {
         minWidth: 126,

@@ -24,7 +24,11 @@ function getActiveTabName(props: DrawerContentComponentProps) {
     return tabsState.routes?.[tabsState.index ?? 0]?.name ?? 'AltaDispositivosTab';
 }
 
-const primary = '#4C1D95';
+// Paleta verde azulada (igual que en Android): el color solo en iconos y elemento activo
+const primary = '#0E7C86';
+const primaryDark = '#0A5F67';
+const primarySoft = '#E6F3F4';
+const iconBg = '#EEF5F6';
 
 const getDeepestRouteName = (state: any): string | undefined => {
     if (!state) return undefined;
@@ -122,7 +126,7 @@ function CustomMainDrawerContent(props: DrawerContentComponentProps) {
     const vieneDeNoAlimentados =
         currentRouteParams?.origen === 'noAlimentados';
 
-    const textDark = '#0F172A';
+    const textDark = '#1F2D40';
     const textMuted = '#64748B';
     const border = '#E5E7EB';
 
@@ -238,7 +242,7 @@ function CustomMainDrawerContent(props: DrawerContentComponentProps) {
                     paddingHorizontal: 12,
                     flexDirection: 'row',
                     alignItems: 'center',
-                    backgroundColor: active ? '#F1F5F9' : 'transparent',
+                    backgroundColor: active ? primarySoft : 'transparent',
                 }}
             >
                 <View
@@ -248,7 +252,7 @@ function CustomMainDrawerContent(props: DrawerContentComponentProps) {
                         borderRadius: 14,
                         alignItems: 'center',
                         justifyContent: 'center',
-                        backgroundColor: active ? primary : '#F3F4FF',
+                        backgroundColor: active ? primary : iconBg,
                         marginRight: 12,
                     }}
                 >
@@ -261,9 +265,9 @@ function CustomMainDrawerContent(props: DrawerContentComponentProps) {
 
                 <Text
                     style={{
-                        color: active ? textDark : primary,
-                        fontWeight: '800',
-                        fontSize: 17,
+                        color: active ? primaryDark : textDark,
+                        fontWeight: active ? '700' : '600',
+                        fontSize: 16.5,
                     }}
                 >
                     {label}
